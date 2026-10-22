@@ -18,9 +18,7 @@
     overflow-x:hidden;
     -webkit-tap-highlight-color: transparent;
   }
-
   .app{ width:100%; max-width:520px; text-align:center; }
-
   h1{
     font-size: clamp(22px, 5.5vw, 30px);
     margin:0 0 8px;
@@ -34,8 +32,8 @@
     font-size:14px;
     color:#b9aede;
     letter-spacing:.5px;
+    min-height:20px;
   }
-
   .mode-panel{
     position:fixed;
     right:clamp(12px, 2.6vw, 34px);
@@ -43,6 +41,13 @@
     transform:translateY(-50%);
     display:flex; flex-direction:column; gap:11px;
     z-index:30;
+    max-height:calc(100vh - 24px);
+    overflow-y:auto;
+    padding:2px;
+    scrollbar-width:thin;
+  }
+  .mode-list{
+    display:flex; flex-direction:column; gap:11px;
   }
   .mode-btn{
     display:flex; align-items:center; gap:8px;
@@ -59,7 +64,7 @@
     -webkit-backdrop-filter:blur(8px);
     backdrop-filter:blur(8px);
     transition:transform .2s ease, background .25s, color .25s,
-               border-color .25s, box-shadow .25s;
+               border-color .25s, box-shadow .25s, opacity .25s;
   }
   .mode-btn:hover{
     transform:translateX(-4px);
@@ -78,7 +83,36 @@
     outline:2px solid #ffe79b;
     outline-offset:3px;
   }
-
+  .game-btn{
+    justify-content:center;
+    background:rgba(140,110,255,.18);
+    border-color:rgba(170,140,255,.55);
+    color:#e8ddff;
+  }
+  .game-btn:hover{
+    background:rgba(140,110,255,.32);
+    border-color:rgba(200,175,255,.85);
+  }
+  .reset-btn{
+    justify-content:center;
+    background:rgba(80,220,180,.14);
+    border-color:rgba(110,231,200,.5);
+    color:#bff7e8;
+  }
+  .reset-btn:hover{
+    background:rgba(80,220,180,.28);
+    border-color:rgba(150,255,225,.85);
+    color:#eafff9;
+  }
+  .reset-btn:disabled{
+    opacity:.42;
+    cursor:not-allowed;
+    transform:none !important;
+    background:rgba(80,220,180,.10);
+    border-color:rgba(110,231,200,.3);
+    color:#8fc9bb;
+  }
+  .wheel-area{ width:100%; }
   .wheel-wrap{
     position:relative;
     width:min(84vw, 380px);
@@ -96,7 +130,6 @@
     animation:glow 6s linear infinite;
   }
   @keyframes glow{ to{ transform:rotate(360deg); } }
-
   canvas{
     position:relative;
     z-index:1;
@@ -108,7 +141,6 @@
       0 0 0 8px rgba(255,255,255,.22),
       0 22px 55px rgba(0,0,0,.65);
   }
-
   .pointer{
     position:absolute;
     left:50%; top:-14px;
@@ -120,7 +152,6 @@
     filter:drop-shadow(0 5px 8px rgba(0,0,0,.55));
     z-index:4;
   }
-
   #spinBtn{
     position:absolute;
     left:50%; top:50%;
@@ -151,6 +182,76 @@
     outline:3px solid #ffe79b;
     outline-offset:4px;
   }
+
+  /* ---------- 四转盘布局 ---------- */
+  .quad-wheel-wrap{ width:100%; margin:0 auto; }
+  .quad-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .mini-wheel{
+    position:relative;
+    width:100%;
+    aspect-ratio:1 / 1;
+  }
+  .mini-wheel canvas{
+    position:relative;
+    z-index:1;
+    width:100%; height:100%;
+    display:block;
+    border-radius:50%;
+    box-shadow:
+      0 0 0 4px rgba(255,255,255,.10),
+      0 0 0 5px rgba(255,255,255,.22),
+      0 10px 28px rgba(0,0,0,.55);
+  }
+  .mini-wheel .pointer{
+    position:absolute;
+    left:50%; top:-10px;
+    transform:translateX(-50%);
+    width:0; height:0;
+    border-left:10px solid transparent;
+    border-right:10px solid transparent;
+    border-top:22px solid #ff4d6d;
+    filter:drop-shadow(0 3px 5px rgba(0,0,0,.55));
+    z-index:4;
+  }
+  .mini-result{
+    margin-top:7px;
+    font-size:13px;
+    font-weight:700;
+    color:#ffe9a8;
+    text-align:center;
+    min-height:18px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    line-height:1.3;
+  }
+  .quad-spin-btn{
+    margin:18px auto 0;
+    display:block;
+    padding:12px 34px;
+    border-radius:999px;
+    border:4px solid rgba(255,255,255,.9);
+    background:linear-gradient(150deg,#ffe79b,#ffb347 45%,#ff8a3c);
+    color:#5a2c00;
+    font-weight:900;
+    font-size:18px;
+    letter-spacing:1px;
+    cursor:pointer;
+    font-family:inherit;
+    touch-action:manipulation;
+    box-shadow:
+      0 8px 22px rgba(0,0,0,.5),
+      inset 0 -5px 10px rgba(180,90,0,.35),
+      inset 0 4px 8px rgba(255,255,255,.6);
+    transition:transform .16s ease, filter .25s ease;
+  }
+  .quad-spin-btn:hover:not(:disabled){ transform:scale(1.05); }
+  .quad-spin-btn:active:not(:disabled){ transform:scale(.96); }
+  .quad-spin-btn:disabled{ cursor:not-allowed; filter:grayscale(.45) brightness(.85); }
 
   .result-card{
     margin:30px auto 0;
@@ -201,13 +302,14 @@
     letter-spacing:.2px;
   }
   .result-detail:empty{ display:none; }
-
   @media (max-width:360px){
     .result-emoji{ width:58px; height:58px; font-size:32px; }
     .result-name{ font-size:19px; }
     .result-detail{ font-size:12.5px; }
+    .quad-grid{ gap:8px; }
+    .mini-result{ font-size:11px; }
+    .quad-spin-btn{ font-size:16px; padding:10px 24px; }
   }
-
   @media (max-width: 900px){
     body{
       flex-direction:column;
@@ -218,42 +320,54 @@
     .mode-panel{
       position:static;
       transform:none;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+      margin-bottom:20px;
+      max-height:none;
+      overflow:visible;
+    }
+    .mode-list{
       flex-direction:row;
       flex-wrap:wrap;
       justify-content:center;
       gap:8px;
-      margin-bottom:20px;
     }
     .mode-btn{ padding:9px 14px; font-size:13.5px; }
     .mode-btn:hover,
     .mode-btn.active{ transform:none; }
   }
-
   @media (prefers-reduced-motion: reduce){
     .wheel-wrap::before{ animation:none; }
     .result-card{ transition:opacity .2s ease; transform:none; }
     #spinBtn{ transition:none; }
+    .quad-spin-btn{ transition:none; }
   }
 </style>
 </head>
 <body>
-
 <div class="mode-panel" id="modePanel" role="group" aria-label="抽奖模式选择">
-  <button type="button" class="mode-btn"        data-mode="human"  aria-pressed="false">🧑 随机人类</button>
-  <button type="button" class="mode-btn"        data-mode="hunter" aria-pressed="false">👹 随机屠夫</button>
-  <button type="button" class="mode-btn active" data-mode="talent" aria-pressed="true">🎯 随机天赋</button>
+  <button type="button" class="mode-btn game-btn" id="gameToggle">🎮 黎明杀机</button>
+  <div class="mode-list" id="modeList"></div>
+  <button type="button" class="mode-btn reset-btn" id="resetBtn">🔄 重置</button>
 </div>
-
 <div class="app">
   <h1>🎡 幸运转盘</h1>
-  <p class="sub">点击中间按钮开始抽奖</p>
+  <p class="sub" id="subTip">点击中间按钮开始抽奖</p>
 
-  <div class="wheel-wrap">
-    <canvas id="wheel" width="720" height="720" aria-hidden="true"></canvas>
-    <div class="pointer" aria-hidden="true"></div>
-    <button type="button" id="spinBtn" aria-label="开始抽奖">开始</button>
+  <div class="wheel-area">
+    <!-- 单转盘 -->
+    <div class="wheel-wrap" id="singleWheelWrap">
+      <canvas id="wheel" width="720" height="720" aria-hidden="true"></canvas>
+      <div class="pointer" aria-hidden="true"></div>
+      <button type="button" id="spinBtn" aria-label="开始抽奖">开始</button>
+    </div>
+    <!-- 四转盘 -->
+    <div class="quad-wheel-wrap" id="quadWheelWrap" style="display:none;">
+      <div class="quad-grid" id="quadGrid"></div>
+      <button type="button" id="quadSpinBtn" class="quad-spin-btn" aria-label="开始抽奖">开始抽奖</button>
+    </div>
   </div>
-
   <div class="result-card" id="resultCard" role="status" aria-live="polite">
     <div class="result-emoji" id="resultEmoji" aria-hidden="true">🎁</div>
     <div class="result-info">
@@ -263,7 +377,6 @@
     </div>
   </div>
 </div>
-
 <script>
 const PALETTE = [
   ['#ff9a6c','#ff3d6e'],
@@ -275,7 +388,9 @@ const PALETTE = [
   ['#d9a97e','#7a4a2b'],
   ['#b7e97a','#2f9e44'],
 ];
-
+/* =========================================================
+   第五人格
+   ========================================================= */
 const TALENT_ITEMS = [
   { name:'自选所有天赋',        short:'自选所有天赋',        emoji:'🌈', detail:'',                                   c1:'#ff9a6c', c2:'#ff3d6e' },
   { name:'自选所有最终天赋',    short:'自选最终天赋',        emoji:'🌟', detail:'不允许携带其他天赋',                  c1:'#ff9a6c', c2:'#ff3d6e' },
@@ -318,7 +433,6 @@ const TALENT_ITEMS = [
   { name:'不允许带任何天赋',    short:'禁带任何天赋',        emoji:'🚫', detail:'',                                   c1:'#d9a97e', c2:'#7a4a2b' },
   { name:'不允许带任何最终天赋',short:'禁带最终天赋',        emoji:'🚫', detail:'',                                   c1:'#b7e97a', c2:'#2f9e44' }
 ];
-
 const HUMAN_LIST = [
   { name:'幸运儿',     emoji:'🍀' },
   { name:'医生',       emoji:'💉' },
@@ -373,7 +487,6 @@ const HUMAN_LIST = [
   { name:'默剧艺人',   emoji:'🎭' },
   { name:'神童',       emoji:'🌟' }
 ];
-
 const HUNTER_LIST = [
   { name:'厂长',             emoji:'🔧' },
   { name:'小丑',             emoji:'🤡' },
@@ -412,65 +525,564 @@ const HUNTER_LIST = [
   { name:'牙医',             emoji:'🦷' },
   { name:'心兽',             emoji:'💗' }
 ];
-
-function buildItems(list){
-  return list.map((it, i) => ({
-    name   : it.name,
-    short  : it.short || it.name,
-    emoji  : it.emoji || '🎁',
-    detail : it.detail || '',
-    c1     : it.c1 || PALETTE[i % PALETTE.length][0],
-    c2     : it.c2 || PALETTE[i % PALETTE.length][1]
-  }));
+/* =========================================================
+   黎明杀机
+   ========================================================= */
+const DBD_SURVIVOR_PERKS = [
+  { name:'一二三四',       emoji:'🔢' },
+  { name:'不惜一切',       emoji:'💥' },
+  { name:'不痛不痒',       emoji:'😐' },
+  { name:'不祥预感',       emoji:'🔮' },
+  { name:'与我共舞',       emoji:'💃' },
+  { name:'世外桃源',       emoji:'🏝️' },
+  { name:'东山再起',       emoji:'🌄' },
+  { name:'为生而生',       emoji:'🌱' },
+  { name:'亡父警言',       emoji:'🕯️' },
+  { name:'交叉质询',       emoji:'❓' },
+  { name:'交稿日',         emoji:'📝' },
+  { name:'人之勇气',       emoji:'🦁' },
+  { name:'似曾相识',       emoji:'🔁' },
+  { name:'低调行事',       emoji:'🤫' },
+  { name:'余光长存',       emoji:'👀' },
+  { name:'保姆',           emoji:'🍼' },
+  { name:'信念感',         emoji:'🙏' },
+  { name:'光明勇士',       emoji:'🛡️' },
+  { name:'克服难关',       emoji:'🧗' },
+  { name:'兵不厌诈',       emoji:'🎭' },
+  { name:'内在专注',       emoji:'🧘' },
+  { name:'内心之力',       emoji:'💪' },
+  { name:'冲刺爆发',       emoji:'🏃' },
+  { name:'分崩离析',       emoji:'💔' },
+  { name:'切勿伤害',       emoji:'🚫' },
+  { name:'劫后余生',       emoji:'🌅' },
+  { name:'劳有所得',       emoji:'🧰' },
+  { name:'勇往直前',       emoji:'➡️' },
+  { name:'化学陷阱',       emoji:'⚗️' },
+  { name:'千里眼',         emoji:'🔭' },
+  { name:'即兴表演',       emoji:'🎪' },
+  { name:'压抑同盟',       emoji:'🤐' },
+  { name:'友谊赛',         emoji:'🤝' },
+  { name:'反制之力',       emoji:'↩️' },
+  { name:'各自为安',       emoji:'🚪' },
+  { name:'同志情谊',       emoji:'🫂' },
+  { name:'同族',           emoji:'👥' },
+  { name:'同生共死',       emoji:'💞' },
+  { name:'吟游诗人激励',   emoji:'🎻' },
+  { name:'咬紧牙关',       emoji:'😬' },
+  { name:'善有善报',       emoji:'🕊️' },
+  { name:'团结一致',       emoji:'🤜🤛' },
+  { name:'二人之力',       emoji:'👫' },
+  { name:'全体隐蔽',       emoji:'🙈' },
+  { name:'全通路',         emoji:'🛤️' },
+  { name:'奋力一搏',       emoji:'🥊' },
+  { name:'轻声细语',       emoji:'🔇' },
+  { name:'坚不可摧',       emoji:'🧱' },
+  { name:'声东击西',       emoji:'🎯' },
+  { name:'复苏之风',       emoji:'🍃' },
+  { name:'奔波演出',       emoji:'🎤' },
+  { name:'好运会传染',     emoji:'🍀' },
+  { name:'守夜人',         emoji:'🌙' },
+  { name:'安抚生灵',       emoji:'🐾' },
+  { name:'定心丸',         emoji:'💊' },
+  { name:'对策治疗',       emoji:'🩺' },
+  { name:'小菜一碟',       emoji:'🍰' },
+  { name:'希冀之翼',       emoji:'🪽' },
+  { name:'幕后玩家',       emoji:'🎬' },
+  { name:'平稳着陆',       emoji:'🪂' },
+  { name:'并行进展',       emoji:'⏩' },
+  { name:'幸运喘息',       emoji:'😮‍💨' },
+  { name:'幸运星',         emoji:'⭐' },
+  { name:'强力挣扎',       emoji:'🪢' },
+  { name:'强盗直觉',       emoji:'🗺️' },
+  { name:'当机立断',       emoji:'⚡' },
+  { name:'心流状态',       emoji:'🌊' },
+  { name:'心灵共鸣',       emoji:'💫' },
+  { name:'心系彼此',       emoji:'💗' },
+  { name:'心静眼明',       emoji:'👁️' },
+  { name:'快速反应',       emoji:'⏱️' },
+  { name:'快速策略',       emoji:'🧩' },
+  { name:'急于求成',       emoji:'🏇' },
+  { name:'急速静谧',       emoji:'🐈' },
+  { name:'坚守',           emoji:'🧭' },
+  { name:'指数增长',       emoji:'📈' },
+  { name:'明亮',           emoji:'💡' },
+  { name:'暗影步',         emoji:'🌑' },
+  { name:'治疗之环',       emoji:'⭕' },
+  { name:'黑暗理论',       emoji:'📕' },
+  { name:'感同身受',       emoji:'🫶' },
+  { name:'成功捷径',       emoji:'🪜' },
+  { name:'技术员',         emoji:'🔧' },
+  { name:'挣脱激励',       emoji:'🔓' },
+  { name:'援助之手',       emoji:'🤲' },
+  { name:'携手合作',       emoji:'🙌' },
+  { name:'救赎呼喊',       emoji:'📢' },
+  { name:'新人精神',       emoji:'🐣' },
+  { name:'时不我待',       emoji:'⏰' },
+  { name:'明察秋毫',       emoji:'🔍' },
+  { name:'昭然若揭',       emoji:'🔦' },
+  { name:'暗黑感知',       emoji:'🌚' },
+  { name:'暴走族',         emoji:'🏍️' },
+  { name:'有胆来战',       emoji:'😤' },
+  { name:'末雨绸缪',       emoji:'☔' },
+  { name:'末世智谋',       emoji:'🧠' },
+  { name:'末日残兵',       emoji:'🪖' },
+  { name:'机遇之窗',       emoji:'🪟' },
+  { name:'毛骨悚然',       emoji:'😱' },
+  { name:'气场失真',       emoji:'🌫️' },
+  { name:'永不言弃',       emoji:'✊' },
+  { name:'求生意志',       emoji:'🔥' },
+  { name:'求生欲',         emoji:'🫀' },
+  { name:'活到最后',       emoji:'🏁' },
+  { name:'浴血冲刺',       emoji:'🩸' },
+  { name:'深谋远虑',       emoji:'🎩' },
+  { name:'清道夫',         emoji:'🧹' },
+  { name:'潜力无限',       emoji:'🚀' },
+  { name:'灵魂守卫',       emoji:'👻' },
+  { name:'焕然一新',       emoji:'✨' },
+  { name:'爆炸地雷',       emoji:'💣' },
+  { name:'狩猎经验',       emoji:'🏹' },
+  { name:'生死与共',       emoji:'⛓️' },
+  { name:'百折不挠',       emoji:'🌿' },
+  { name:'矫健身手',       emoji:'🤸' },
+  { name:'矫正措施',       emoji:'🛠️' },
+  { name:'破坏手',         emoji:'✂️' },
+  { name:'破案心切',       emoji:'🕵️' },
+  { name:'织网蜘蛛',       emoji:'🕸️' },
+  { name:'险恶乌鸦',       emoji:'🐦‍⬛' },
+  { name:'稳操胜券',       emoji:'🏆' },
+  { name:'窃听器',         emoji:'🎧' },
+  { name:'答疑解惑',       emoji:'💬' },
+  { name:'精研百草',       emoji:'🌾' },
+  { name:'经久耐用',       emoji:'🔩' },
+  { name:'绝境对策',       emoji:'🧯' },
+  { name:'老本行',         emoji:'🧑‍🔧' },
+  { name:'联袂主演',       emoji:'🎟️' },
+  { name:'聚精会神',       emoji:'🧿' },
+  { name:'肩负重担',       emoji:'🎒' },
+  { name:'肾上腺素',       emoji:'💉' },
+  { name:'背水一战',       emoji:'⚔️' },
+  { name:'胜利喜悦',       emoji:'🎉' },
+  { name:'脱缰野马',       emoji:'🐎' },
+  { name:'自学成才',       emoji:'📚' },
+  { name:'自我保护',       emoji:'🪞' },
+  { name:'自我疗愈',       emoji:'🩹' },
+  { name:'舍己为人',       emoji:'❤️‍🩹' },
+  { name:'荣耀时刻',       emoji:'🥇' },
+  { name:'药到病除',       emoji:'🧪' },
+  { name:'蓄势待发',       emoji:'🏋️' },
+  { name:'警戒',           emoji:'🚨' },
+  { name:'警探直觉',       emoji:'🔎' },
+  { name:'计划有变',       emoji:'🔄' },
+  { name:'认定目标',       emoji:'📌' },
+  { name:'证明自己',       emoji:'💯' },
+  { name:'谨慎责任',       emoji:'🧐' },
+  { name:'贝尔蒙特之眼',   emoji:'👁️‍🗨️' },
+  { name:'超感知觉',       emoji:'🌌' },
+  { name:'跌宕剧情',       emoji:'📖' },
+  { name:'转移注意',       emoji:'🎈' },
+  { name:'轰动演出',       emoji:'🎆' },
+  { name:'轻如鸿毛',       emoji:'🪶' },
+  { name:'轻盈敏捷',       emoji:'🦋' },
+  { name:'轻盈猫步',       emoji:'🐱' },
+  { name:'远见卓识',       emoji:'🦅' },
+  { name:'迷雾慧眼',       emoji:'👓' },
+  { name:'逃之夭夭',       emoji:'🏃‍♀️' },
+  { name:'邪祟之力',       emoji:'🕷️' },
+  { name:'都市生存',       emoji:'🏙️' },
+  { name:'醒醒',           emoji:'🔔' },
+  { name:'钢筋铁骨',       emoji:'🦴' },
+  { name:'钢铁意志',       emoji:'🗿' },
+  { name:'锦囊妙计',       emoji:'🧧' },
+  { name:'镜影幻象',       emoji:'👤' },
+  { name:'闪光弹',         emoji:'🔆' },
+  { name:'隐匿之势',       emoji:'🫥' },
+  { name:'难以置信',       emoji:'😲' },
+  { name:'非正式调查',     emoji:'📋' },
+  { name:'领袖群雄',       emoji:'👑' },
+  { name:'马到成功',       emoji:'🎠' },
+  { name:'马力全开',       emoji:'🏎️' },
+  { name:'鬼音',           emoji:'👂' },
+  { name:'鲜血契约',       emoji:'📜' },
+  { name:'齐心协力',       emoji:'🧑‍🤝‍🧑' }
+];
+const DBD_KILLER_PERKS = [
+  { name:'不屈不挠',         emoji:'💪' },
+  { name:'了如指掌',         emoji:'🧭' },
+  { name:'人性贪婪',         emoji:'💰' },
+  { name:'人肉烧烤',         emoji:'🍖' },
+  { name:'优胜劣汰',         emoji:'⚖️' },
+  { name:'倦怠之触',         emoji:'😴' },
+  { name:'做出你的选择',     emoji:'🔀' },
+  { name:'光明之眼',         emoji:'🔆' },
+  { name:'冷酷之拥',         emoji:'🧊' },
+  { name:'击倒出局',         emoji:'👊' },
+  { name:'切肤之痛',         emoji:'🩸' },
+  { name:'勃然大怒',         emoji:'😡' },
+  { name:'不死',             emoji:'🧟' },
+  { name:'以牙还牙',         emoji:'🦷' },
+  { name:'众生皆苦',         emoji:'😖' },
+  { name:'余痕',             emoji:'🩹' },
+  { name:'吞噬希望',         emoji:'🕳️' },
+  { name:'命运眷顾',         emoji:'🎲' },
+  { name:'悲惨命运',         emoji:'💀' },
+  { name:'惩戒',             emoji:'⚡' },
+  { name:'极度恐慌',         emoji:'😱' },
+  { name:'毁灭',             emoji:'💥' },
+  { name:'毁灭序曲',         emoji:'🎼' },
+  { name:'猎手摇篮曲',       emoji:'🎵' },
+  { name:'猎杀戾气',         emoji:'🏹' },
+  { name:'直面黑暗',         emoji:'🌑' },
+  { name:'第三封印',         emoji:'🧿' },
+  { name:'群体控制',         emoji:'🕸️' },
+  { name:'股掌之中',         emoji:'✋' },
+  { name:'闹鬼之地',         emoji:'👻' },
+  { name:'难逃一死',         emoji:'⚰️' },
+  { name:'集体意识',         emoji:'🧠' },
+  { name:'献血恩惠',         emoji:'🧪' },
+  { name:'压迫性气场',       emoji:'🌫️' },
+  { name:'友谊天长地久',     emoji:'🤝' },
+  { name:'哐哐作响',         emoji:'🔔' },
+  { name:'喘鸣感知',         emoji:'👂' },
+  { name:'嗜血凶兽',         emoji:'🐺' },
+  { name:'囤积者',           emoji:'📦' },
+  { name:'基因锁',           emoji:'🧬' },
+  { name:'大发雷霆',         emoji:'🌩️' },
+  { name:'刽子手的把戏',     emoji:'🪓' },
+  { name:'流泪伤口',         emoji:'🥀' },
+  { name:'狂怒之潮',         emoji:'🌊' },
+  { name:'痛苦共鸣',         emoji:'😫' },
+  { name:'锯齿罗盘',         emoji:'⚙️' },
+  { name:'鬼魔神龛',         emoji:'⛩️' },
+  { name:'失效开关',         emoji:'🔌' },
+  { name:'好戏开场',         emoji:'🎬' },
+  { name:'寂静之影',         emoji:'🤫' },
+  { name:'富兰克林之死',     emoji:'💸' },
+  { name:'小丑恐惧症',       emoji:'🤡' },
+  { name:'工匠',             emoji:'🔧' },
+  { name:'巨龙之握',         emoji:'🐉' },
+  { name:'幻影恐惧',         emoji:'🎭' },
+  { name:'异形本能',         emoji:'👽' },
+  { name:'强制忏悔',         emoji:'🙏' },
+  { name:'心惊肉跳',         emoji:'💓' },
+  { name:'心暗气傲',         emoji:'🖤' },
+  { name:'怒火中烧',         emoji:'🔥' },
+  { name:'怨气冲天',         emoji:'😤' },
+  { name:'恐惧传染',         emoji:'🦠' },
+  { name:'恐惧释放',         emoji:'🎈' },
+  { name:'恐慌降临',         emoji:'🚨' },
+  { name:'恩赐解脱',         emoji:'🕊️' },
+  { name:'恶灵低语',         emoji:'🗣️' },
+  { name:'惊险战栗',         emoji:'😨' },
+  { name:'感染之触',         emoji:'☣️' },
+  { name:'感知觉醒',         emoji:'👁️' },
+  { name:'所向无敌',         emoji:'🛡️' },
+  { name:'折磨路径',         emoji:'🛤️' },
+  { name:'护士的呼唤',       emoji:'💉' },
+  { name:'报应',             emoji:'⚔️' },
+  { name:'招聘启事',         emoji:'📋' },
+  { name:'支配之力',         emoji:'👑' },
+  { name:'无一幸免',         emoji:'🚫' },
+  { name:'无处可藏',         emoji:'🔦' },
+  { name:'无情风暴',         emoji:'🌪️' },
+  { name:'无效',             emoji:'❌' },
+  { name:'无束',             emoji:'🪶' },
+  { name:'无路可逃',         emoji:'🚪' },
+  { name:'无迹',             emoji:'🫥' },
+  { name:'无限制',           emoji:'♾️' },
+  { name:'时光倒流',         emoji:'⏳' },
+  { name:'暗夜之睛',         emoji:'🌙' },
+  { name:'暴怒怨灵',         emoji:'👹' },
+  { name:'机器学习',         emoji:'🤖' },
+  { name:'杠杆效应',         emoji:'🪝' },
+  { name:'欣喜若狂',         emoji:'😆' },
+  { name:'歇息底里',         emoji:'🤪' },
+  { name:'死亡恐惧',         emoji:'☠️' },
+  { name:'死亡羁绊',         emoji:'⛓️' },
+  { name:'残心',             emoji:'💔' },
+  { name:'残酷禁制',         emoji:'⛔' },
+  { name:'毁于一旦',         emoji:'🧨' },
+  { name:'毫不留情',         emoji:'🔪' },
+  { name:'永恒交织',         emoji:'🔗' },
+  { name:'洗耳恭听',         emoji:'🎧' },
+  { name:'游荡之眼',         emoji:'🔮' },
+  { name:'烟消云散',         emoji:'💨' },
+  { name:'爆发',             emoji:'🎇' },
+  { name:'牢牢紧握',         emoji:'🤜' },
+  { name:'猎鹿者',           emoji:'🦌' },
+  { name:'玩弄掌间',         emoji:'🕹️' },
+  { name:'瓦解意志',         emoji:'🌀' },
+  { name:'电涌',             emoji:'🔋' },
+  { name:'电量超载',         emoji:'🪫' },
+  { name:'留到最后',         emoji:'🏁' },
+  { name:'疯狂勇气',         emoji:'🦁' },
+  { name:'疾速残暴',         emoji:'🏃' },
+  { name:'盐水召唤',         emoji:'🧂' },
+  { name:'神之明鉴',         emoji:'✨' },
+  { name:'秘密项目',         emoji:'🗝️' },
+  { name:'穷追不舍',         emoji:'🏃‍♂️' },
+  { name:'粉碎希望',         emoji:'🔨' },
+  { name:'终局战术',         emoji:'🎯' },
+  { name:'终极武器',         emoji:'🗡️' },
+  { name:'编织共鸣',         emoji:'🧵' },
+  { name:'耐力持久',         emoji:'🦾' },
+  { name:'腐烂干预',         emoji:'🍂' },
+  { name:'致命追踪者',       emoji:'🕵️' },
+  { name:'花言巧语',         emoji:'💬' },
+  { name:'苦涩低语',         emoji:'🗯️' },
+  { name:'血气追踪',         emoji:'🐾' },
+  { name:'血腥狱长',         emoji:'🏰' },
+  { name:'行监坐守',         emoji:'👀' },
+  { name:'记忆犹新',         emoji:'📸' },
+  { name:'设备发烧友',       emoji:'🎛️' },
+  { name:'设备故障',         emoji:'🛠️' },
+  { name:'贪食',             emoji:'🍽️' },
+  { name:'超人类体能',       emoji:'🏋️' },
+  { name:'踌躅不前',         emoji:'🐌' },
+  { name:'辣手屠夫',         emoji:'🪚' },
+  { name:'追星狂',           emoji:'🌟' },
+  { name:'配合失谐',         emoji:'🎶' },
+  { name:'配套电池',         emoji:'🧲' },
+  { name:'铁处女',           emoji:'🧰' },
+  { name:'静止隐身',         emoji:'👤' },
+  { name:'领地意识',         emoji:'🚧' },
+  { name:'骄傲自大',         emoji:'😏' },
+  { name:'鬼祟追杀',         emoji:'🐈‍⬛' },
+  { name:'鬼鸦谍影',         emoji:'🐦‍⬛' },
+  { name:'献血回响',         emoji:'🫀' },
+  { name:'黑暗启迪',         emoji:'🕯️' },
+  { name:'黑暗奉献',         emoji:'🌚' }
+];
+const DBD_ITEMS = [
+  { name:'自选手持物',       emoji:'🎁' },
+  { name:'自选黄手持物',     emoji:'🟡' },
+  { name:'不允许携带手持物', emoji:'🚫' },
+  { name:'紫手电',           emoji:'🔦' },
+  { name:'紫修机',           emoji:'🛠️' },
+  { name:'紫医疗',           emoji:'💜' },
+  { name:'紫拆钩',           emoji:'🪝' },
+  { name:'蓝钥匙',           emoji:'🗝️' },
+  { name:'蓝烟雾',           emoji:'💨' },
+  { name:'蓝拆钩',           emoji:'⛓️' },
+  { name:'蓝医疗',           emoji:'🩺' },
+  { name:'蓝修机',           emoji:'🔧' },
+  { name:'蓝地图',           emoji:'🗺️' },
+  { name:'蓝手电',           emoji:'🔵' },
+  { name:'绿烟雾',           emoji:'🌫️' },
+  { name:'绿修机',           emoji:'🟢' },
+  { name:'绿医疗',           emoji:'🩹' },
+  { name:'绿手电',           emoji:'💡' },
+  { name:'绿钥匙',           emoji:'🔑' },
+  { name:'绿地图',           emoji:'📍' },
+  { name:'白烟雾',           emoji:'☁️' },
+  { name:'白地图',           emoji:'📄' },
+  { name:'白钥匙',           emoji:'🏷️' },
+  { name:'白修机',           emoji:'⚙️' },
+  { name:'白医疗',           emoji:'🏥' }
+];
+const DBD_KILLER_ADDONS = [
+  { name:'自选配件', emoji:'🎁' },
+  { name:'红配一',   emoji:'🔴' },
+  { name:'红配二',   emoji:'🟥' },
+  { name:'紫配一',   emoji:'🟣' },
+  { name:'紫配二',   emoji:'🟪' },
+  { name:'紫配三',   emoji:'💜' },
+  { name:'紫配四',   emoji:'🔮' },
+  { name:'蓝配一',   emoji:'🔵' },
+  { name:'蓝配二',   emoji:'🟦' },
+  { name:'蓝配三',   emoji:'💙' },
+  { name:'蓝配四',   emoji:'🌀' },
+  { name:'蓝配五',   emoji:'🌊' },
+  { name:'绿配一',   emoji:'🟢' },
+  { name:'绿配二',   emoji:'🟩' },
+  { name:'绿配三',   emoji:'💚' },
+  { name:'绿配四',   emoji:'🍀' },
+  { name:'绿配五',   emoji:'🌿' },
+  { name:'白配一',   emoji:'⚪' },
+  { name:'白配二',   emoji:'⬜' },
+  { name:'白配三',   emoji:'🤍' },
+  { name:'白配四',   emoji:'◻️' }
+];
+const DBD_KILLERS = [
+  { name:'夹哥（设陷者）',     emoji:'🪤' },
+  { name:'小叮当（幽灵）',     emoji:'🔔' },
+  { name:'瘸子（农场主）',     emoji:'🪚' },
+  { name:'护士',               emoji:'💉' },
+  { name:'牢奶（妖巫）',       emoji:'🧙‍♀️' },
+  { name:'老杨（医生）',       emoji:'🩺' },
+  { name:'兔妈（女猎手）',     emoji:'🪓' },
+  { name:'弗莱迪（梦魇）',     emoji:'😴' },
+  { name:'小丑',               emoji:'🤡' },
+  { name:'凛妹（怨灵）',       emoji:'👻' },
+  { name:'军团',               emoji:'🔪' },
+  { name:'瘟疫',               emoji:'🦠' },
+  { name:'鬼面',               emoji:'🎭' },
+  { name:'鬼武士',             emoji:'⚔️' },
+  { name:'枪手',               emoji:'🔫' },
+  { name:'枯萎者',             emoji:'🥀' },
+  { name:'连体婴',             emoji:'👶' },
+  { name:'骗术师',             emoji:'🎯' },
+  { name:'暴君（NEMESIS）',    emoji:'💥' },
+  { name:'鸟姐（艺术家）',     emoji:'🐦' },
+  { name:'贞子',               emoji:'📺' },
+  { name:'影魔',               emoji:'🌑' },
+  { name:'威斯克（操纵者）',   emoji:'🕶️' },
+  { name:'恶骑士',             emoji:'🛡️' },
+  { name:'白骨商人',           emoji:'🦴' },
+  { name:'异形',               emoji:'👽' },
+  { name:'鬼娃（好孩子）',     emoji:'🪆' },
+  { name:'未知恶物',           emoji:'❓' },
+  { name:'巫妖',               emoji:'🔮' },
+  { name:'德古拉（黑暗之主）', emoji:'🦇' },
+  { name:'训犬师',             emoji:'🐕' },
+  { name:'金木研（食尸鬼）',   emoji:'🩸' },
+  { name:'飞头（克拉苏）',     emoji:'🪰' },
+  { name:'杰森（杀人魔）',     emoji:'🔱' },
+  { name:'审判者',             emoji:'⚖️' },
+  { name:'一号',               emoji:'1️⃣' },
+  { name:'玩具熊（电子玩偶）', emoji:'🧸' },
+  { name:'奇点',               emoji:'🌌' },
+  { name:'三角头（处刑者）',   emoji:'🔺' },
+  { name:'魔王',               emoji:'👹' },
+  { name:'门徒',               emoji:'🐷' },
+  { name:'巴布（食人魔）',     emoji:'⛓️' }
+];
+const SURVIVOR_ADDON_SETS = [
+  {
+    key:'addonMap', label:'🗺️ 地图钥匙烟雾配件', cat:'地图钥匙烟雾', emoji:'🗺️',
+    grades:['自选','红','紫','蓝','绿','白']
+  },
+  {
+    key:'addonTorch', label:'💡 手电配件', cat:'手电', emoji:'💡',
+    grades:['自选','黄','红','紫','蓝一','蓝二','绿一','绿二','绿三','绿四','绿五','白一','白二','白三','白四']
+  },
+  {
+    key:'addonTool', label:'🧰 修机拆钩配件', cat:'修机拆钩', emoji:'🧰',
+    grades:['自选','红','蓝一','蓝二','绿一','绿二','绿三','绿四','绿五','白一','白二','白三']
+  },
+  {
+    key:'addonMed', label:'🩹 医疗配件', cat:'医疗', emoji:'🩹',
+    grades:['自选','黄','红一','红二','紫一','紫二','蓝一','蓝二','绿一','绿二','绿三','绿四','白一','白二','白三']
+  }
+];
+function buildItems(list, defaultEmoji){
+  return list.map((raw, i) => {
+    const it = (typeof raw === 'string') ? { name: raw } : raw;
+    return {
+      name   : it.name,
+      short  : it.short || it.name,
+      emoji  : it.emoji || defaultEmoji || '🎁',
+      detail : it.detail || '',
+      c1     : it.c1 || PALETTE[i % PALETTE.length][0],
+      c2     : it.c2 || PALETTE[i % PALETTE.length][1]
+    };
+  });
 }
-
-const MODES = {
-  human : { items: buildItems(HUMAN_LIST)  },
-  hunter: { items: buildItems(HUNTER_LIST) },
-  talent: { items: TALENT_ITEMS            }
+const SURVIVOR_ADDON_MODES = SURVIVOR_ADDON_SETS.map(s => ({
+  key  : s.key,
+  label: s.label,
+  items: s.grades.map((g, i) => ({
+    name  : (g === '自选') ? ('自选' + s.cat + '配件') : (s.cat + '·' + g),
+    short : g,
+    emoji : s.emoji,
+    detail: s.cat + '配件',
+    c1    : PALETTE[i % PALETTE.length][0],
+    c2    : PALETTE[i % PALETTE.length][1]
+  }))
+}));
+const GAMES = {
+  idv: {
+    toggleText : '🎮 黎明杀机',
+    otherName  : '黎明杀机',
+    defaultMode: 'talent',
+    modes: [
+      { key:'human',  label:'🧑 随机人类', items: buildItems(HUMAN_LIST)   },
+      { key:'hunter', label:'👹 随机屠夫', items: buildItems(HUNTER_LIST)  },
+      { key:'talent', label:'🎯 随机天赋', items: buildItems(TALENT_ITEMS) }
+    ]
+  },
+  dbd: {
+    toggleText : '🎮 第五人格',
+    otherName  : '第五人格',
+    defaultMode: 'survivorPerk',
+    modes: [
+      { key:'survivorPerk', label:'🏃 人类技能',   items: buildItems(DBD_SURVIVOR_PERKS) },
+      { key:'killerPerk',   label:'💀 屠夫技能',   items: buildItems(DBD_KILLER_PERKS)   },
+      { key:'killerCharacter', label:'👹 随机屠夫', items: buildItems(DBD_KILLERS) },
+      { key:'item',         label:'🔦 人类手持物', items: buildItems(DBD_ITEMS)          },
+      { key:'killerAddon',  label:'⚙️ 屠夫配件',   items: buildItems(DBD_KILLER_ADDONS)  },
+      ...SURVIVOR_ADDON_MODES
+    ]
+  }
 };
-
 const canvas = document.getElementById('wheel');
 const ctx    = canvas.getContext('2d');
-const S      = canvas.width;  
-const R      = S / 2 - 18;     
+const S      = canvas.width;
+const R      = S / 2 - 18;
 const offCanvas = document.createElement('canvas');
 offCanvas.width  = S;
 offCanvas.height = S;
 const offCtx = offCanvas.getContext('2d');
 const FONT_FAMILY = 'system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-const TEXT_OUTER     = R - 46;      
-const TEXT_INNER_MIN = 112;        
+const TEXT_OUTER     = R - 46;
+const TEXT_INNER_MIN = 112;
 const TEXT_MAX_W     = TEXT_OUTER - TEXT_INNER_MIN;
+const MAX_LABELED_SLICES = 60;
 const prefersReducedMotion =
   window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-let items    = [];               
-let N        = 0;                 
-let SEG      = 0;                   
-let TEXTS    = [];                    
-let rotation = -Math.PI / 2;          
+let items    = [];
+let N        = 0;
+let SEG      = 0;
+let TEXTS    = [];
+let rotation = -Math.PI / 2;
 let spinning = false;
-let spinToken = 0;                   
+let spinToken = 0;
+let currentGame = 'idv';
 let currentMode = 'talent';
-
+let appliedKey  = '';
+const usedMap = new Map();
+let isQuadMode = false;
+let quadSpinning = false;
+const quadWheels = [];
+let quadInited = false;
+const QUAD_MODE_KEYS = ['survivorPerk', 'killerPerk'];
+const singleWheelWrap = document.getElementById('singleWheelWrap');
+const quadWheelWrap   = document.getElementById('quadWheelWrap');
+const quadGrid        = document.getElementById('quadGrid');
+const quadSpinBtn     = document.getElementById('quadSpinBtn');
+function currentKey(){
+  return currentGame + ':' + currentMode;
+}
+function getUsed(){
+  const k = currentKey();
+  if (!usedMap.has(k)) usedMap.set(k, new Set());
+  return usedMap.get(k);
+}
+function getPool(){
+  const used = getUsed();
+  const pool = [];
+  for (let i = 0; i < N; i++){
+    if (!used.has(i)) pool.push(i);
+  }
+  return pool;
+}
 function computeTexts(){
+  const dense = N > MAX_LABELED_SLICES;
   const out = [];
   for (const it of items){
+    if (dense){ out.push(null); continue; }
     const raw = it.short || it.name;
     let chosen = null;
     for (let fs = 30; fs >= 11; fs--){
       ctx.font = `800 ${fs}px ${FONT_FAMILY}`;
       const w = ctx.measureText(raw).width;
       if (w > TEXT_MAX_W) continue;
-      const rIn = TEXT_OUTER - w;            
+      const rIn = TEXT_OUTER - w;
       if (rIn * SEG >= fs * 1.15){
         chosen = { fs, text: raw };
         break;
       }
     }
-
-    if (!chosen){                             
+    if (!chosen){
       const fs = 11;
       ctx.font = `800 ${fs}px ${FONT_FAMILY}`;
       let t = raw;
@@ -483,8 +1095,8 @@ function computeTexts(){
   }
   return out;
 }
-
 function renderStaticWheel(){
+  const dense = N > MAX_LABELED_SLICES;
   offCtx.clearRect(0, 0, S, S);
   offCtx.save();
   offCtx.translate(S / 2, S / 2);
@@ -506,33 +1118,37 @@ function renderStaticWheel(){
     offCtx.closePath();
     offCtx.fillStyle = grad;
     offCtx.fill();
-    offCtx.lineWidth = 3;
-    offCtx.strokeStyle = 'rgba(255,255,255,0.85)';
-    offCtx.stroke();
-  }
-
-  for (let i = 0; i < N; i++){
-    const mid  = i * SEG + SEG / 2;
-    const { fs, text } = TEXTS[i];
-    offCtx.save();
-    offCtx.rotate(mid);
-    offCtx.font = `800 ${fs}px ${FONT_FAMILY}`;
-    offCtx.textBaseline = 'middle';
-    offCtx.fillStyle = '#ffffff';
-    offCtx.shadowColor = 'rgba(0,0,0,.45)';
-    offCtx.shadowBlur = 6;
-    const norm = ((mid % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-    if (norm > Math.PI / 2 && norm < Math.PI * 1.5){
-      offCtx.rotate(Math.PI);
-      offCtx.textAlign = 'left';
-      offCtx.fillText(text, -TEXT_OUTER, 0);
-    } else {
-      offCtx.textAlign = 'right';
-      offCtx.fillText(text, TEXT_OUTER, 0);
+    if (!dense){
+      offCtx.lineWidth = 3;
+      offCtx.strokeStyle = 'rgba(255,255,255,0.85)';
+      offCtx.stroke();
     }
-    offCtx.restore();
   }
-
+  if (!dense){
+    for (let i = 0; i < N; i++){
+      const info = TEXTS[i];
+      if (!info) continue;
+      const mid  = i * SEG + SEG / 2;
+      const { fs, text } = info;
+      offCtx.save();
+      offCtx.rotate(mid);
+      offCtx.font = `800 ${fs}px ${FONT_FAMILY}`;
+      offCtx.textBaseline = 'middle';
+      offCtx.fillStyle = '#ffffff';
+      offCtx.shadowColor = 'rgba(0,0,0,.45)';
+      offCtx.shadowBlur = 6;
+      const norm = ((mid % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      if (norm > Math.PI / 2 && norm < Math.PI * 1.5){
+        offCtx.rotate(Math.PI);
+        offCtx.textAlign = 'left';
+        offCtx.fillText(text, -TEXT_OUTER, 0);
+      } else {
+        offCtx.textAlign = 'right';
+        offCtx.fillText(text, TEXT_OUTER, 0);
+      }
+      offCtx.restore();
+    }
+  }
   offCtx.beginPath();
   offCtx.arc(0, 0, 74, 0, Math.PI * 2);
   offCtx.fillStyle = '#170f2c';
@@ -542,7 +1158,6 @@ function renderStaticWheel(){
   offCtx.stroke();
   offCtx.restore();
 }
-
 function drawWheel(){
   ctx.clearRect(0, 0, S, S);
   ctx.save();
@@ -551,23 +1166,65 @@ function drawWheel(){
   ctx.drawImage(offCanvas, -S / 2, -S / 2);
   ctx.restore();
 }
-
 const spinBtn      = document.getElementById('spinBtn');
 const resultCard   = document.getElementById('resultCard');
 const resultEmoji  = document.getElementById('resultEmoji');
 const resultName   = document.getElementById('resultName');
 const resultDetail = document.getElementById('resultDetail');
+const modeList     = document.getElementById('modeList');
+const gameToggle   = document.getElementById('gameToggle');
+const resetBtn     = document.getElementById('resetBtn');
+const subTip       = document.getElementById('subTip');
+function updateSpinState(){
+  const used = getUsed();
+  const left = Math.max(0, N - used.size);
+  resetBtn.disabled = (isQuadMode ? quadSpinning : spinning) || used.size === 0;
+  resetBtn.textContent = left > 0
+    ? `🔄 重置 (剩 ${left})`
+    : '🔄 重置 (已抽完)';
+  resetBtn.setAttribute('aria-label',
+    left > 0 ? `重置记录，当前还剩 ${left} 个未抽` : '重置记录，全部已抽完');
+  if (isQuadMode){
+    spinBtn.disabled = true;
+    quadSpinBtn.disabled = quadSpinning || left <= 0;
+    if (left <= 0){
+      quadSpinBtn.textContent = '已抽完';
+      quadSpinBtn.setAttribute('aria-label', '已抽完，请按重置键');
+    } else {
+      quadSpinBtn.textContent = used.size > 0 ? '再来一次' : '开始抽奖';
+      quadSpinBtn.setAttribute('aria-label', used.size > 0 ? '再来一次' : '开始抽奖');
+    }
+  } else {
+    quadSpinBtn.disabled = true;
+    if (spinning) return;
+    if (left <= 0){
+      spinBtn.disabled = true;
+      spinBtn.textContent = '已抽完';
+      spinBtn.setAttribute('aria-label', '已抽完，请按重置键');
+    } else {
+      spinBtn.disabled = false;
+      spinBtn.textContent = used.size > 0 ? '再来' : '开始';
+      spinBtn.setAttribute('aria-label', used.size > 0 ? '再来一次' : '开始抽奖');
+    }
+  }
+}
 function easeOutQuart(t){ return 1 - Math.pow(1 - t, 4); }
 function spin(){
-  if (spinning) return;
+  if (isQuadMode || spinning || !N) return;
+  const pool = getPool();
+  if (!pool.length){
+    updateSpinState();
+    return;
+  }
   spinning = true;
   const my = ++spinToken;
   spinBtn.disabled = true;
   spinBtn.textContent = '抽奖中';
   spinBtn.setAttribute('aria-label', '抽奖中');
+  resetBtn.disabled = true;
   resultCard.classList.remove('show');
-  const idx = Math.floor(Math.random() * N);         
-  const targetMod = -Math.PI / 2 - (idx + 0.5) * SEG; 
+  const idx = pool[Math.floor(Math.random() * pool.length)];
+  const targetMod = -Math.PI / 2 - (idx + 0.5) * SEG;
   const startRot = rotation;
   const turns = prefersReducedMotion ? 1 : (6 + Math.floor(Math.random() * 3));
   const k = Math.ceil((startRot + turns * Math.PI * 2 - targetMod) / (Math.PI * 2));
@@ -575,7 +1232,7 @@ function spin(){
   const duration = prefersReducedMotion ? 320 : (3600 + Math.random() * 700);
   const t0 = performance.now();
   function frame(now){
-    if (my !== spinToken) return;                   
+    if (my !== spinToken) return;
     const p = Math.min(1, (now - t0) / duration);
     rotation = startRot + (endRot - startRot) * easeOutQuart(p);
     drawWheel();
@@ -584,63 +1241,356 @@ function spin(){
     } else {
       rotation = endRot % (Math.PI * 2);
       spinning = false;
-      spinBtn.disabled = false;
-      spinBtn.textContent = '再来';
-      spinBtn.setAttribute('aria-label', '再来一次');
+      getUsed().add(idx);
       showResult(idx);
+      updateSpinState();
     }
   }
   requestAnimationFrame(frame);
 }
-
 function showResult(idx){
   const it = items[idx];
   if (!it) return;
   resultEmoji.textContent = it.emoji || '🎁';
-  resultName.textContent   = it.name;       
-  resultDetail.textContent = it.detail || ''; 
+  resultName.textContent   = it.name;
+  resultDetail.textContent = it.detail || '';
   resultCard.classList.add('show');
   setTimeout(() => {
     if (!resultCard.classList.contains('show')) return;
     resultCard.scrollIntoView({ behavior:'smooth', block:'nearest' });
   }, 120);
 }
-
-function setMode(mode){
-  if (!MODES[mode]) return;
-  if (mode === currentMode) return;  
-  currentMode = mode;
-  spinToken++;                  
+function initQuadDOM(){
+  if (quadInited) return;
+  quadInited = true;
+  for (let i = 0; i < 4; i++){
+    const div = document.createElement('div');
+    div.className = 'mini-wheel';
+    div.innerHTML = `
+      <canvas width="360" height="360" aria-hidden="true"></canvas>
+      <div class="pointer" aria-hidden="true"></div>
+      <div class="mini-result" id="miniResult${i}">—</div>
+    `;
+    quadGrid.appendChild(div);
+    const canvasEl = div.querySelector('canvas');
+    const ctxEl = canvasEl.getContext('2d');
+    const offEl = document.createElement('canvas');
+    offEl.width = 360;
+    offEl.height = 360;
+    const offCtxEl = offEl.getContext('2d');
+    quadWheels.push({
+      canvas: canvasEl,
+      ctx: ctxEl,
+      offCanvas: offEl,
+      offCtx: offCtxEl,
+      S: 360,
+      R: 360 / 2 - 12,
+      items: [],  
+      N: 0,
+      SEG: 0,
+      TEXTS: [],
+      rotation: -Math.PI / 2,
+      spinning: false,
+      resultIndex: -1,
+      resultEl: div.querySelector('.mini-result')
+    });
+  }
+}
+function computeQuadTexts(wheel, globalItems){
+  const { items: idxList, N, SEG, ctx: wCtx, R: wR } = wheel;
+  const TEXT_OUTER_Q = wR - 30;
+  const TEXT_INNER_MIN_Q = 45;
+  const TEXT_MAX_W_Q = TEXT_OUTER_Q - TEXT_INNER_MIN_Q;
+  const dense = N > MAX_LABELED_SLICES;
+  const out = [];
+  for (const origIdx of idxList){
+    if (dense){ out.push(null); continue; }
+    const it = globalItems[origIdx];
+    const raw = it.short || it.name;
+    let chosen = null;
+    for (let fs = 18; fs >= 8; fs--){
+      wCtx.font = `800 ${fs}px ${FONT_FAMILY}`;
+      const w = wCtx.measureText(raw).width;
+      if (w > TEXT_MAX_W_Q) continue;
+      const rIn = TEXT_OUTER_Q - w;
+      if (rIn * SEG >= fs * 1.15){
+        chosen = { fs, text: raw };
+        break;
+      }
+    }
+    if (!chosen){
+      const fs = 8;
+      wCtx.font = `800 ${fs}px ${FONT_FAMILY}`;
+      let t = raw;
+      while (t.length > 1 && wCtx.measureText(t + '…').width > TEXT_MAX_W_Q){
+        t = t.slice(0, -1);
+      }
+      chosen = { fs, text: t.length < raw.length ? t + '…' : t };
+    }
+    out.push(chosen);
+  }
+  return out;
+}
+function renderQuadStatic(wheel, globalItems){
+  const { offCtx: oCtx, S: wS, R: wR, N: wN, SEG: wSeg, items: idxList, TEXTS: wTexts } = wheel;
+  const dense = wN > MAX_LABELED_SLICES;
+  oCtx.clearRect(0, 0, wS, wS);
+  oCtx.save();
+  oCtx.translate(wS / 2, wS / 2);
+  oCtx.beginPath();
+  oCtx.arc(0, 0, wR + 5, 0, Math.PI * 2);
+  oCtx.lineWidth = 8;
+  oCtx.strokeStyle = 'rgba(255,255,255,0.9)';
+  oCtx.stroke();
+  for (let i = 0; i < wN; i++){
+    const a0 = i * wSeg;
+    const a1 = a0 + wSeg;
+    const it = globalItems[idxList[i]];
+    const grad = oCtx.createRadialGradient(0, 0, 15, 0, 0, wR);
+    grad.addColorStop(0, it.c1);
+    grad.addColorStop(1, it.c2);
+    oCtx.beginPath();
+    oCtx.moveTo(0, 0);
+    oCtx.arc(0, 0, wR, a0, a1);
+    oCtx.closePath();
+    oCtx.fillStyle = grad;
+    oCtx.fill();
+    if (!dense){
+      oCtx.lineWidth = 1.5;
+      oCtx.strokeStyle = 'rgba(255,255,255,0.8)';
+      oCtx.stroke();
+    }
+  }
+  if (!dense){
+    const TEXT_OUTER_Q = wR - 30;
+    for (let i = 0; i < wN; i++){
+      const info = wTexts[i];
+      if (!info) continue;
+      const mid = i * wSeg + wSeg / 2;
+      const { fs, text } = info;
+      oCtx.save();
+      oCtx.rotate(mid);
+      oCtx.font = `800 ${fs}px ${FONT_FAMILY}`;
+      oCtx.textBaseline = 'middle';
+      oCtx.fillStyle = '#fff';
+      oCtx.shadowColor = 'rgba(0,0,0,.45)';
+      oCtx.shadowBlur = 4;
+      const norm = ((mid % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      if (norm > Math.PI / 2 && norm < Math.PI * 1.5){
+        oCtx.rotate(Math.PI);
+        oCtx.textAlign = 'left';
+        oCtx.fillText(text, -TEXT_OUTER_Q, 0);
+      } else {
+        oCtx.textAlign = 'right';
+        oCtx.fillText(text, TEXT_OUTER_Q, 0);
+      }
+      oCtx.restore();
+    }
+  }
+  oCtx.beginPath();
+  oCtx.arc(0, 0, 36, 0, Math.PI * 2);
+  oCtx.fillStyle = '#170f2c';
+  oCtx.fill();
+  oCtx.lineWidth = 2;
+  oCtx.strokeStyle = 'rgba(255,255,255,.25)';
+  oCtx.stroke();
+  oCtx.restore();
+}
+function drawQuadWheel(wheel){
+  const { ctx: wCtx, S: wS, rotation: wRot, offCanvas: wOff } = wheel;
+  wCtx.clearRect(0, 0, wS, wS);
+  wCtx.save();
+  wCtx.translate(wS / 2, wS / 2);
+  wCtx.rotate(wRot);
+  wCtx.drawImage(wOff, -wS / 2, -wS / 2);
+  wCtx.restore();
+}
+function assignQuadItems(globalItems, usedSet){
+  const allIndices = [...Array(globalItems.length).keys()];
+  const remaining = allIndices.filter(i => !usedSet.has(i));
+  for (let i = remaining.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [remaining[i], remaining[j]] = [remaining[j], remaining[i]];
+  }
+  const parts = [[], [], [], []];
+  remaining.forEach((idx, i) => parts[i % 4].push(idx));
+  for (let w = 0; w < 4; w++){
+    const wheel = quadWheels[w];
+    wheel.items = parts[w];
+    wheel.N = parts[w].length;
+    wheel.SEG = wheel.N ? Math.PI * 2 / wheel.N : 0;
+    wheel.rotation = -Math.PI / 2;
+    wheel.resultIndex = -1;
+    wheel.resultEl.textContent = '—';
+    if (wheel.N > 0){
+      wheel.TEXTS = computeQuadTexts(wheel, globalItems);
+      renderQuadStatic(wheel, globalItems);
+      drawQuadWheel(wheel);
+    } else {
+      wheel.TEXTS = [];
+      wheel.ctx.clearRect(0, 0, wheel.S, wheel.S);
+    }
+  }
+}
+function spinQuad(){
+  if (quadSpinning) return;
+  const used = getUsed();
+  const total = items.length;
+  const remainingCount = total - used.size;
+  if (remainingCount <= 0){
+    updateSpinState();
+    return;
+  }
+  if (used.size > 0){
+    const ok = confirm('第二次抽奖会随机打乱转盘然后从剩下的技能中随机四个。是否继续？');
+    if (!ok) return;
+  }
+  if (used.size > 0){
+    assignQuadItems(items, used);
+  }
+  quadSpinning = true;
+  updateSpinState();
+  quadSpinBtn.disabled = true;
+  quadSpinBtn.textContent = '抽奖中';
+  const targets = [];
+  for (let w = 0; w < 4; w++){
+    const wheel = quadWheels[w];
+    if (wheel.N === 0){
+      targets.push(null);
+    } else {
+      targets.push(Math.floor(Math.random() * wheel.N));
+    }
+  }
+  let completed = 0;
+  const totalSpinning = targets.filter(t => t !== null).length;
+  if (totalSpinning === 0){
+    quadSpinning = false;
+    updateSpinState();
+    return;
+  }
+  for (let w = 0; w < 4; w++){
+    const wheel = quadWheels[w];
+    const localIdx = targets[w];
+    if (localIdx === null) continue;
+    const wSeg = wheel.SEG;
+    const targetMod = -Math.PI / 2 - (localIdx + 0.5) * wSeg;
+    const startRot = wheel.rotation;
+    const turns = prefersReducedMotion ? 1 : (5 + Math.floor(Math.random() * 3));
+    const k = Math.ceil((startRot + turns * Math.PI * 2 - targetMod) / (Math.PI * 2));
+    const endRot = targetMod + k * Math.PI * 2;
+    const duration = prefersReducedMotion ? 320 : (3000 + Math.random() * 800);
+    const t0 = performance.now();
+    wheel.spinning = true;
+    function frame(now){
+      const p = Math.min(1, (now - t0) / duration);
+      wheel.rotation = startRot + (endRot - startRot) * easeOutQuart(p);
+      drawQuadWheel(wheel);
+      if (p < 1){
+        requestAnimationFrame(frame);
+      } else {
+        wheel.rotation = endRot % (Math.PI * 2);
+        wheel.spinning = false;
+        wheel.resultIndex = localIdx;
+        const origIdx = wheel.items[localIdx];
+        const it = items[origIdx];
+        wheel.resultEl.textContent = it.emoji + ' ' + it.name;
+        getUsed().add(origIdx);
+        completed++;
+        if (completed === totalSpinning){
+          quadSpinning = false;
+          updateSpinState();
+          quadSpinBtn.disabled = false;
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+}
+function resetCurrent(){
+  if (isQuadMode){
+    if (quadSpinning) return;
+    getUsed().clear();
+    assignQuadItems(items, getUsed());
+    updateSpinState();
+  } else {
+    if (spinning) return;
+    getUsed().clear();
+    resultCard.classList.remove('show');
+    updateSpinState();
+  }
+}
+function renderModeButtons(){
+  const game = GAMES[currentGame];
+  modeList.innerHTML = '';
+  game.modes.forEach(m => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mode-btn';
+    btn.dataset.mode = m.key;
+    btn.textContent = m.label;
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', () => applyMode(m.key));
+    modeList.appendChild(btn);
+  });
+}
+function applyMode(modeKey, force){
+  const game = GAMES[currentGame];
+  const mode = game.modes.find(m => m.key === modeKey);
+  if (!mode) return;
+  const key = currentGame + ':' + modeKey;
+  if (!force && key === appliedKey) return;
+  appliedKey  = key;
+  currentMode = modeKey;
+  spinToken++;
   spinning = false;
-  items = MODES[mode].items;
+  quadSpinning = false;
+  items = mode.items;
   N     = items.length;
   SEG   = Math.PI * 2 / N;
-  TEXTS = computeTexts();
-  rotation = -Math.PI / 2;      
-  spinBtn.disabled = false;
-  spinBtn.textContent = '开始';
-  spinBtn.setAttribute('aria-label', '开始抽奖');
-  resultCard.classList.remove('show');
-  document.querySelectorAll('.mode-btn').forEach(btn => {
-    const on = btn.dataset.mode === mode;
+  isQuadMode = currentGame === 'dbd' && QUAD_MODE_KEYS.includes(modeKey);
+  if (isQuadMode){
+    singleWheelWrap.style.display = 'none';
+    quadWheelWrap.style.display = 'block';
+    resultCard.classList.remove('show');
+    initQuadDOM();
+    assignQuadItems(items, getUsed());
+    subTip.textContent = '四个转盘将同时抽取，结果在下方显示';
+    quadSpinBtn.disabled = false;
+  } else {
+    singleWheelWrap.style.display = 'block';
+    quadWheelWrap.style.display = 'none';
+    resultCard.classList.remove('show');
+    TEXTS = computeTexts();
+    rotation = -Math.PI / 2;
+    subTip.textContent = N > MAX_LABELED_SLICES
+      ? `点击中间按钮开始抽奖（共 ${N} 项，结果请看下方卡片）`
+      : '点击中间按钮开始抽奖';
+    renderStaticWheel();
+    drawWheel();
+  }
+  modeList.querySelectorAll('.mode-btn').forEach(btn => {
+    const on = btn.dataset.mode === modeKey;
     btn.classList.toggle('active', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
-  renderStaticWheel();
-  drawWheel();
+  updateSpinState();
 }
-
-document.querySelectorAll('.mode-btn').forEach(btn => {
-  btn.addEventListener('click', () => setMode(btn.dataset.mode));
+function setGame(gameKey){
+  const game = GAMES[gameKey];
+  if (!game) return;
+  currentGame = gameKey;
+  gameToggle.textContent = game.toggleText;
+  gameToggle.setAttribute('aria-label', '切换至' + game.otherName);
+  renderModeButtons();
+  applyMode(game.defaultMode, true);
+}
+gameToggle.addEventListener('click', () => {
+  setGame(currentGame === 'idv' ? 'dbd' : 'idv');
 });
-
-items = MODES[currentMode].items;
-N     = items.length;
-SEG   = Math.PI * 2 / N;
-TEXTS = computeTexts();
-renderStaticWheel();
-drawWheel();
+resetBtn.addEventListener('click', resetCurrent);
 spinBtn.addEventListener('click', spin);
+quadSpinBtn.addEventListener('click', spinQuad);
+setGame('idv');
 </script>
 </body>
 </html>

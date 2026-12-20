@@ -1,0 +1,52 @@
+With You
+作词：-
+作曲：Cashew
+演唱：-
+
+easy：
+总物量：133
+tap数量：119
+filck数量：0
+hold数量：14
+难度定数：2.6
+谱面作者：CHROMA PULSE
+
+normal：
+总物量：234
+tap数量：215
+filck数量：0
+hold数量：19
+难度定数：5.1
+谱面作者：CHROMA PULSE
+
+hard：
+总物量：371
+tap数量：354
+filck数量：0
+hold数量：17
+难度定数：8.1
+谱面作者：CHROMA PULSE
+
+expert：
+总物量：539
+tap数量：528
+filck数量：0
+hold数量：11
+难度定数：11.2
+谱面作者：CHROMA PULSE
+
+master：
+总物量：700
+tap数量：689
+filck数量：0
+hold数量：11
+难度定数：14.3
+谱面作者：CHROMA PULSE
+
+insane：
+总物量：917
+tap数量：905
+filck数量：0
+hold数量：12
+难度定数：16.9
+谱面作者：CHROMA PULSE

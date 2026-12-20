@@ -1,0 +1,52 @@
+DYE
+作词：AVTechNO!
+作曲：AVTechNO!
+演唱：巡音ルカ
+
+easy：
+总物量：158
+tap数量：143
+filck数量：0
+hold数量：15
+难度定数：2.5
+谱面作者：CHROMA PULSE
+
+normal：
+总物量：277
+tap数量：254
+filck数量：0
+hold数量：23
+难度定数：5.0
+谱面作者：CHROMA PULSE
+
+hard：
+总物量：458
+tap数量：441
+filck数量：0
+hold数量：17
+难度定数：8.1
+谱面作者：CHROMA PULSE
+
+expert：
+总物量：657
+tap数量：642
+filck数量：0
+hold数量：15
+难度定数：11.2
+谱面作者：CHROMA PULSE
+
+master：
+总物量：867
+tap数量：851
+filck数量：0
+hold数量：16
+难度定数：14.3
+谱面作者：CHROMA PULSE
+
+insane：
+总物量：1105
+tap数量：1089
+filck数量：0
+hold数量：16
+难度定数：16.9
+谱面作者：CHROMA PULSE

@@ -1,0 +1,60 @@
+Trap Crow
+作词：-
+作曲：Puru
+演唱：-
+
+easy：
+总物量：129
+tap数量：106
+filck数量：0
+hold数量：23
+难度定数：2.5
+谱面作者：CHROMA PULSE
+
+normal：
+总物量：226
+tap数量：202
+filck数量：0
+hold数量：24
+难度定数：5.0
+谱面作者：CHROMA PULSE
+
+hard：
+总物量：364
+tap数量：348
+filck数量：0
+hold数量：16
+难度定数：8.1
+谱面作者：CHROMA PULSE
+
+expert：
+总物量：527
+tap数量：514
+filck数量：0
+hold数量：13
+难度定数：11.2
+谱面作者：CHROMA PULSE
+
+master：
+总物量：709
+tap数量：696
+filck数量：0
+hold数量：13
+难度定数：14.3
+谱面作者：CHROMA PULSE
+
+insane：
+总物量：902
+tap数量：889
+filck数量：0
+hold数量：13
+难度定数：16.9
+谱面作者：CHROMA PULSE
+
+another：
+总物量：1127
+tap数量：1114
+filck数量：0
+hold数量：13
+难度定数：19.6
+谱面作者：CHROMA PULSE

@@ -1,0 +1,60 @@
+Entrance to the Chaos
+作词：-
+作曲：打打だいず VS. siromaru
+演唱：-
+
+easy：
+总物量：114
+tap数量：100
+filck数量：0
+hold数量：14
+难度定数：2.8
+谱面作者：CHROMA PULSE
+
+normal：
+总物量：199
+tap数量：181
+filck数量：0
+hold数量：18
+难度定数：5.3
+谱面作者：CHROMA PULSE
+
+hard：
+总物量：324
+tap数量：309
+filck数量：0
+hold数量：15
+难度定数：8.4
+谱面作者：CHROMA PULSE
+
+expert：
+总物量：467
+tap数量：454
+filck数量：0
+hold数量：13
+难度定数：11.5
+谱面作者：CHROMA PULSE
+
+master：
+总物量：609
+tap数量：596
+filck数量：0
+hold数量：13
+难度定数：14.6
+谱面作者：CHROMA PULSE
+
+insane：
+总物量：790
+tap数量：777
+filck数量：0
+hold数量：13
+难度定数：17.2
+谱面作者：CHROMA PULSE
+
+another：
+总物量：980
+tap数量：966
+filck数量：0
+hold数量：14
+难度定数：19.8
+谱面作者：CHROMA PULSE

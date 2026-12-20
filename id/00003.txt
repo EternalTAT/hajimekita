@@ -1,0 +1,60 @@
+Galaxy Striker
+作词：-
+作曲：M2U
+演唱：-
+
+easy：
+总物量：72
+tap数量：65
+filck数量：0
+hold数量：7
+难度定数：2.6
+谱面作者：CHROMA PULSE
+
+normal：
+总物量：127
+tap数量：120
+filck数量：0
+hold数量：7
+难度定数：5.1
+谱面作者：CHROMA PULSE
+
+hard：
+总物量：206
+tap数量：201
+filck数量：0
+hold数量：5
+难度定数：8.1
+谱面作者：CHROMA PULSE
+
+expert：
+总物量：293
+tap数量：289
+filck数量：0
+hold数量：4
+难度定数：11.2
+谱面作者：CHROMA PULSE
+
+master：
+总物量：390
+tap数量：386
+filck数量：0
+hold数量：4
+难度定数：14.3
+谱面作者：CHROMA PULSE
+
+insane：
+总物量：512
+tap数量：509
+filck数量：0
+hold数量：3
+难度定数：17.0
+谱面作者：CHROMA PULSE
+
+another：
+总物量：623
+tap数量：620
+filck数量：0
+hold数量：3
+难度定数：19.6
+谱面作者：CHROMA PULSE

@@ -37,8 +37,6 @@
     letter-spacing:.5px;
     min-height:20px;
   }
-
-  /* ---------- 顶部按钮 ---------- */
   .back-btn{
     position:fixed; top:16px; left:16px; z-index:60;
     padding:10px 16px; border-radius:999px;
@@ -52,7 +50,6 @@
   }
   .back-btn:hover{ transform:translateX(-3px); background:rgba(255,255,255,.16); color:#fff; }
   .back-btn:active{ transform:translateX(-3px) scale(.95); }
-
   .settings-wrap{ position:fixed; top:16px; right:16px; z-index:60; }
   .settings-btn{
     width:44px; height:44px; border-radius:50%;
@@ -107,8 +104,6 @@
     text-align:left;
   }
   .settings-menu .settings-title:not(:first-child){ margin-top:4px; }
-
-  /* ---------- 首页游戏选择 ---------- */
   .home{
     width:100%; max-width:460px;
     text-align:center;
@@ -157,8 +152,6 @@
     -webkit-background-clip:text; background-clip:text; color:transparent;
   }
   .gc-desc{ font-size:12.5px; color:#b9aede; letter-spacing:.4px; }
-
-  /* ---------- 模式面板 ---------- */
   .mode-panel{
     position:fixed;
     right:clamp(12px, 2.6vw, 34px);
@@ -222,8 +215,6 @@
     border-color:rgba(110,231,200,.3);
     color:#8fc9bb;
   }
-
-  /* ---------- 转盘 ---------- */
   .wheel-area{
     display:grid;
     grid-template-columns:1fr;
@@ -231,7 +222,6 @@
     width:100%;
   }
   .wheel-area > *{ grid-area:1 / 1; }
-
   .wheel-wrap{
     position:relative;
     width:min(86vw, 420px);
@@ -241,15 +231,23 @@
   }
   .wheel-wrap::before{
     content:"";
-    position:absolute; inset:-14px;
+    position:absolute; inset:-18px;
     border-radius:50%;
-    background:conic-gradient(from 0deg,#ffd76a,#ff7ba9,#8f7bff,#5ce1e6,#ffd76a);
-    filter:blur(16px);
-    opacity:.45;
+    background:radial-gradient(circle at 50% 50%,
+      rgba(255,215,106,.50) 0%,
+      rgba(255,123,169,.30) 34%,
+      rgba(143,123,255,.20) 58%,
+      rgba(92,225,230,.13) 74%,
+      transparent 82%);
     z-index:0;
-    animation:glow 6s linear infinite;
+    opacity:.9;
+    will-change:transform, opacity;
+    animation:glow 4.5s ease-in-out infinite;
   }
-  @keyframes glow{ to{ transform:rotate(360deg); } }
+  @keyframes glow{
+    0%,100%{ opacity:.45; transform:scale(1); }
+    50%{ opacity:1; transform:scale(1.05); }
+  }
   canvas{
     position:relative;
     z-index:1;
@@ -299,8 +297,6 @@
   #spinBtn:active:not(:disabled){ transform:translate(-50%,-50%) scale(.94); }
   #spinBtn:disabled{ cursor:not-allowed; filter:grayscale(.45) brightness(.85); }
   #spinBtn:focus-visible{ outline:3px solid #ffe79b; outline-offset:4px; }
-
-  /* ---------- 四转盘布局 ---------- */
   .quad-wheel-wrap{
     width:min(86vw, 420px);
     margin:0 auto;
@@ -406,8 +402,6 @@
   .quad-spin-btn:hover:not(:disabled){ transform:scale(1.05); }
   .quad-spin-btn:active:not(:disabled){ transform:scale(.96); }
   .quad-spin-btn:disabled{ cursor:not-allowed; filter:grayscale(.45) brightness(.85); }
-
-  /* ---------- 结果卡片 ---------- */
   .result-card{
     margin:22px auto 0;
     width:100%;
@@ -458,8 +452,6 @@
     letter-spacing:.2px;
   }
   .result-detail:empty{ display:none; }
-
-  /* ---------- 状态条 ---------- */
   .status-line{
     width:100%; max-width:420px;
     margin:16px auto 0;
@@ -481,8 +473,6 @@
     background:linear-gradient(90deg,#6ee7c8,#ffe79b,#ffb347);
     transition:width .5s cubic-bezier(.2,.8,.3,1);
   }
-
-  /* ---------- 抽奖记录 ---------- */
   .history-panel{
     width:100%;
     margin:16px auto 0;
@@ -529,8 +519,6 @@
     white-space:nowrap;
   }
   .history-sep{ color:#6f639c; align-self:center; }
-
-  /* ---------- 提示 / 彩纸 ---------- */
   .toast{
     position:fixed; left:50%; bottom:26px;
     transform:translate(-50%,14px);
@@ -568,7 +556,6 @@
     border:0;
   }
   button:focus-visible{ outline:2px solid #ffe79b; outline-offset:3px; }
-
   @media (max-width:360px){
     .result-emoji{ width:58px; height:58px; font-size:32px; }
     .result-name{ font-size:19px; }
@@ -628,11 +615,151 @@
   html.motion-none .toast{ transition:none; }
   html.motion-none .confetti{ display:none; }
   html.motion-none .mini-result.is-spinning{ animation:none; }
+  .talent-gen{ width:100%; margin-top:4px; text-align:left; }
+  .tg-head{ text-align:center; margin-bottom:16px; }
+  .tg-title{
+    font-size:20px; font-weight:800; letter-spacing:1px; margin:0 0 6px;
+    background:linear-gradient(90deg,#5aa8ff,#b48cff 50%,#f5c542);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .tg-sub{ margin:0; color:#8b93a7; font-size:12.5px; letter-spacing:.5px; }
+  .tg-modes{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .tg-mode-btn{
+    cursor:pointer; padding:13px 15px; font-size:14px; border-radius:12px;
+    border:1px solid #2b3244;
+    background:linear-gradient(180deg, #1a1f2b, #141821);
+    color:#e6e9ef; font-family:inherit;
+    transition:all .18s ease; letter-spacing:.4px; line-height:1.5;
+    text-align:left;
+  }
+  .tg-mode-btn small{
+    display:block; color:#7d869c; font-size:11px; margin-top:4px;
+    letter-spacing:0; font-weight:400;
+  }
+  .tg-mode-btn:hover{
+    border-color:#4a7dff; color:#fff; transform:translateY(-1px);
+    box-shadow:0 8px 24px rgba(74,125,255,.22);
+  }
+  .tg-mode-btn:active{ transform:translateY(0); }
+
+  .tg-display-switch{
+    display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
+    margin-bottom:18px; font-size:12px; color:#7d869c;
+  }
+  .tg-display-switch span{ align-self:center; margin-right:4px; }
+  .tg-disp-btn{
+    cursor:pointer; padding:6px 14px; border-radius:8px;
+    border:1px solid #2b3244; background:#141821; color:#8b93a7;
+    font-size:12px; font-family:inherit; transition:all .15s ease;
+  }
+  .tg-disp-btn:hover{ border-color:#4a7dff; color:#fff; }
+  .tg-disp-btn.active{ background:#1d2a3d; border-color:#4a7dff; color:#7cc0ff; }
+  #tgResult .card{
+    background:linear-gradient(180deg, #151924, #10131b);
+    border:1px solid #262b36; border-radius:18px; padding:22px 20px;
+    animation:tgPop .28s ease;
+  }
+  @keyframes tgPop{
+    from{ opacity:0; transform:translateY(8px) scale(.99); }
+    to  { opacity:1; transform:translateY(0) scale(1); }
+  }
+  #tgResult .card-head{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:10px; padding-bottom:16px;
+    border-bottom:1px dashed #2a3040;
+  }
+  #tgResult .mode-tag{
+    font-size:12.5px; color:#9aa4bb; background:#1c2230;
+    border:1px solid #2b3446; padding:5px 11px; border-radius:999px;
+  }
+  #tgResult .points{ font-size:13px; color:#9aa4bb; }
+  #tgResult .points b{ color:#6ea8ff; font-size:18px; margin:0 2px; }
+  #tgResult .section-title{
+    margin:20px 0 10px; font-size:12px; letter-spacing:3px;
+    color:#6b7488;
+  }
+  #tgResult .finals{ display:flex; gap:10px; flex-wrap:wrap; }
+  #tgResult .final-chip{
+    padding:10px 18px; border-radius:10px; font-size:15px; font-weight:600;
+    color:#1a1200;
+    background:linear-gradient(135deg,#f7d774,#e0a830);
+    border:1px solid #f5d276;
+    box-shadow:0 0 0 1px rgba(255,220,120,.35), 0 8px 20px rgba(240,190,60,.28);
+    animation:tgGlow 2.6s ease-in-out infinite;
+  }
+  @keyframes tgGlow{
+    0%,100%{ box-shadow:0 0 0 1px rgba(255,220,120,.35), 0 8px 20px rgba(240,190,60,.22); }
+    50%    { box-shadow:0 0 0 1px rgba(255,220,120,.55), 0 10px 28px rgba(240,190,60,.42); }
+  }
+  #tgResult .empty{ color:#5c6478; font-size:14px; padding:6px 0; }
+  #tgResult .layer-group{ margin-bottom:14px; }
+  #tgResult .layer-label{
+    font-size:12px; color:#7d869c; letter-spacing:2px; margin-bottom:8px;
+    display:flex; align-items:center; gap:8px;
+  }
+  #tgResult .layer-label::after{
+    content:''; flex:1; height:1px;
+    background:linear-gradient(90deg,#2a3242,transparent);
+  }
+  #tgResult .talent-grid{ display:flex; flex-wrap:wrap; gap:8px; }
+  #tgResult .talent{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 14px; border-radius:9px; font-size:14px;
+    background:#1a2130; border:1px solid #2a3345; color:#cfd6e6;
+    transition:all .15s ease;
+  }
+  #tgResult .talent:hover{ border-color:#4a7dff; transform:translateY(-1px); }
+  #tgResult .talent-stack{
+    background:linear-gradient(135deg, #1d2a3d, #172132);
+    border-color:#33527a;
+  }
+  #tgResult .talent-stack .t-layers{
+    font-size:12px; font-weight:700; color:#7cc0ff;
+    background:rgba(74,125,255,.15); padding:2px 7px; border-radius:6px;
+  }
+  #tgResult .talent-final{
+    background:linear-gradient(135deg, #2b2415, #1f1a10);
+    border:1px solid #d4a017;
+    box-shadow:0 0 0 1px rgba(212,160,23,.25), 0 6px 18px rgba(212,160,23,.18);
+    font-weight:600;
+  }
+  #tgResult .h-name{ color:#5aa8ff; }
+  #tgResult .k-name{ color:#ff6b6b; }
+  #tgResult .sep{ color:#4a5468; margin:0 2px; }
+  #tgResult .event-list{ display:flex; flex-direction:column; gap:6px; }
+  #tgResult .event-row{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    padding:7px 10px; border-radius:9px;
+    background:#141821; border:1px solid #262b36;
+  }
+  #tgResult .event-idx{ font-size:11px; color:#5c6478; min-width:22px; }
+  #tgResult .event-tag{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:5px 10px; border-radius:7px; font-size:13px;
+    background:#1a2130; border:1px solid #2a3345; color:#cfd6e6;
+  }
+  #tgResult .event-fail{ color:#ff8f8f; border-color:#6b2a2a; background:rgba(255,80,80,.08); }
+  #tgResult .event-success{ color:#7ee2a8; border-color:#2a6b3a; background:rgba(80,255,140,.08); }
+  #tgResult .event-layers{
+    font-size:12px; font-weight:700; color:#7cc0ff;
+    background:rgba(74,125,255,.15); padding:2px 7px; border-radius:6px;
+  }
+  #tgResult .terminated-box{
+    margin-top:24px; padding:44px 24px; border-radius:16px;
+    border:1.5px solid #333a4a; background:#10131b; text-align:center;
+  }
+  #tgResult .terminated-title{ font-size:34px; font-weight:700; letter-spacing:6px; }
+  #tgResult .terminated-desc{ margin-top:12px; font-size:14px; color:#8b93a7; letter-spacing:1px; }
+  #tgResult .terminated-fail{ border-color:#6b2a2a; background:rgba(255,80,80,.05); }
+  #tgResult .terminated-success{ border-color:#2a6b3a; background:rgba(80,255,140,.05); }
 </style>
 </head>
 <body>
-
-<!-- 顶部按钮 -->
 <button type="button" class="back-btn" id="backBtn" hidden>← 返回</button>
 <div class="settings-wrap">
   <button type="button" class="settings-btn" id="settingsBtn"
@@ -659,8 +786,6 @@
     <div class="settings-note">抽奖进度与记录仅保存在本机浏览器</div>
   </div>
 </div>
-
-<!-- 首页：游戏选择 -->
 <div class="home" id="homeScreen">
   <h1>🎡 幸运转盘</h1>
   <p class="sub">选择要抽奖的游戏</p>
@@ -681,17 +806,13 @@
     </button>
   </div>
 </div>
-
-<!-- 游戏界面 -->
 <div class="app" id="gameScreen" hidden>
   <div class="mode-panel" id="modePanel" role="group" aria-label="抽奖模式选择">
     <div class="mode-list" id="modeList"></div>
     <button type="button" class="mode-btn reset-btn" id="resetBtn">🔄 重置</button>
   </div>
-
   <h1 id="gameTitle">🎡 幸运转盘</h1>
   <p class="sub" id="subTip">点击中间按钮开始抽奖</p>
-
   <div class="wheel-area">
     <!-- 单转盘 -->
     <div class="wheel-wrap" id="singleWheelWrap">
@@ -699,18 +820,15 @@
       <div class="pointer" aria-hidden="true"></div>
       <button type="button" id="spinBtn" aria-label="开始抽奖">开始</button>
     </div>
-    <!-- 四转盘 -->
     <div class="quad-wheel-wrap" id="quadWheelWrap" style="display:none;">
       <div class="quad-grid" id="quadGrid"></div>
       <button type="button" id="quadSpinBtn" class="quad-spin-btn" aria-label="开始抽奖">开始抽奖</button>
     </div>
   </div>
-
-  <div class="status-line">
+  <div class="status-line" id="statusLine">
     <div class="status-text" id="statusText">已抽 0 / 0</div>
     <div class="progress" aria-hidden="true"><span id="progressFill"></span></div>
   </div>
-
   <div class="result-card" id="resultCard" role="status" aria-live="polite">
     <div class="result-emoji" id="resultEmoji" aria-hidden="true">🎁</div>
     <div class="result-info">
@@ -719,7 +837,6 @@
       <div class="result-detail" id="resultDetail"></div>
     </div>
   </div>
-
   <div class="history-panel is-empty" id="historyPanel">
     <div class="history-head">
       <span class="history-title">📜 本模式记录 <b id="historyCount">0</b></span>
@@ -731,12 +848,42 @@
     <div class="history-empty" id="historyEmpty">还没有抽奖记录，抽到的结果会自动存在这里</div>
     <div class="history-chips" id="historyChips"></div>
   </div>
+  <!-- 天赋随机生成器（替代第五人格“随机天赋”转盘） -->
+  <div class="talent-gen" id="talentGen" hidden>
+    <div class="tg-head">
+      <div class="tg-title">🎯 天赋随机生成器</div>
+      <p class="tg-sub">130 天赋点 · 每层 5 点 · 最终天赋最多同时 2 个 · 人屠双名通用</p>
+    </div>
+    <div class="tg-modes">
+      <button type="button" class="tg-mode-btn" id="tgBtn1">
+        满天赋随机 · 含大成功/大失败
+        <small>消耗完 130 点 · 抽中特殊事件即终止</small>
+      </button>
+      <button type="button" class="tg-mode-btn" id="tgBtn2">
+        随机天赋点随机 · 含大成功/大失败
+        <small>点数随机 5 ~ 130 · 抽中特殊事件即终止</small>
+      </button>
+      <button type="button" class="tg-mode-btn" id="tgBtn3">
+        满天赋随机 · 无大成功/大失败
+        <small>消耗完 130 点</small>
+      </button>
+      <button type="button" class="tg-mode-btn" id="tgBtn4">
+        随机天赋点随机 · 无大成功/大失败
+        <small>点数随机 5 ~ 130</small>
+      </button>
+    </div>
+    <div class="tg-display-switch">
+      <span>显示：</span>
+      <button type="button" class="tg-disp-btn active" data-disp="both">双名</button>
+      <button type="button" class="tg-disp-btn" data-disp="human">仅人类（蓝）</button>
+      <button type="button" class="tg-disp-btn" data-disp="hunter">仅屠夫（红）</button>
+    </div>
+    <div id="tgResult"></div>
+  </div>
 </div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="fxLayer" aria-hidden="true"></div>
 <div class="sr-only" id="quadLive" role="status" aria-live="polite"></div>
-
 <script>
 const PALETTE = [
   ['#ff9a6c','#ff3d6e'],
@@ -751,48 +898,6 @@ const PALETTE = [
 /* =========================================================
    第五人格
    ========================================================= */
-const TALENT_ITEMS = [
-  { name:'自选所有天赋',        short:'自选所有天赋',        emoji:'🌈', detail:'',                                   c1:'#ff9a6c', c2:'#ff3d6e' },
-  { name:'自选所有最终天赋',    short:'自选最终天赋',        emoji:'🌟', detail:'不允许携带其他天赋',                  c1:'#ff9a6c', c2:'#ff3d6e' },
-  { name:'双弹飞轮',            short:'双弹飞轮',            emoji:'⚡', detail:'',                                   c1:'#ffc46b', c2:'#f4602c' },
-  { name:'双弹大心脏',          short:'双弹大心脏',          emoji:'⚡', detail:'',                                   c1:'#6ee7c8', c2:'#1f6fb2' },
-  { name:'双弹搏命',            short:'双弹搏命',            emoji:'⚡', detail:'',                                   c1:'#ffa36b', c2:'#e8443f' },
-  { name:'飞轮大心脏',          short:'飞轮大心脏',          emoji:'💫', detail:'',                                   c1:'#ff9ecb', c2:'#e0468c' },
-  { name:'飞轮搏命',            short:'飞轮搏命',            emoji:'💫', detail:'',                                   c1:'#a7d8ff', c2:'#8f7bff' },
-  { name:'搏命大心脏',          short:'搏命大心脏',          emoji:'❤️', detail:'',                                   c1:'#d9a97e', c2:'#7a4a2b' },
-  { name:'双弹飞轮',            short:'双弹飞轮·可带',        emoji:'⚡', detail:'允许携带其他天赋',                    c1:'#ff9a6c', c2:'#ff3d6e' },
-  { name:'双弹大心脏',          short:'双弹大心脏·可带',      emoji:'⚡', detail:'允许携带其他天赋',                    c1:'#ffc46b', c2:'#f4602c' },
-  { name:'双弹搏命',            short:'双弹搏命·可带',        emoji:'⚡', detail:'允许携带其他天赋',                    c1:'#6ee7c8', c2:'#1f6fb2' },
-  { name:'飞轮大心脏',          short:'飞轮大心脏·可带',      emoji:'💫', detail:'允许携带其他天赋',                    c1:'#ffa36b', c2:'#e8443f' },
-  { name:'飞轮搏命',            short:'飞轮搏命·可带',        emoji:'💫', detail:'允许携带其他天赋',                    c1:'#ff9ecb', c2:'#e0468c' },
-  { name:'搏命大心脏',          short:'搏命大心脏·可带',      emoji:'❤️', detail:'允许携带其他天赋',                    c1:'#a7d8ff', c2:'#8f7bff' },
-  { name:'八卦阵',              short:'八卦阵·一层',          emoji:'🧭', detail:'只能带一层',                          c1:'#d9a97e', c2:'#7a4a2b' },
-  { name:'先天八卦阵',          short:'先天八卦阵·一层',      emoji:'🧭', detail:'只能带一层',                          c1:'#ff9a6c', c2:'#ff3d6e' },
-  { name:'八卦阵',              short:'八卦阵·自选级数',      emoji:'🧭', detail:'能点多级的可以自选',                  c1:'#ffc46b', c2:'#f4602c' },
-  { name:'先天八卦阵',          short:'先天八卦阵·自选级数',  emoji:'🧭', detail:'能点多级的可以自选',                  c1:'#6ee7c8', c2:'#1f6fb2' },
-  { name:'上天赋',              short:'上天赋',              emoji:'⬆️', detail:'',                                   c1:'#ffa36b', c2:'#e8443f' },
-  { name:'下天赋',              short:'下天赋',              emoji:'⬇️', detail:'',                                   c1:'#ff9ecb', c2:'#e0468c' },
-  { name:'左天赋',              short:'左天赋',              emoji:'⬅️', detail:'',                                   c1:'#a7d8ff', c2:'#8f7bff' },
-  { name:'右天赋',              short:'右天赋',              emoji:'➡️', detail:'',                                   c1:'#d9a97e', c2:'#7a4a2b' },
-  { name:'上天赋',              short:'上天赋·无最终',        emoji:'⬆️', detail:'不带最终天赋版',                      c1:'#ffa36b', c2:'#e8443f' },
-  { name:'下天赋',              short:'下天赋·无最终',        emoji:'⬇️', detail:'不带最终天赋版',                      c1:'#ff9ecb', c2:'#e0468c' },
-  { name:'左天赋',              short:'左天赋·无最终',        emoji:'⬅️', detail:'不带最终天赋版',                      c1:'#a7d8ff', c2:'#8f7bff' },
-  { name:'右天赋',              short:'右天赋·无最终',        emoji:'➡️', detail:'不带最终天赋版',                      c1:'#d9a97e', c2:'#7a4a2b' },
-  { name:'双弹',                short:'双弹·禁带',            emoji:'⚡', detail:'不允许携带其他天赋',                  c1:'#ffa36b', c2:'#e8443f' },
-  { name:'飞轮',                short:'飞轮·禁带',            emoji:'💫', detail:'不允许携带其他天赋',                  c1:'#ff9ecb', c2:'#e0468c' },
-  { name:'搏命',                short:'搏命·禁带',            emoji:'❤️', detail:'不允许携带其他天赋',                  c1:'#a7d8ff', c2:'#8f7bff' },
-  { name:'大心脏',              short:'大心脏·禁带',          emoji:'💗', detail:'不允许携带其他天赋',                  c1:'#d9a97e', c2:'#7a4a2b' },
-  { name:'双弹',                short:'双弹·可带无终',        emoji:'⚡', detail:'允许携带其他天赋，不可包含最终天赋',    c1:'#ffa36b', c2:'#e8443f' },
-  { name:'飞轮',                short:'飞轮·可带无终',        emoji:'💫', detail:'允许携带其他天赋，不可包含最终天赋',    c1:'#ff9ecb', c2:'#e0468c' },
-  { name:'搏命',                short:'搏命·可带无终',        emoji:'❤️', detail:'允许携带其他天赋，不可包含最终天赋',    c1:'#a7d8ff', c2:'#8f7bff' },
-  { name:'大心脏',              short:'大心脏·可带无终',      emoji:'💗', detail:'允许携带其他天赋，不可包含最终天赋',    c1:'#d9a97e', c2:'#7a4a2b' },
-  { name:'双弹',                short:'双弹·可带含终',        emoji:'⚡', detail:'允许携带其他天赋，可包含最终天赋',      c1:'#ffa36b', c2:'#e8443f' },
-  { name:'飞轮',                short:'飞轮·可带含终',        emoji:'💫', detail:'允许携带其他天赋，可包含最终天赋',      c1:'#ff9ecb', c2:'#e0468c' },
-  { name:'搏命',                short:'搏命·可带含终',        emoji:'❤️', detail:'允许携带其他天赋，可包含最终天赋',      c1:'#a7d8ff', c2:'#8f7bff' },
-  { name:'大心脏',              short:'大心脏·可带含终',      emoji:'💗', detail:'允许携带其他天赋，可包含最终天赋',      c1:'#d9a97e', c2:'#7a4a2b' },
-  { name:'不允许带任何天赋',    short:'禁带任何天赋',        emoji:'🚫', detail:'',                                   c1:'#d9a97e', c2:'#7a4a2b' },
-  { name:'不允许带任何最终天赋',short:'禁带最终天赋',        emoji:'🚫', detail:'',                                   c1:'#b7e97a', c2:'#2f9e44' }
-];
 const HUMAN_LIST = [
   { name:'幸运儿',     emoji:'🍀' },
   { name:'医生',       emoji:'💉' },
@@ -1364,7 +1469,7 @@ const GAMES = {
     modes: [
       { key:'human',  label:'🧑 随机人类', items: buildItems(HUMAN_LIST)   },
       { key:'hunter', label:'👹 随机屠夫', items: buildItems(HUNTER_LIST)  },
-      { key:'talent', label:'🎯 随机天赋', items: buildItems(TALENT_ITEMS) }
+      { key:'talent', label:'🎯 随机天赋', items: [] }
     ]
   },
   dbd: {
@@ -1380,45 +1485,39 @@ const GAMES = {
     ]
   }
 };
-
-/* =========================================================
-   基础引用
-   ========================================================= */
 const canvas = document.getElementById('wheel');
 const ctx    = canvas.getContext('2d');
-const S      = canvas.width;
-const R      = S / 2 - 18;
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+const K   = DPR >= 2 ? 1.5 : 1;
+const px  = (v) => Math.round(v * K);
+const S   = Math.round(720 * K);
+canvas.width  = S;
+canvas.height = S;
+if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+const QUAD_S = Math.round(360 * K);
+const R      = S / 2 - px(18);
 const offCanvas = document.createElement('canvas');
 offCanvas.width  = S;
 offCanvas.height = S;
 const offCtx = offCanvas.getContext('2d');
 const FONT_FAMILY = 'system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
-const TEXT_OUTER     = R - 46;
-const TEXT_INNER_MIN = 112;
+const TEXT_OUTER     = R - px(46);
+const TEXT_INNER_MIN = px(112);
 const TEXT_MAX_W     = TEXT_OUTER - TEXT_INNER_MIN;
+const FS_MAX_SINGLE  = px(30);
+const FS_MIN_SINGLE  = px(11);
 const MAX_LABELED_SLICES = 60;
-
-/* 单盘一次最多展示的扇区数：超过时从剩余候选中均匀抽样，保证字看得清 */
 const SINGLE_DISPLAY_LIMIT = 32;
-/* 名称普遍较长时（如第五人格天赋）少放几片，文字更宽松 */
 const SINGLE_DISPLAY_LIMIT_LONG = 26;
-/* 四转盘中每个小盘最多展示的扇区数 */
 const QUAD_DISPLAY_LIMIT = 10;
-/* 记录最多保留的条数 */
 const HISTORY_LIMIT = 60;
 const TAU = Math.PI * 2;
-
 const prefersReducedMotion = !!(window.matchMedia &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-/* =========================================================
-   DOM 引用
-   ========================================================= */
 const singleWheelWrap = document.getElementById('singleWheelWrap');
 const quadWheelWrap   = document.getElementById('quadWheelWrap');
 const quadGrid        = document.getElementById('quadGrid');
 const quadSpinBtn     = document.getElementById('quadSpinBtn');
-
 const spinBtn      = document.getElementById('spinBtn');
 const resultCard   = document.getElementById('resultCard');
 const resultEmoji  = document.getElementById('resultEmoji');
@@ -1427,53 +1526,43 @@ const resultDetail = document.getElementById('resultDetail');
 const modeList     = document.getElementById('modeList');
 const resetBtn     = document.getElementById('resetBtn');
 const subTip       = document.getElementById('subTip');
-
+const talentGen    = document.getElementById('talentGen');
+const statusLine   = document.getElementById('statusLine');
 const homeScreen = document.getElementById('homeScreen');
 const gameScreen = document.getElementById('gameScreen');
 const backBtn    = document.getElementById('backBtn');
 const gameTitle  = document.getElementById('gameTitle');
-
 const settingsBtn  = document.getElementById('settingsBtn');
 const settingsMenu = document.getElementById('settingsMenu');
 const soundOpt     = document.getElementById('soundOpt');
-
 const statusText   = document.getElementById('statusText');
 const progressFill = document.getElementById('progressFill');
-
 const historyPanel  = document.getElementById('historyPanel');
 const historyChips  = document.getElementById('historyChips');
 const historyCount  = document.getElementById('historyCount');
 const historyEmpty  = document.getElementById('historyEmpty');
 const copyBtn       = document.getElementById('copyBtn');
 const undoBtn       = document.getElementById('undoBtn');
-
 const toastEl = document.getElementById('toast');
 const fxLayer = document.getElementById('fxLayer');
 const quadLive = document.getElementById('quadLive');
-
-/* =========================================================
-   状态
-   ========================================================= */
 let items = [];
-let N = 0;                 // 当前模式总项数
-let DISP = [];             // 单盘当前展示的项下标
-let DN = 0;                // 单盘当前展示的扇区数
-let DSEG = 0;              // 单盘每个扇区的弧度
+let N = 0;      
+let DISP = [];      
+let DN = 0;         
+let DSEG = 0;          
 let TEXTS = [];
 let winnerSlot = -1;
 let rotation = -Math.PI / 2;
 let spinning = false;
 let spinToken = 0;
 let displayDirty = true;
-
 let currentGame = 'idv';
 let currentMode = 'talent';
 let appliedKey  = '';
-
 const usedMap = new Map();
 let drawHistory = [];
 let roundSeq = 0;
-
 let isQuadMode = false;
 let quadSpinning = false;
 let quadToken = 0;
@@ -1481,20 +1570,14 @@ const quadWheels = [];
 let quadInited = false;
 let viewReady = false;
 const QUAD_MODE_KEYS = ['survivorPerk', 'killerPerk'];
-
-let motionLevel = 'full';   // 'full' | 'noWheel' | 'none'
+let motionLevel = 'full'; 
 let soundOn = true;
 let audioCtx = null;
 let lastTickAt = 0;
 let lastTickSlot = -1;
-
 let resetArmedAt = 0;
 let toastTimer = 0;
 let storageWarned = false;
-
-/* =========================================================
-   小工具
-   ========================================================= */
 function hashString(str){
   let h = 2166136261;
   for (let i = 0; i < str.length; i++){
@@ -1533,10 +1616,6 @@ function showToast(message){
 function stripLeadingSymbol(str){
   return String(str || '').replace(/^[^\p{L}\p{N}]+/u, '');
 }
-
-/* =========================================================
-   模式索引 / 指纹 / 进度 / 记录
-   ========================================================= */
 const MODE_LOOKUP = new Map();
 Object.keys(GAMES).forEach(gk => {
   GAMES[gk].modes.forEach(m => MODE_LOOKUP.set(gk + ':' + m.key, { game: gk, mode: m, fp: '' }));
@@ -1552,9 +1631,8 @@ function fingerprintOf(key){
   }
   return entry.fp;
 }
-
 function currentKey(){ return currentGame + ':' + currentMode; }
-
+function isTalentMode(){ return currentGame === 'idv' && currentMode === 'talent'; }
 function ensureUsed(key){
   if (usedMap.has(key)) return usedMap.get(key);
   const set = new Set();
@@ -1576,7 +1654,6 @@ function ensureUsed(key){
 }
 function getUsedFor(key){ return ensureUsed(key); }
 function getUsed(){ return getUsedFor(currentKey()); }
-
 function saveUsed(key){
   const set = usedMap.get(key);
   if (!set) return;
@@ -1609,8 +1686,6 @@ function loadHistory(){
     drawHistory = [];
   }
 }
-
-/* 剩余未抽的下标 */
 function remainingOf(key){
   const entry = modeEntry(key);
   if (!entry) return [];
@@ -1621,7 +1696,6 @@ function remainingOf(key){
   }
   return out;
 }
-/* 从候选中均匀抽取 limit 个（不放回）；不足 limit 时全部保留 */
 function sampleCandidates(remaining, limit){
   if (remaining.length <= limit) return remaining.slice();
   const pool = remaining.slice();
@@ -1639,10 +1713,6 @@ function singleDisplayLimit(){
   }
   return longest >= 8 ? SINGLE_DISPLAY_LIMIT_LONG : SINGLE_DISPLAY_LIMIT;
 }
-
-/* =========================================================
-   设置：动画 / 音效
-   ========================================================= */
 try {
   const saved = localStorage.getItem('wheelMotionLevel');
   if (saved === 'full' || saved === 'noWheel' || saved === 'none') motionLevel = saved;
@@ -1650,7 +1720,6 @@ try {
 try {
   if (localStorage.getItem('wheelSoundOn') === '0') soundOn = false;
 } catch (e) { /* 忽略 */ }
-
 function applyMotionUI(){
   document.querySelectorAll('.setting-opt[data-level]').forEach(btn => {
     const on = btn.dataset.level === motionLevel;
@@ -1668,7 +1737,6 @@ function applySoundUI(){
   if (label) label.textContent = soundOn ? '🔊 音效' : '🔇 音效';
   if (small) small.textContent = soundOn ? '滴答声与中奖提示音（已开启）' : '滴答声与中奖提示音（已关闭）';
 }
-
 function closeMenu(){
   settingsMenu.hidden = true;
   settingsBtn.setAttribute('aria-expanded', 'false');
@@ -1709,10 +1777,6 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !settingsMenu.hidden) closeMenu();
 });
-
-/* =========================================================
-   音效（WebAudio，首次点击时才创建）
-   ========================================================= */
 function ensureAudio(){
   if (!soundOn) return null;
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -1757,31 +1821,30 @@ function playWin(){
   blip(783.99, 0.18, 'triangle', 0.04, 0.10);
   blip(1046.5, 0.30, 'triangle', 0.035, 0.21);
 }
-
-/* =========================================================
-   单盘绘制
-   ========================================================= */
 function computeTexts(){
   const dense = DN > MAX_LABELED_SLICES;
   const out = [];
   if (!DN) return out;
+  const fits = (fs, raw) => {
+    ctx.font = `800 ${fs}px ${FONT_FAMILY}`;
+    const w = ctx.measureText(raw).width;
+    if (w > TEXT_MAX_W) return false;
+    return (TEXT_OUTER - w) * DSEG >= fs * 1.12;
+  };
   for (let slot = 0; slot < DN; slot++){
     if (dense){ out.push(null); continue; }
-    const it = items[DISP[slot]];
-    const raw = it.short || it.name;
+    const raw = items[DISP[slot]].short || items[DISP[slot]].name;
     let chosen = null;
-    for (let fs = 30; fs >= 11; fs--){
-      ctx.font = `800 ${fs}px ${FONT_FAMILY}`;
-      const w = ctx.measureText(raw).width;
-      if (w > TEXT_MAX_W) continue;
-      const rIn = TEXT_OUTER - w;
-      if (rIn * DSEG >= fs * 1.12){
-        chosen = { fs, text: raw };
-        break;
-      }
+    let lo = FS_MIN_SINGLE, hi = FS_MAX_SINGLE, best = 0;
+    while (lo <= hi){
+      const mid = (lo + hi) >> 1;
+      if (fits(mid, raw)){ best = mid; lo = mid + 1; }
+      else hi = mid - 1;
     }
-    if (!chosen){
-      const fs = 11;
+    if (best){
+      chosen = { fs: best, text: raw };
+    } else {
+      const fs = FS_MIN_SINGLE;
       ctx.font = `800 ${fs}px ${FONT_FAMILY}`;
       let t = raw;
       while (t.length > 1 && ctx.measureText(t + '…').width > TEXT_MAX_W){
@@ -1799,18 +1862,16 @@ function renderStaticWheel(){
   if (!DN) return;
   offCtx.save();
   offCtx.translate(S / 2, S / 2);
-
   offCtx.beginPath();
-  offCtx.arc(0, 0, R + 8, 0, TAU);
-  offCtx.lineWidth = 12;
+  offCtx.arc(0, 0, R + px(8), 0, TAU);
+  offCtx.lineWidth = px(12);
   offCtx.strokeStyle = 'rgba(255,255,255,0.9)';
   offCtx.stroke();
-
   for (let i = 0; i < DN; i++){
     const a0 = i * DSEG;
     const a1 = a0 + DSEG;
     const pal = PALETTE[i % PALETTE.length];
-    const grad = offCtx.createRadialGradient(0, 0, 24, 0, 0, R);
+    const grad = offCtx.createRadialGradient(0, 0, px(24), 0, 0, R);
     grad.addColorStop(0, pal[0]);
     grad.addColorStop(1, pal[1]);
     offCtx.beginPath();
@@ -1820,12 +1881,11 @@ function renderStaticWheel(){
     offCtx.fillStyle = grad;
     offCtx.fill();
     if (!dense){
-      offCtx.lineWidth = 2.5;
+      offCtx.lineWidth = px(2.5);
       offCtx.strokeStyle = 'rgba(255,255,255,0.8)';
       offCtx.stroke();
     }
   }
-
   if (!dense){
     for (let i = 0; i < DN; i++){
       const info = TEXTS[i];
@@ -1847,7 +1907,7 @@ function renderStaticWheel(){
         offCtx.textAlign = 'right';
         x = TEXT_OUTER;
       }
-      offCtx.lineWidth = Math.max(2, fs * 0.16);
+      offCtx.lineWidth = Math.max(px(2), fs * 0.16);
       offCtx.strokeStyle = 'rgba(25,10,45,.55)';
       offCtx.strokeText(text, x, 0);
       offCtx.fillStyle = '#fff';
@@ -1855,12 +1915,11 @@ function renderStaticWheel(){
       offCtx.restore();
     }
   }
-
   offCtx.beginPath();
-  offCtx.arc(0, 0, 74, 0, TAU);
+  offCtx.arc(0, 0, px(74), 0, TAU);
   offCtx.fillStyle = '#170f2c';
   offCtx.fill();
-  offCtx.lineWidth = 4;
+  offCtx.lineWidth = px(4);
   offCtx.strokeStyle = 'rgba(255,255,255,.25)';
   offCtx.stroke();
   offCtx.restore();
@@ -1870,15 +1929,15 @@ function drawWheel(){
   if (!DN){
     ctx.save();
     ctx.translate(S / 2, S / 2);
-    const emptyGrad = ctx.createRadialGradient(0, 0, 40, 0, 0, R);
+    const emptyGrad = ctx.createRadialGradient(0, 0, px(40), 0, 0, R);
     emptyGrad.addColorStop(0, '#1c1336');
     emptyGrad.addColorStop(1, '#120b24');
     ctx.beginPath();
     ctx.arc(0, 0, R, 0, TAU);
     ctx.fillStyle = emptyGrad;
     ctx.fill();
-    ctx.setLineDash([14, 16]);
-    ctx.lineWidth = 3;
+    ctx.setLineDash([px(14), px(16)]);
+    ctx.lineWidth = px(3);
     ctx.strokeStyle = 'rgba(255,255,255,.22)';
     ctx.stroke();
     ctx.restore();
@@ -1889,20 +1948,19 @@ function drawWheel(){
   ctx.rotate(rotation);
   ctx.drawImage(offCanvas, -S / 2, -S / 2);
   ctx.restore();
-
   if (winnerSlot >= 0 && winnerSlot < DN){
     const a0 = rotation + winnerSlot * DSEG;
     const a1 = a0 + DSEG;
     ctx.save();
     ctx.translate(S / 2, S / 2);
     ctx.beginPath();
-    ctx.arc(0, 0, R - 4, a0, a1);
-    ctx.lineWidth = 9;
+    ctx.arc(0, 0, R - px(4), a0, a1);
+    ctx.lineWidth = px(9);
     ctx.strokeStyle = 'rgba(255,255,255,.9)';
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(0, 0, R - 4, a0, a1);
-    ctx.lineWidth = 4;
+    ctx.arc(0, 0, R - px(4), a0, a1);
+    ctx.lineWidth = px(4);
     ctx.strokeStyle = '#ffe79b';
     ctx.stroke();
     ctx.restore();
@@ -1926,62 +1984,49 @@ function ensureSingleDisplay(){
   }
   rebuildSingleDisplay();
 }
-
-/* =========================================================
-   四转盘
-   ========================================================= */
 function initQuadDOM(){
   if (quadInited) return;
   quadInited = true;
   for (let i = 0; i < 4; i++){
     const col = document.createElement('div');
     col.className = 'mini-col';
-
     const wrap = document.createElement('div');
     wrap.className = 'mini-wheel';
-
     const cv = document.createElement('canvas');
-    cv.width = 360;
-    cv.height = 360;
+    cv.width = QUAD_S;
+    cv.height = QUAD_S;
     cv.setAttribute('aria-hidden', 'true');
-
     const pointer = document.createElement('div');
     pointer.className = 'pointer';
     pointer.setAttribute('aria-hidden', 'true');
-
     wrap.appendChild(cv);
     wrap.appendChild(pointer);
-
     const res = document.createElement('div');
     res.className = 'mini-result';
     res.id = 'miniResult' + i;
-
     const em = document.createElement('span');
     em.className = 'mini-emoji';
     em.textContent = '—';
     const nm = document.createElement('span');
     nm.className = 'mini-name';
     nm.textContent = '未抽取';
-
     res.appendChild(em);
     res.appendChild(nm);
-
     col.appendChild(wrap);
     col.appendChild(res);
     quadGrid.appendChild(col);
-
     const ctxEl = cv.getContext('2d');
+    if ('imageSmoothingQuality' in ctxEl) ctxEl.imageSmoothingQuality = 'high';
     const offEl = document.createElement('canvas');
-    offEl.width = 360;
-    offEl.height = 360;
-
+    offEl.width = QUAD_S;
+    offEl.height = QUAD_S;
     quadWheels.push({
       canvas: cv,
       ctx: ctxEl,
       offCanvas: offEl,
       offCtx: offEl.getContext('2d'),
-      S: 360,
-      R: 360 / 2 - 12,
+      S: QUAD_S,
+      R: QUAD_S / 2 - px(12),
       items: [],
       N: 0,
       SEG: 0,
@@ -1996,28 +2041,33 @@ function initQuadDOM(){
   }
 }
 function computeQuadTexts(wheel){
-  const TEXT_OUTER_Q = wheel.R - 26;
-  const TEXT_INNER_MIN_Q = 38;
+  const TEXT_OUTER_Q = wheel.R - px(26);
+  const TEXT_INNER_MIN_Q = px(38);
   const TEXT_MAX_W_Q = TEXT_OUTER_Q - TEXT_INNER_MIN_Q;
+  const FS_MAX_Q = px(24);
+  const FS_MIN_Q = px(8);
   const dense = wheel.N > MAX_LABELED_SLICES;
   const out = [];
+  const fits = (fs, raw) => {
+    wheel.ctx.font = `800 ${fs}px ${FONT_FAMILY}`;
+    const w = wheel.ctx.measureText(raw).width;
+    if (w > TEXT_MAX_W_Q) return false;
+    return (TEXT_OUTER_Q - w) * wheel.SEG >= fs * 1.12;
+  };
   for (let slot = 0; slot < wheel.N; slot++){
     if (dense){ out.push(null); continue; }
-    const it = items[wheel.items[slot]];
-    const raw = it.short || it.name;
+    const raw = items[wheel.items[slot]].short || items[wheel.items[slot]].name;
     let chosen = null;
-    for (let fs = 24; fs >= 8; fs--){
-      wheel.ctx.font = `800 ${fs}px ${FONT_FAMILY}`;
-      const w = wheel.ctx.measureText(raw).width;
-      if (w > TEXT_MAX_W_Q) continue;
-      const rIn = TEXT_OUTER_Q - w;
-      if (rIn * wheel.SEG >= fs * 1.12){
-        chosen = { fs, text: raw };
-        break;
-      }
+    let lo = FS_MIN_Q, hi = FS_MAX_Q, best = 0;
+    while (lo <= hi){
+      const mid = (lo + hi) >> 1;
+      if (fits(mid, raw)){ best = mid; lo = mid + 1; }
+      else hi = mid - 1;
     }
-    if (!chosen){
-      const fs = 8;
+    if (best){
+      chosen = { fs: best, text: raw };
+    } else {
+      const fs = FS_MIN_Q;
       wheel.ctx.font = `800 ${fs}px ${FONT_FAMILY}`;
       let t = raw;
       while (t.length > 1 && wheel.ctx.measureText(t + '…').width > TEXT_MAX_W_Q){
@@ -2036,18 +2086,16 @@ function renderQuadStatic(wheel){
   if (!wN) return;
   oCtx.save();
   oCtx.translate(wS / 2, wS / 2);
-
   oCtx.beginPath();
-  oCtx.arc(0, 0, wR + 5, 0, TAU);
-  oCtx.lineWidth = 8;
+  oCtx.arc(0, 0, wR + px(5), 0, TAU);
+  oCtx.lineWidth = px(8);
   oCtx.strokeStyle = 'rgba(255,255,255,0.9)';
   oCtx.stroke();
-
   for (let i = 0; i < wN; i++){
     const a0 = i * wSeg;
     const a1 = a0 + wSeg;
     const pal = PALETTE[i % PALETTE.length];
-    const grad = oCtx.createRadialGradient(0, 0, 15, 0, 0, wR);
+    const grad = oCtx.createRadialGradient(0, 0, px(15), 0, 0, wR);
     grad.addColorStop(0, pal[0]);
     grad.addColorStop(1, pal[1]);
     oCtx.beginPath();
@@ -2057,14 +2105,13 @@ function renderQuadStatic(wheel){
     oCtx.fillStyle = grad;
     oCtx.fill();
     if (!dense){
-      oCtx.lineWidth = 1.4;
+      oCtx.lineWidth = px(1.4);
       oCtx.strokeStyle = 'rgba(255,255,255,0.8)';
       oCtx.stroke();
     }
   }
-
   if (!dense){
-    const TEXT_OUTER_Q = wR - 26;
+    const TEXT_OUTER_Q = wR - px(26);
     for (let i = 0; i < wN; i++){
       const info = wTexts[i];
       if (!info) continue;
@@ -2085,7 +2132,7 @@ function renderQuadStatic(wheel){
         oCtx.textAlign = 'right';
         x = TEXT_OUTER_Q;
       }
-      oCtx.lineWidth = Math.max(1.5, fs * 0.16);
+      oCtx.lineWidth = Math.max(px(1.5), fs * 0.16);
       oCtx.strokeStyle = 'rgba(25,10,45,.55)';
       oCtx.strokeText(text, x, 0);
       oCtx.fillStyle = '#fff';
@@ -2093,12 +2140,11 @@ function renderQuadStatic(wheel){
       oCtx.restore();
     }
   }
-
   oCtx.beginPath();
-  oCtx.arc(0, 0, 36, 0, TAU);
+  oCtx.arc(0, 0, px(36), 0, TAU);
   oCtx.fillStyle = '#170f2c';
   oCtx.fill();
-  oCtx.lineWidth = 2;
+  oCtx.lineWidth = px(2);
   oCtx.strokeStyle = 'rgba(255,255,255,.25)';
   oCtx.stroke();
   oCtx.restore();
@@ -2113,8 +2159,8 @@ function drawQuadWheel(wheel){
     wCtx.arc(0, 0, wheel.R, 0, TAU);
     wCtx.fillStyle = '#140d27';
     wCtx.fill();
-    wCtx.setLineDash([10, 12]);
-    wCtx.lineWidth = 2;
+    wCtx.setLineDash([px(10), px(12)]);
+    wCtx.lineWidth = px(2);
     wCtx.strokeStyle = 'rgba(255,255,255,.2)';
     wCtx.stroke();
     wCtx.restore();
@@ -2125,20 +2171,19 @@ function drawQuadWheel(wheel){
   wCtx.rotate(wRot);
   wCtx.drawImage(wOff, -wS / 2, -wS / 2);
   wCtx.restore();
-
   if (wheel.winnerSlot >= 0 && wheel.winnerSlot < wN){
     const a0 = wRot + wheel.winnerSlot * wSeg;
     const a1 = a0 + wSeg;
     wCtx.save();
     wCtx.translate(wS / 2, wS / 2);
     wCtx.beginPath();
-    wCtx.arc(0, 0, wheel.R - 3, a0, a1);
-    wCtx.lineWidth = 6;
+    wCtx.arc(0, 0, wheel.R - px(3), a0, a1);
+    wCtx.lineWidth = px(6);
     wCtx.strokeStyle = 'rgba(255,255,255,.9)';
     wCtx.stroke();
     wCtx.beginPath();
-    wCtx.arc(0, 0, wheel.R - 3, a0, a1);
-    wCtx.lineWidth = 3;
+    wCtx.arc(0, 0, wheel.R - px(3), a0, a1);
+    wCtx.lineWidth = px(3);
     wCtx.strokeStyle = '#ffe79b';
     wCtx.stroke();
     wCtx.restore();
@@ -2194,10 +2239,6 @@ function assignQuadItems(resetResults){
     }
   }
 }
-
-/* =========================================================
-   单盘 / 四盘视图切换
-   ========================================================= */
 function stopAllAnimations(){
   [singleWheelWrap, quadWheelWrap].forEach(el => {
     if (el.getAnimations){
@@ -2208,18 +2249,14 @@ function stopAllAnimations(){
 function transitionView(targetQuad, done){
   const from = targetQuad ? singleWheelWrap : quadWheelWrap;
   const to   = targetQuad ? quadWheelWrap   : singleWheelWrap;
-
   stopAllAnimations();
-
   if (motionLevel === 'none'){
     from.style.display = 'none';
     to.style.display = 'block';
     if (done) done();
     return;
   }
-
   to.style.display = 'block';
-
   const outAnim = from.animate(
     [
       { transform: 'scale(1) rotate(0deg)',     opacity: 1 },
@@ -2227,15 +2264,12 @@ function transitionView(targetQuad, done){
     ],
     { duration: 320, easing: 'cubic-bezier(.45,.05,.7,.2)' }
   );
-
   outAnim.onfinish = () => {
     from.style.display = 'none';
     stopAllAnimations();
-
     const els = targetQuad
       ? [...quadGrid.querySelectorAll('.mini-col'), quadSpinBtn]
       : [to];
-
     els.forEach((el, i) => {
       el.animate(
         [
@@ -2251,14 +2285,9 @@ function transitionView(targetQuad, done){
         }
       );
     });
-
     if (done) done();
   };
 }
-
-/* =========================================================
-   结果展示 / 记录 / 状态
-   ========================================================= */
 function showResult(idx){
   const it = items[idx];
   if (!it) return;
@@ -2266,7 +2295,6 @@ function showResult(idx){
   resultName.textContent = it.name;
   resultDetail.textContent = it.detail || '';
   resultCard.classList.add('show');
-
   setTimeout(() => {
     if (!resultCard.classList.contains('show')) return;
     const rect = resultCard.getBoundingClientRect();
@@ -2275,7 +2303,6 @@ function showResult(idx){
     }
   }, 140);
 }
-
 function celebrate(){
   if (motionLevel === 'none' || prefersReducedMotion || !fxLayer) return;
   const host = isQuadMode ? quadWheelWrap : singleWheelWrap;
@@ -2299,7 +2326,6 @@ function celebrate(){
     setTimeout(() => p.remove(), 1500);
   }
 }
-
 function recordResults(entries, key){
   if (!entries.length) return;
   const round = ++roundSeq;
@@ -2325,14 +2351,12 @@ function recordResults(entries, key){
   renderHistory();
   updateSpinState();
 }
-
 function renderHistory(){
   if (!historyPanel) return;
   const key = currentKey();
   const mine = drawHistory.filter(h => h.k === key);
   if (historyCount) historyCount.textContent = String(mine.length);
   historyPanel.classList.toggle('is-empty', mine.length === 0);
-
   if (historyChips){
     while (historyChips.firstChild) historyChips.removeChild(historyChips.firstChild);
     const recent = mine.slice(-12);
@@ -2356,14 +2380,18 @@ function renderHistory(){
   if (copyBtn) copyBtn.disabled = mine.length === 0;
   if (undoBtn) undoBtn.disabled = mine.length === 0 || spinning || quadSpinning;
 }
-
 function updateSpinState(){
+  if (isTalentMode()){
+    if (subTip) subTip.textContent = '天赋随机生成器 · 点击下方模式按钮生成';
+    if (spinBtn) spinBtn.disabled = true;
+    if (quadSpinBtn) quadSpinBtn.disabled = true;
+    return;
+  }
   const key = currentKey();
   const used = getUsedFor(key);
   const total = N;
   const left = Math.max(0, total - used.size);
   const busy = isQuadMode ? quadSpinning : spinning;
-
   resetBtn.disabled = busy || used.size === 0;
   if (resetArmedAt && Date.now() < resetArmedAt && used.size > 0){
     resetBtn.textContent = '⚠️ 再点一次确认';
@@ -2373,7 +2401,6 @@ function updateSpinState(){
     resetBtn.setAttribute('aria-label',
       left > 0 ? `重置记录，当前还剩 ${left} 个未抽` : '重置记录，全部已抽完');
   }
-
   if (isQuadMode){
     spinBtn.disabled = true;
     quadSpinBtn.disabled = quadSpinning || left <= 0;
@@ -2391,7 +2418,6 @@ function updateSpinState(){
     spinBtn.setAttribute('aria-label',
       left <= 0 ? '已抽完，请按重置键' : (spinning ? '抽奖中' : '开始抽奖'));
   }
-
   if (statusText){
     const candidates = isQuadMode
       ? quadWheels.reduce((sum, w) => sum + w.N, 0)
@@ -2415,34 +2441,25 @@ function updateSpinState(){
   if (undoBtn) undoBtn.disabled = busy || !drawHistory.some(h => h.k === key);
   if (copyBtn) copyBtn.disabled = !drawHistory.some(h => h.k === key);
 }
-
-/* =========================================================
-   抽奖：单盘
-   ========================================================= */
 function pointerSlotFor(rot, seg, n){
   if (!n || !seg) return 0;
   const raw = (-Math.PI / 2 - rot) / seg;
   return ((Math.floor(raw) % n) + n) % n;
 }
 function easeOutQuart(t){ return 1 - Math.pow(1 - t, 4); }
-
 function spin(){
-  if (isQuadMode || spinning || !N) return;
+  if (isTalentMode() || isQuadMode || spinning || !N) return;
   const key = currentKey();
   const used = getUsedFor(key);
   if (used.size >= N){ updateSpinState(); return; }
-
   ensureAudio();
   displayDirty = true;
   ensureSingleDisplay();
   if (!DN){ updateSpinState(); return; }
-
   const slot = Math.floor(Math.random() * DN);
   const idx = DISP[slot];
   if (used.has(idx)){ displayDirty = true; ensureSingleDisplay(); return; }
-
   const targetMod = -Math.PI / 2 - (slot + 0.5) * DSEG;
-
   if (motionLevel !== 'full'){
     rotation = ((targetMod % TAU) + TAU) % TAU;
     winnerSlot = slot;
@@ -2454,13 +2471,11 @@ function spin(){
     celebrate();
     return;
   }
-
   spinning = true;
   const my = ++spinToken;
   resultCard.classList.remove('show');
   updateSpinState();
   resetArmedAt = 0;
-
   const startRot = rotation;
   const turns = prefersReducedMotion ? 1 : (5 + Math.floor(Math.random() * 3));
   const k = Math.ceil((startRot + turns * TAU - targetMod) / TAU);
@@ -2469,19 +2484,16 @@ function spin(){
   const t0 = performance.now();
   lastTickSlot = -1;
   lastTickAt = 0;
-
   function frame(now){
     if (my !== spinToken) return;
     const p = Math.min(1, Math.max(0, (now - t0) / duration));
     rotation = startRot + (endRot - startRot) * easeOutQuart(p);
     drawWheel();
-
     const slotNow = pointerSlotFor(rotation, DSEG, DN);
     if (slotNow !== lastTickSlot){
       lastTickSlot = slotNow;
       playTick();
     }
-
     if (p < 1){
       requestAnimationFrame(frame);
       return;
@@ -2499,39 +2511,29 @@ function spin(){
   }
   requestAnimationFrame(frame);
 }
-
-/* =========================================================
-   抽奖：四盘
-   ========================================================= */
 function spinQuad(){
-  if (quadSpinning || !N) return;
+  if (isTalentMode() || quadSpinning || !N) return;
   const key = currentKey();
   const remaining = remainingOf(key);
   if (!remaining.length){ updateSpinState(); return; }
-
   ensureAudio();
   quadToken++;
   const my = quadToken;
   resetArmedAt = 0;
   quadSpinning = true;
-
   assignQuadItems(false);
   quadWheels.forEach(w => {
     if (w.N) setMiniSpinning(w);
     else setMiniEmpty(w, '本轮无候选');
   });
-
   const targets = quadWheels.map(w => (w.N ? Math.floor(Math.random() * w.N) : null));
   const total = targets.filter(t => t !== null).length;
   updateSpinState();
-
   if (!total){
     quadSpinning = false;
     updateSpinState();
     return;
   }
-
-  /* 无转盘动画：直接出结果 */
   if (motionLevel !== 'full'){
     const results = [];
     quadWheels.forEach((w, wi) => {
@@ -2551,17 +2553,14 @@ function spinQuad(){
     celebrate();
     return;
   }
-
   const results = [];
   let completed = 0;
   const tickWheel = targets.findIndex(t => t !== null);
   lastTickSlot = -1;
   lastTickAt = 0;
-
   quadWheels.forEach((wheel, wi) => {
     const slot = targets[wi];
     if (slot === null) return;
-
     const wSeg = wheel.SEG;
     const targetMod = -Math.PI / 2 - (slot + 0.5) * wSeg;
     const startRot = wheel.rotation;
@@ -2572,14 +2571,12 @@ function spinQuad(){
     const delay = wi * 110;
     const startAt = performance.now() + delay;
     wheel.spinning = true;
-
     (function animate(wheelRef, sRot, eRot, dur, begin, localSlot, wheelIndex){
       function frame(now){
         if (my !== quadToken) return;
         const p = Math.min(1, Math.max(0, (now - begin) / dur));
         wheelRef.rotation = sRot + (eRot - sRot) * easeOutQuart(p);
         drawQuadWheel(wheelRef);
-
         if (wheelIndex === tickWheel){
           const slotNow = pointerSlotFor(wheelRef.rotation, wSeg, wheelRef.N);
           if (slotNow !== lastTickSlot){
@@ -2587,7 +2584,6 @@ function spinQuad(){
             playTick();
           }
         }
-
         if (p < 1){
           requestAnimationFrame(frame);
           return;
@@ -2596,7 +2592,6 @@ function spinQuad(){
         wheelRef.winnerSlot = localSlot;
         wheelRef.spinning = false;
         drawQuadWheel(wheelRef);
-
         const idx = wheelRef.items[localSlot];
         setMiniResult(wheelRef, idx);
         results.push({
@@ -2626,10 +2621,6 @@ function announceQuad(results){
     ? '抽奖结果：' + results.map(r => r.name).join('、')
     : '';
 }
-
-/* =========================================================
-   重置 / 撤销 / 复制
-   ========================================================= */
 function doReset(){
   const key = currentKey();
   spinToken++;
@@ -2643,7 +2634,6 @@ function doReset(){
   saveHistory();
   resultCard.classList.remove('show');
   winnerSlot = -1;
-
   if (isQuadMode){
     quadWheels.forEach(w => { w.rotation = -Math.PI / 2; });
     assignQuadItems(true);
@@ -2673,7 +2663,6 @@ function resetCurrent(){
     }
   }, 2700);
 }
-
 function undoLast(){
   if (spinning || quadSpinning) return;
   const key = currentKey();
@@ -2686,7 +2675,6 @@ function undoLast(){
   removed.forEach(h => used.delete(h.i));
   saveUsed(key);
   saveHistory();
-
   if (isQuadMode){
     quadWheels.forEach(w => { w.rotation = -Math.PI / 2; });
     assignQuadItems(true);
@@ -2700,7 +2688,6 @@ function undoLast(){
   updateSpinState();
   showToast(`已撤销 ${removed.length} 个结果`);
 }
-
 function buildCopyText(){
   const key = currentKey();
   const mine = drawHistory.filter(h => h.k === key);
@@ -2734,10 +2721,6 @@ async function copyResult(){
   }
   showToast(ok ? '结果已复制到剪贴板' : '复制失败，请手动选择文字');
 }
-
-/* =========================================================
-   模式 / 游戏
-   ========================================================= */
 function renderModeButtons(){
   const game = GAMES[currentGame];
   modeList.textContent = '';
@@ -2752,15 +2735,12 @@ function renderModeButtons(){
     modeList.appendChild(btn);
   });
 }
-
 function applyMode(modeKey, force){
   const game = GAMES[currentGame];
   const mode = game && game.modes.find(m => m.key === modeKey);
   if (!mode) return;
-
   const key = currentGame + ':' + modeKey;
   if (!force && key === appliedKey) return;
-
   appliedKey  = key;
   currentMode = modeKey;
   spinToken++;
@@ -2768,20 +2748,24 @@ function applyMode(modeKey, force){
   spinning = false;
   quadSpinning = false;
   resetArmedAt = 0;
-
   items = mode.items;
   N = items.length;
   ensureUsed(key);
-
-  const targetQuad = currentGame === 'dbd' && QUAD_MODE_KEYS.includes(modeKey);
-  const viewChanged = targetQuad !== isQuadMode;
-  isQuadMode = targetQuad;
-
+  const targetQuad   = currentGame === 'dbd' && QUAD_MODE_KEYS.includes(modeKey);
+  const targetTalent = isTalentMode();
+  const wasQuad      = isQuadMode;
+  isQuadMode         = targetQuad;
   resultCard.classList.remove('show');
   winnerSlot = -1;
   closeMenu();
-
-  if (targetQuad){
+  talentGen.hidden    = !targetTalent;
+  statusLine.hidden   = targetTalent;
+  resultCard.hidden   = targetTalent;
+  historyPanel.hidden = targetTalent;
+  resetBtn.hidden     = targetTalent;
+  if (targetTalent){
+    subTip.textContent = '天赋随机生成器 · 点击下方模式按钮生成';
+  } else if (targetQuad){
     initQuadDOM();
     quadWheels.forEach(w => { w.rotation = -Math.PI / 2; });
     assignQuadItems(true);
@@ -2793,35 +2777,35 @@ function applyMode(modeKey, force){
       ? `点击中间按钮开始抽奖 · 每次从剩余 ${N} 项中抽取 1 项`
       : '点击中间按钮开始抽奖';
   }
-
-  if (!viewReady){
-    singleWheelWrap.style.display = targetQuad ? 'none' : 'block';
-    quadWheelWrap.style.display   = targetQuad ? 'block' : 'none';
-    viewReady = true;
-  } else if (viewChanged){
-    transitionView(targetQuad);
+  if (!targetTalent){
+    if (!viewReady){
+      singleWheelWrap.style.display = targetQuad ? 'none' : 'block';
+      quadWheelWrap.style.display   = targetQuad ? 'block' : 'none';
+      viewReady = true;
+    } else if (targetQuad !== wasQuad){
+      transitionView(targetQuad);
+    } else {
+      singleWheelWrap.style.display = targetQuad ? 'none' : 'block';
+      quadWheelWrap.style.display   = targetQuad ? 'block' : 'none';
+    }
   } else {
-    singleWheelWrap.style.display = targetQuad ? 'none' : 'block';
-    quadWheelWrap.style.display   = targetQuad ? 'block' : 'none';
+    singleWheelWrap.style.display = 'none';
+    quadWheelWrap.style.display   = 'none';
   }
-
   modeList.querySelectorAll('.mode-btn').forEach(btn => {
     const on = btn.dataset.mode === modeKey;
     btn.classList.toggle('active', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
-
   if (window.matchMedia && window.matchMedia('(max-width: 900px)').matches){
     const active = modeList.querySelector('.mode-btn.active');
     if (active && active.scrollIntoView){
       active.scrollIntoView({ block: 'nearest', inline: 'center' });
     }
   }
-
   renderHistory();
   updateSpinState();
 }
-
 function setGame(gameKey){
   const game = GAMES[gameKey];
   if (!game) return;
@@ -2829,10 +2813,6 @@ function setGame(gameKey){
   renderModeButtons();
   applyMode(game.defaultMode, true);
 }
-
-/* =========================================================
-   页面切换
-   ========================================================= */
 function enterGame(gameKey){
   const game = GAMES[gameKey];
   if (!game) return;
@@ -2868,10 +2848,6 @@ function goHome(){
     );
   }
 }
-
-/* =========================================================
-   键盘操作
-   ========================================================= */
 document.addEventListener('keydown', e => {
   if (gameScreen.hidden) return;
   const target = e.target;
@@ -2879,20 +2855,18 @@ document.addEventListener('keydown', e => {
   if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'z'){
+    if (isTalentMode()) return;
     e.preventDefault();
     undoLast();
     return;
   }
   if (e.key === ' ' || e.key === 'Enter'){
     if (target && target.closest && target.closest('button')) return;
+    if (isTalentMode()) return;
     e.preventDefault();
     if (isQuadMode) spinQuad(); else spin();
   }
 });
-
-/* =========================================================
-   事件绑定与初始化
-   ========================================================= */
 document.querySelectorAll('.game-card').forEach(btn => {
   btn.addEventListener('click', () => enterGame(btn.dataset.game));
 });
@@ -2902,11 +2876,333 @@ spinBtn.addEventListener('click', spin);
 quadSpinBtn.addEventListener('click', spinQuad);
 if (copyBtn) copyBtn.addEventListener('click', copyResult);
 if (undoBtn) undoBtn.addEventListener('click', undoLast);
-
 loadHistory();
 applyMotionUI();
 applySoundUI();
 
+const NODES = {
+  /* ---------- 根层 ---------- */
+  '火中取栗': { human: '火中取栗', hunter: '狩鹿',     pre: [], max: 1, final: false },
+  '关系场':   { human: '关系场',   hunter: '恶化',     pre: [], max: 1, final: false },
+  '好奇心':   { human: '好奇心',   hunter: '封禁',     pre: [], max: 1, final: false },
+  '鸟笼效应': { human: '鸟笼效应', hunter: '惯性',     pre: [], max: 1, final: false },
+  /* ---------- 第二层 ---------- */
+  '福祸相依':   { human: '福祸相依',   hunter: '枯萎',     pre: ['关系场'],   max: 3, final: false },
+  '马蝇效应':   { human: '马蝇效应',   hunter: '耐受力',   pre: ['火中取栗'], max: 3, final: false },
+  '不屈不挠':   { human: '不屈不挠',   hunter: '狩猎本能', pre: ['好奇心'],   max: 3, final: false },
+  '救世主情结': { human: '救世主情结', hunter: '嘲弄',     pre: ['鸟笼效应'], max: 3, final: false },
+  /* ---------- 第三层 ---------- */
+  '幸存者本能': { human: '幸存者本能', hunter: '恐慌',     pre: ['关系场'],   max: 1, final: false },
+  '相濡以沫':   { human: '相濡以沫',   hunter: '执念',     pre: ['关系场'],   max: 1, final: false },
+  '绝处逢生':   { human: '绝处逢生',   hunter: '掌控欲',   pre: ['火中取栗'], max: 1, final: false },
+  '劳有所得':   { human: '劳有所得',   hunter: '表现欲',   pre: ['火中取栗'], max: 1, final: false },
+  '分心':       { human: '分心',       hunter: '报幕',     pre: ['好奇心'],   max: 1, final: false },
+  '心灵感应':   { human: '心灵感应',   hunter: '困兽之斗', pre: ['好奇心'],   max: 1, final: false },
+  '悄无声息':   { human: '悄无声息',   hunter: '临界点',   pre: ['鸟笼效应'], max: 1, final: false },
+  '宣泄效应':   { human: '宣泄效应',   hunter: '摧枯拉朽', pre: ['鸟笼效应'], max: 1, final: false },
+  /* ---------- 第四层 ---------- */
+  '防御机制': { human: '防御机制', hunter: '狂暴',   pre: ['幸存者本能'], max: 3, final: false },
+  '愈合':     { human: '愈合',     hunter: '愤怒',   pre: ['幸存者本能'], max: 3, final: false },
+  '求生意志': { human: '求生意志', hunter: '清道夫', pre: ['劳有所得'],   max: 3, final: false },
+  '巨力':     { human: '巨力',     hunter: '追猎',   pre: ['劳有所得'],   max: 3, final: false },
+  '假寐':     { human: '假寐',     hunter: '通缉',   pre: ['分心'],       max: 3, final: false },
+  '触摸效应': { human: '触摸效应', hunter: '崩坏',   pre: ['分心'],       max: 3, final: false },
+  '避难所':   { human: '避难所',   hunter: '巨钳',   pre: ['悄无声息'],   max: 3, final: false },
+  '医者':     { human: '医者',     hunter: '拘禁狂', pre: ['悄无声息'],   max: 3, final: false },
+  /* ---------- 第五层 ---------- */
+  '共生效应': { human: '共生效应', hunter: '嬉弄',     pre: ['相濡以沫'], max: 1, final: false },
+  '依恋效应': { human: '依恋效应', hunter: '饥荒',     pre: ['相濡以沫'], max: 1, final: false },
+  '感觉适应': { human: '感觉适应', hunter: '余威',     pre: ['绝处逢生'], max: 1, final: false },
+  '运量效益': { human: '运量效益', hunter: '幽闭恐惧', pre: ['绝处逢生'], max: 1, final: false },
+  '结伴效应': { human: '结伴效应', hunter: '成瘾症',   pre: ['心灵感应'], max: 1, final: false },
+  '观众效应': { human: '观众效应', hunter: '念旧癖',   pre: ['心灵感应'], max: 1, final: false },
+  '共情':     { human: '共情',     hunter: '惊弓之鸟', pre: ['宣泄效应'], max: 1, final: false },
+  '应急储备': { human: '应急储备', hunter: '冲动',     pre: ['宣泄效应'], max: 1, final: false },
+  /* ---------- 第六层 ---------- */
+  '韦伯定律': { human: '韦伯定律', hunter: '破坏欲',   pre: ['福祸相依'],   max: 3, final: false },
+  '肌肉记忆': { human: '肌肉记忆', hunter: '后遗症',   pre: ['马蝇效应'],   max: 3, final: false },
+  '逃逸':     { human: '逃逸',     hunter: '好客之道', pre: ['不屈不挠'],   max: 3, final: false },
+  '从众心理': { human: '从众心理', hunter: '狂欢',     pre: ['救世主情结'], max: 3, final: false },
+  /* ---------- 最终层 ---------- */
+  '飞轮效应': { human: '飞轮效应', hunter: '封闭空间', pre: ['韦伯定律'], max: 1, final: true },
+  '膝跳反射': { human: '膝跳反射', hunter: '张狂',     pre: ['肌肉记忆'], max: 1, final: true },
+  '回光返照': { human: '回光返照', hunter: '底牌',     pre: ['逃逸'],     max: 1, final: true },
+  '化险为夷': { human: '化险为夷', hunter: '挽留',     pre: ['从众心理'], max: 1, final: true },
+};
+function ensureNode(n, target, s, f) {
+  const ninfo = NODES[n];
+  if (!ninfo) return -1;
+  if (ninfo.final && !f.has(n) && f.size >= 2) return -1;
+  let cost = 0;
+  for (const p of ninfo.pre) {
+    const need = NODES[p].max;
+    if ((s[p] || 0) < need) {
+      const c = ensureNode(p, need, s, f);
+      if (c < 0) return -1;
+      cost += c;
+    }
+  }
+  const cur = s[n] || 0;
+  if (target > cur) {
+    s[n] = target;
+    cost += target - cur;
+    if (ninfo.final) f.add(n);
+  }
+  return cost;
+}
+function planAdd(name, state, finals, remainingPoints, forceLayers) {
+  const info = NODES[name];
+  if (!info) return null;
+  if (state[name]) return null;
+  if (info.final && !finals.has(name) && finals.size >= 2) return null;
+  const s = Object.assign({}, state);
+  const f = new Set(finals);
+  let cost = 0;
+  for (const p of info.pre) {
+    const need = NODES[p].max;
+    if ((s[p] || 0) < need) {
+      const c = ensureNode(p, need, s, f);
+      if (c < 0) return null;
+      cost += c;
+    }
+  }
+  const room = Math.floor((remainingPoints - cost * 5) / 5);
+  if (room < 1) return null;
+  const maxL = Math.min(info.max, room);
+  let layers;
+  if (forceLayers !== undefined) {
+    layers = Math.min(forceLayers, maxL);
+    if (layers < 1) return null;
+  } else {
+    layers = 1 + Math.floor(Math.random() * maxL);
+  }
+  s[name] = layers;
+  cost += layers;
+  if (info.final) f.add(name);
+  return { state: s, finals: f, layers: layers, costLayers: cost };
+}
+function checkLegal(name, state, finals, remainingPoints) {
+  return planAdd(name, state, finals, remainingPoints, 1) !== null;
+}
+function getCandidates(state, finals, remainingPoints) {
+  const out = [];
+  for (const name in NODES) {
+    if (state[name]) continue;
+    if (checkLegal(name, state, finals, remainingPoints)) out.push(name);
+  }
+  return out;
+}
+function generate(full, allowSpecial) {
+  const totalLayers = full ? 26 : 1 + Math.floor(Math.random() * 26);
+  const totalPoints = totalLayers * 5;
+  let remaining = totalPoints;
+  let state = {};
+  let finals = new Set();
+  let explicit = {};
+  const events = [];
+  let terminated = null;
+  let guard = 0;
+  while (remaining > 0 && guard++ < 20000) {
+    const cands = getCandidates(state, finals, remaining);
+    const pool = cands.slice();
+    if (allowSpecial) pool.push('__FAIL__', '__SUCCESS__');
+    if (pool.length === 0) break;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick === '__FAIL__') {
+      terminated = 'fail';
+      events.push({ type: 'fail' });
+      break;
+    }
+    if (pick === '__SUCCESS__') {
+      terminated = 'success';
+      events.push({ type: 'success' });
+      break;
+    }
+    const plan = planAdd(pick, state, finals, remaining);
+    if (!plan) {
+      remaining -= 5;
+      continue;
+    }
+    state = plan.state;
+    finals = plan.finals;
+    explicit[pick] = plan.layers;
+    remaining -= plan.costLayers * 5;
+    events.push({ type: 'normal', name: pick, layers: plan.layers });
+  }
+  return {
+    full: full,
+    allowSpecial: allowSpecial,
+    totalPoints: totalPoints,
+    remaining: remaining,
+    state: terminated ? {} : state,
+    finals: terminated ? new Set() : finals,
+    explicit: terminated ? {} : explicit,
+    events: events,
+    terminated: terminated
+  };
+}
+const depthCache = {};
+function depthOf(name) {
+  if (depthCache[name] !== undefined) return depthCache[name];
+  const info = NODES[name];
+  if (!info.pre.length) return depthCache[name] = 0;
+  return depthCache[name] = 1 + Math.max.apply(null, info.pre.map(depthOf));
+}
+const DEPTH_LABEL = {
+  0: '基础层', 1: '二阶', 2: '三阶', 3: '四阶',
+  4: '五阶', 5: '六阶', 6: '最终天赋'
+};
+let lastResult = null;
+let displayMode = 'both';
+function formatName(name) {
+  const info = NODES[name];
+  if (displayMode === 'human') {
+    return '<span class="h-name">' + info.human + '</span>';
+  }
+  if (displayMode === 'hunter') {
+    return '<span class="k-name">' + info.hunter + '</span>';
+  }
+  return '<span class="h-name">' + info.human + '</span>' +
+         '<span class="sep">/</span>' +
+         '<span class="k-name">' + info.hunter + '</span>';
+}
+function modeLabel(res) {
+  const base = res.full ? '满天赋随机' : '随机天赋点随机';
+  const spec = res.allowSpecial ? '含大成功/大失败' : '无大成功/大失败';
+  return base + ' · ' + spec;
+}
+function renderTerminated(res) {
+  const isFail = res.terminated === 'fail';
+  const title = isFail ? '大失败' : '大成功';
+  const desc = isFail
+    ? '不可携带任意天赋 · 本局作废'
+    : '可自选任意天赋 · 本局作废';
+  const cls = isFail ? 'terminated-fail' : 'terminated-success';
+  const color = isFail ? '#ff8f8f' : '#7ee2a8';
+  let html = '<div class="card">';
+  html += '<div class="card-head">';
+  html += '<div class="mode-tag">' + modeLabel(res) + '</div>';
+  html += '<div class="points">本局随机已终止</div>';
+  html += '</div>';
+  html += '<div class="terminated-box ' + cls + '">';
+  html += '<div class="terminated-title" style="color:' + color + '">' + title + '</div>';
+  html += '<div class="terminated-desc">' + desc + '</div>';
+  html += '</div>';
+  html += '</div>';
+  return html;
+}
+function renderResult(res) {
+  if (res.terminated) return renderTerminated(res);
+  const spent = res.totalPoints - res.remaining;
+  const finalNames = Object.keys(res.explicit).filter(function (n) {
+    return NODES[n].final;
+  });
+  const groups = {};
+  for (const name in res.explicit) {
+    const d = depthOf(name);
+    if (!groups[d]) groups[d] = [];
+    groups[d].push(name);
+  }
+  let html = '<div class="card">';
+  html += '<div class="card-head">';
+  html += '<div class="mode-tag">' + modeLabel(res) + '</div>';
+  html += '<div class="points">实际消耗 <b>' + spent + '</b> / ' +
+          res.totalPoints + ' 点</div>';
+  html += '</div>';
+  html += '<div class="section-title">最终天赋</div>';
+  if (finalNames.length === 0) {
+    html += '<div class="empty">无</div>';
+  } else {
+    html += '<div class="finals">';
+    for (const f of finalNames) {
+      html += '<span class="final-chip">' + formatName(f) + '</span>';
+    }
+    html += '</div>';
+  }
+  html += '<div class="section-title">已点天赋</div>';
+  const depths = Object.keys(groups).map(Number).sort(function (a, b) { return a - b; });
+  if (depths.length === 0) {
+    html += '<div class="empty">无</div>';
+  } else {
+    for (const d of depths) {
+      html += '<div class="layer-group">';
+      html += '<div class="layer-label">' + (DEPTH_LABEL[d] || ('第 ' + (d + 1) + ' 层')) + '</div>';
+      html += '<div class="talent-grid">';
+      groups[d].sort();
+      for (const name of groups[d]) {
+        const layers = res.explicit[name];
+        const info = NODES[name];
+        const isFinal = info.final;
+        const multi = info.max > 1;
+        html += '<div class="talent' +
+                (isFinal ? ' talent-final' : '') +
+                (multi ? ' talent-stack' : '') + '">';
+        html += formatName(name);
+        if (multi) {
+          html += '<span class="t-layers">× ' + layers + '</span>';
+        }
+        html += '</div>';
+      }
+      html += '</div></div>';
+    }
+  }
+  html += '<div class="section-title">随机记录</div>';
+  if (res.events.length === 0) {
+    html += '<div class="empty">无</div>';
+  } else {
+    html += '<div class="event-list">';
+    res.events.forEach(function (ev, i) {
+      html += '<div class="event-row">';
+      html += '<span class="event-idx">#' + (i + 1) + '</span>';
+      if (ev.type === 'fail') {
+        html += '<span class="event-tag event-fail">大失败</span>';
+      } else if (ev.type === 'success') {
+        html += '<span class="event-tag event-success">大成功</span>';
+      } else {
+        html += '<span class="event-tag event-normal">' + formatName(ev.name) + '</span>';
+        if (NODES[ev.name].max > 1) {
+          html += '<span class="event-layers">× ' + ev.layers + '</span>';
+        }
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+const resultEl = document.getElementById('tgResult');
+function refresh() {
+  if (lastResult) {
+    resultEl.innerHTML = renderResult(lastResult);
+  }
+}
+document.getElementById('tgBtn1').addEventListener('click', function () {
+  lastResult = generate(true, true);
+  refresh();
+});
+document.getElementById('tgBtn2').addEventListener('click', function () {
+  lastResult = generate(false, true);
+  refresh();
+});
+document.getElementById('tgBtn3').addEventListener('click', function () {
+  lastResult = generate(true, false);
+  refresh();
+});
+document.getElementById('tgBtn4').addEventListener('click', function () {
+  lastResult = generate(false, false);
+  refresh();
+});
+document.querySelectorAll('.tg-disp-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.tg-disp-btn').forEach(function (b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+    displayMode = btn.dataset.disp;
+    refresh();
+  });
+});
 </script>
 </body>
 </html>

@@ -6,11 +6,14 @@
 <title>幸运转盘</title>
 <style>
   *{ box-sizing:border-box; }
-  html,body{ height:100%; }
+  [hidden]{ display:none !important; }
+  html{ height:100%; }
+  html{ overflow-x:hidden; }
   body{
     margin:0;
     min-height:100vh;
     display:flex; align-items:center; justify-content:center;
+    align-items:safe center;
     font-family: system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
     background: radial-gradient(1200px 600px at 50% -10%, #3a2264 0%, #1a1132 45%, #0a0714 100%);
     color:#fff;
@@ -18,7 +21,7 @@
     overflow-x:hidden;
     -webkit-tap-highlight-color: transparent;
   }
-  .app{ width:100%; max-width:520px; text-align:center; }
+  .app{ width:100%; max-width:560px; text-align:center; }
   h1{
     font-size: clamp(22px, 5.5vw, 30px);
     margin:0 0 8px;
@@ -34,6 +37,121 @@
     letter-spacing:.5px;
     min-height:20px;
   }
+  .back-btn{
+    position:fixed; top:16px; left:16px; z-index:60;
+    padding:10px 16px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.08);
+    color:#ddd3f5; font-family:inherit; font-size:14px; font-weight:700;
+    letter-spacing:.5px;
+    cursor:pointer;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    transition:transform .2s ease, background .2s, color .2s;
+  }
+  .back-btn:hover{ transform:translateX(-3px); background:rgba(255,255,255,.16); color:#fff; }
+  .back-btn:active{ transform:translateX(-3px) scale(.95); }
+  .settings-wrap{ position:fixed; top:16px; right:16px; z-index:60; }
+  .settings-btn{
+    width:44px; height:44px; border-radius:50%;
+    display:grid; place-items:center;
+    font-size:20px; line-height:1;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.08);
+    color:#fff; cursor:pointer;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    transition:transform .25s ease, background .2s;
+  }
+  .settings-btn:hover{ transform:rotate(40deg); background:rgba(255,255,255,.16); }
+  .settings-btn[aria-expanded="true"]{ background:rgba(255,231,155,.22); border-color:rgba(255,215,130,.6); }
+  .settings-menu{
+    position:absolute; top:54px; right:0;
+    width:252px;
+    padding:10px;
+    border-radius:16px;
+    background:#1a1132;
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 18px 44px rgba(0,0,0,.65);
+    display:flex; flex-direction:column; gap:6px;
+    animation:menuIn .18s ease;
+  }
+  @keyframes menuIn{ from{ opacity:0; transform:translateY(-8px) scale(.96); } to{ opacity:1; transform:none; } }
+  .settings-title{
+    font-size:12px; letter-spacing:1.5px; color:#8f83bb;
+    padding:4px 8px 6px; text-align:left;
+  }
+  .setting-opt{
+    display:flex; flex-direction:column; gap:3px;
+    padding:11px 13px; border-radius:11px;
+    border:1px solid transparent;
+    background:transparent; color:#ddd3f5;
+    font-family:inherit; font-size:14px; font-weight:700;
+    letter-spacing:.5px;
+    text-align:left; cursor:pointer;
+    transition:background .18s, color .18s, border-color .18s;
+  }
+  .setting-opt:hover{ background:rgba(255,255,255,.09); color:#fff; }
+  .setting-opt.active{
+    background:linear-gradient(135deg, rgba(255,231,155,.22), rgba(255,138,60,.18));
+    border-color:rgba(255,215,130,.55);
+    color:#ffe9a8;
+  }
+  .setting-opt small{ font-size:11.5px; font-weight:500; color:#a99ed0; letter-spacing:.2px; }
+  .setting-opt.active small{ color:#d9c98a; }
+  .settings-note{
+    padding:6px 8px 2px;
+    font-size:11px; line-height:1.5;
+    color:#7f74a8;
+    text-align:left;
+  }
+  .settings-menu .settings-title:not(:first-child){ margin-top:4px; }
+  .home{
+    width:100%; max-width:460px;
+    text-align:center;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .game-list{
+    display:flex; flex-direction:column; gap:16px;
+    width:100%;
+    margin-top:6px;
+  }
+  .game-card{
+    display:flex; align-items:center; gap:16px;
+    width:100%;
+    padding:20px 22px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.07);
+    color:#fff;
+    font-family:inherit;
+    text-align:left;
+    cursor:pointer;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    transition:transform .22s cubic-bezier(.2,.9,.3,1.3), background .22s,
+               border-color .22s, box-shadow .22s;
+  }
+  .game-card:hover{
+    transform:translateY(-4px);
+    background:rgba(255,255,255,.13);
+    border-color:rgba(255,230,160,.6);
+    box-shadow:0 16px 34px rgba(0,0,0,.42);
+  }
+  .game-card:active{ transform:translateY(-2px) scale(.985); }
+  .gc-icon{
+    flex:0 0 auto;
+    width:60px; height:60px;
+    display:grid; place-items:center;
+    font-size:32px; line-height:1;
+    border-radius:16px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.16);
+  }
+  .gc-body{ display:flex; flex-direction:column; gap:5px; min-width:0; }
+  .gc-name{
+    font-size:19px; font-weight:800; letter-spacing:1.5px;
+    background:linear-gradient(90deg,#ffe9a8,#ffb347);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .gc-desc{ font-size:12.5px; color:#b9aede; letter-spacing:.4px; }
   .mode-panel{
     position:fixed;
     right:clamp(12px, 2.6vw, 34px);
@@ -46,9 +164,7 @@
     padding:2px;
     scrollbar-width:thin;
   }
-  .mode-list{
-    display:flex; flex-direction:column; gap:11px;
-  }
+  .mode-list{ display:flex; flex-direction:column; gap:11px; }
   .mode-btn{
     display:flex; align-items:center; gap:8px;
     padding:12px 18px;
@@ -79,20 +195,7 @@
     box-shadow:0 8px 24px rgba(255,150,60,.38);
     transform:translateX(-4px);
   }
-  .mode-btn:focus-visible{
-    outline:2px solid #ffe79b;
-    outline-offset:3px;
-  }
-  .game-btn{
-    justify-content:center;
-    background:rgba(140,110,255,.18);
-    border-color:rgba(170,140,255,.55);
-    color:#e8ddff;
-  }
-  .game-btn:hover{
-    background:rgba(140,110,255,.32);
-    border-color:rgba(200,175,255,.85);
-  }
+  .mode-btn:focus-visible{ outline:2px solid #ffe79b; outline-offset:3px; }
   .reset-btn{
     justify-content:center;
     background:rgba(80,220,180,.14);
@@ -112,12 +215,20 @@
     border-color:rgba(110,231,200,.3);
     color:#8fc9bb;
   }
-  .wheel-area{ width:100%; }
+  .wheel-area{
+    display:grid;
+    grid-template-columns:1fr;
+    justify-items:center;
+    width:100%;
+  }
+  .wheel-area > *{ grid-area:1 / 1; }
+
   .wheel-wrap{
     position:relative;
-    width:min(84vw, 380px);
+    width:min(86vw, 420px);
     aspect-ratio:1 / 1;
     margin:0 auto;
+    transform-origin:center center;
   }
   .wheel-wrap::before{
     content:"";
@@ -178,22 +289,29 @@
   #spinBtn:hover:not(:disabled){ transform:translate(-50%,-50%) scale(1.07); }
   #spinBtn:active:not(:disabled){ transform:translate(-50%,-50%) scale(.94); }
   #spinBtn:disabled{ cursor:not-allowed; filter:grayscale(.45) brightness(.85); }
-  #spinBtn:focus-visible{
-    outline:3px solid #ffe79b;
-    outline-offset:4px;
+  #spinBtn:focus-visible{ outline:3px solid #ffe79b; outline-offset:4px; }
+  .quad-wheel-wrap{
+    width:min(86vw, 420px);
+    margin:0 auto;
+    transform-origin:center center;
   }
-
-  /* ---------- 四转盘布局 ---------- */
-  .quad-wheel-wrap{ width:100%; margin:0 auto; }
   .quad-grid{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:14px;
+    gap:14px 12px;
+    align-items:start;
+  }
+  .mini-col{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    min-width:0;
   }
   .mini-wheel{
     position:relative;
     width:100%;
     aspect-ratio:1 / 1;
+    transform-origin:center center;
   }
   .mini-wheel canvas{
     position:relative;
@@ -218,21 +336,45 @@
     z-index:4;
   }
   .mini-result{
-    margin-top:7px;
-    font-size:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    min-height:32px;
+    padding:5px 9px;
+    border-radius:10px;
+    border:1px solid transparent;
+    background:rgba(255,255,255,.06);
+    font-size:12.5px;
     font-weight:700;
-    color:#ffe9a8;
+    color:#a99ed0;
     text-align:center;
-    min-height:18px;
-    white-space:nowrap;
+    line-height:1.3;
+    min-width:0;
+  }
+  .mini-result.has-result{
+    background:linear-gradient(135deg, rgba(255,231,155,.18), rgba(255,138,60,.12));
+    border-color:rgba(255,215,130,.35);
+    color:#ffe9a8;
+  }
+  .mini-result.is-spinning{
+    color:#ffe9a8;
+    border-color:rgba(255,215,130,.28);
+    animation:miniPulse 1s ease-in-out infinite;
+  }
+  .mini-result.is-empty{ opacity:.55; }
+  .mini-emoji{ flex:0 0 auto; }
+  .mini-name{
+    min-width:0;
     overflow:hidden;
     text-overflow:ellipsis;
-    line-height:1.3;
+    white-space:nowrap;
   }
+  @keyframes miniPulse{ 50%{ opacity:.45; } }
   .quad-spin-btn{
-    margin:18px auto 0;
+    margin:20px auto 0;
     display:block;
-    padding:12px 34px;
+    padding:12px 38px;
     border-radius:999px;
     border:4px solid rgba(255,255,255,.9);
     background:linear-gradient(150deg,#ffe79b,#ffb347 45%,#ff8a3c);
@@ -243,6 +385,7 @@
     cursor:pointer;
     font-family:inherit;
     touch-action:manipulation;
+    transform-origin:center center;
     box-shadow:
       0 8px 22px rgba(0,0,0,.5),
       inset 0 -5px 10px rgba(180,90,0,.35),
@@ -252,11 +395,11 @@
   .quad-spin-btn:hover:not(:disabled){ transform:scale(1.05); }
   .quad-spin-btn:active:not(:disabled){ transform:scale(.96); }
   .quad-spin-btn:disabled{ cursor:not-allowed; filter:grayscale(.45) brightness(.85); }
-
   .result-card{
-    margin:30px auto 0;
+    margin:22px auto 0;
     width:100%;
-    display:flex; align-items:flex-start; gap:16px;
+    display:none;
+    align-items:flex-start; gap:16px;
     padding:16px 18px;
     border-radius:18px;
     background:rgba(255,255,255,.07);
@@ -264,16 +407,16 @@
     -webkit-backdrop-filter:blur(6px);
     backdrop-filter:blur(6px);
     text-align:left;
-    opacity:0;
-    transform:translateY(14px) scale(.97);
     pointer-events:none;
-    transition:opacity .4s ease, transform .4s cubic-bezier(.2,.9,.3,1.25),
-               background .25s, border-color .25s;
   }
   .result-card.show{
-    opacity:1;
-    transform:none;
+    display:flex;
     pointer-events:auto;
+    animation:cardIn .4s cubic-bezier(.2,.9,.3,1.25);
+  }
+  @keyframes cardIn{
+    from{ opacity:0; transform:translateY(14px) scale(.97); }
+    to{ opacity:1; transform:none; }
   }
   .result-emoji{
     flex:0 0 auto;
@@ -302,71 +445,239 @@
     letter-spacing:.2px;
   }
   .result-detail:empty{ display:none; }
+  .status-line{
+    width:100%; max-width:420px;
+    margin:16px auto 0;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .status-text{
+    font-size:12.5px; letter-spacing:.5px;
+    color:#a99ed0; min-height:18px;
+  }
+  .progress{
+    width:100%; height:6px;
+    border-radius:999px;
+    background:rgba(255,255,255,.10);
+    overflow:hidden;
+  }
+  .progress > span{
+    display:block; height:100%; width:0;
+    border-radius:inherit;
+    background:linear-gradient(90deg,#6ee7c8,#ffe79b,#ffb347);
+    transition:width .5s cubic-bezier(.2,.8,.3,1);
+  }
+  .history-panel{
+    width:100%;
+    margin:16px auto 0;
+    padding:14px 16px;
+    border-radius:18px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.12);
+    text-align:left;
+  }
+  .history-head{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; flex-wrap:wrap;
+  }
+  .history-title{ font-size:13px; color:#c0b4e6; letter-spacing:.5px; }
+  .history-title b{ color:#ffe9a8; margin-left:3px; }
+  .history-actions{ display:flex; gap:8px; }
+  .history-actions button{
+    padding:6px 12px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.07);
+    color:#ddd3f5;
+    font-family:inherit; font-size:12px; font-weight:700; letter-spacing:.3px;
+    cursor:pointer;
+    transition:background .18s, color .18s, opacity .18s;
+  }
+  .history-actions button:hover:not(:disabled){ background:rgba(255,255,255,.16); color:#fff; }
+  .history-actions button:disabled{ opacity:.35; cursor:not-allowed; }
+  .history-empty{ display:none; margin-top:10px; font-size:12px; color:#8f83bb; }
+  .history-panel.is-empty .history-empty{ display:block; }
+  .history-chips{
+    display:flex; flex-wrap:wrap; gap:6px;
+    margin-top:10px;
+    max-height:104px; overflow-y:auto;
+  }
+  .history-panel.is-empty .history-chips{ display:none; }
+  .history-chip{
+    padding:5px 9px;
+    border-radius:8px;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.06);
+    color:#efe8ff;
+    font-size:12px;
+    white-space:nowrap;
+  }
+  .history-sep{ color:#6f639c; align-self:center; }
+  .toast{
+    position:fixed; left:50%; bottom:26px;
+    transform:translate(-50%,14px);
+    z-index:80;
+    padding:10px 18px;
+    border-radius:999px;
+    background:rgba(20,14,38,.96);
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 12px 30px rgba(0,0,0,.5);
+    color:#ffe9a8;
+    font-size:13px; font-weight:700; letter-spacing:.3px;
+    opacity:0; pointer-events:none;
+    transition:opacity .25s, transform .25s;
+  }
+  .toast.show{ opacity:1; transform:translate(-50%,0); }
+  #fxLayer{ position:fixed; inset:0; z-index:70; pointer-events:none; overflow:hidden; }
+  .confetti{
+    position:absolute;
+    width:9px; height:13px;
+    border-radius:2px;
+    opacity:0;
+    animation:confettiFly 1s ease-out forwards;
+  }
+  @keyframes confettiFly{
+    0%{ opacity:1; transform:translate(-50%,-50%) rotate(0deg) scale(1); }
+    100%{ opacity:0; transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(.7); }
+  }
+  .sr-only{
+    position:absolute!important;
+    width:1px; height:1px;
+    padding:0; margin:-1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+    border:0;
+  }
+  button:focus-visible{ outline:2px solid #ffe79b; outline-offset:3px; }
   @media (max-width:360px){
     .result-emoji{ width:58px; height:58px; font-size:32px; }
     .result-name{ font-size:19px; }
     .result-detail{ font-size:12.5px; }
-    .quad-grid{ gap:8px; }
-    .mini-result{ font-size:11px; }
+    .quad-grid{ gap:10px 8px; }
+    .mini-result{ font-size:11px; padding:4px 6px; min-height:28px; }
     .quad-spin-btn{ font-size:16px; padding:10px 24px; }
+    .gc-icon{ width:50px; height:50px; font-size:26px; }
+    .gc-name{ font-size:17px; }
+    .status-line{ max-width:100%; }
   }
   @media (max-width: 900px){
     body{
       flex-direction:column;
       align-items:center;
       justify-content:flex-start;
-      padding:20px 20px 44px;
+      padding:76px 20px 44px;
     }
     .mode-panel{
       position:static;
       transform:none;
-      flex-direction:column;
+      flex-direction:row;
       align-items:center;
       gap:10px;
-      margin-bottom:20px;
+      width:100%;
+      margin-bottom:18px;
       max-height:none;
       overflow:visible;
     }
     .mode-list{
+      flex:1 1 auto;
+      min-width:0;
       flex-direction:row;
-      flex-wrap:wrap;
-      justify-content:center;
+      flex-wrap:nowrap;
+      justify-content:flex-start;
       gap:8px;
+      overflow-x:auto;
+      padding:2px 2px 4px;
+      scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
     }
-    .mode-btn{ padding:9px 14px; font-size:13.5px; }
+    .mode-list::-webkit-scrollbar{ display:none; }
+    .mode-btn{ padding:9px 14px; font-size:13.5px; flex:0 0 auto; }
+    .reset-btn{ flex:0 0 auto; }
     .mode-btn:hover,
     .mode-btn.active{ transform:none; }
   }
   @media (prefers-reduced-motion: reduce){
     .wheel-wrap::before{ animation:none; }
-    .result-card{ transition:opacity .2s ease; transform:none; }
-    #spinBtn{ transition:none; }
-    .quad-spin-btn{ transition:none; }
+    .confetti{ display:none; }
+    .mini-result.is-spinning{ animation:none; }
   }
+  html.motion-none .wheel-wrap::before{ animation:none; }
+  html.motion-none .settings-menu{ animation:none; }
+  html.motion-none .result-card.show{ animation:none; }
+  html.motion-none .progress > span,
+  html.motion-none .toast{ transition:none; }
+  html.motion-none .confetti{ display:none; }
+  html.motion-none .mini-result.is-spinning{ animation:none; }
 </style>
 </head>
 <body>
-<div class="mode-panel" id="modePanel" role="group" aria-label="抽奖模式选择">
-  <button type="button" class="mode-btn game-btn" id="gameToggle">🎮 黎明杀机</button>
-  <div class="mode-list" id="modeList"></div>
-  <button type="button" class="mode-btn reset-btn" id="resetBtn">🔄 重置</button>
+<button type="button" class="back-btn" id="backBtn" hidden>← 返回</button>
+<div class="settings-wrap">
+  <button type="button" class="settings-btn" id="settingsBtn"
+          aria-label="设置" aria-haspopup="true" aria-expanded="false">⚙️</button>
+  <div class="settings-menu" id="settingsMenu" role="menu" aria-label="设置" hidden>
+    <div class="settings-title">设置</div>
+    <button type="button" class="setting-opt" id="soundOpt" role="menuitemcheckbox" aria-checked="true">
+      <span class="opt-label">🔊 音效</span>
+      <small>滴答声与中奖提示音（已开启）</small>
+    </button>
+    <div class="settings-title">动画</div>
+    <button type="button" class="setting-opt" role="menuitemradio" data-level="full" aria-checked="false">
+      ✨ 开启所有动画
+      <small>转盘旋转 + 界面过渡</small>
+    </button>
+    <button type="button" class="setting-opt" role="menuitemradio" data-level="noWheel" aria-checked="false">
+      ⚡ 仅关闭转盘动画
+      <small>点击抽奖直接出结果</small>
+    </button>
+    <button type="button" class="setting-opt" role="menuitemradio" data-level="none" aria-checked="false">
+      🚫 关闭所有动画
+      <small>完全没有动画效果</small>
+    </button>
+    <div class="settings-note">抽奖进度与记录仅保存在本机浏览器</div>
+  </div>
 </div>
-<div class="app">
+<div class="home" id="homeScreen">
   <h1>🎡 幸运转盘</h1>
+  <p class="sub">选择要抽奖的游戏</p>
+  <div class="game-list">
+    <button type="button" class="game-card" data-game="idv">
+      <span class="gc-icon">🕵️</span>
+      <span class="gc-body">
+        <span class="gc-name">第五人格</span>
+        <span class="gc-desc">随机人类 · 随机屠夫 · 随机天赋</span>
+      </span>
+    </button>
+    <button type="button" class="game-card" data-game="dbd">
+      <span class="gc-icon">🔪</span>
+      <span class="gc-body">
+        <span class="gc-name">黎明杀机</span>
+        <span class="gc-desc">技能 · 屠夫 · 手持物 · 配件</span>
+      </span>
+    </button>
+  </div>
+</div>
+<div class="app" id="gameScreen" hidden>
+  <div class="mode-panel" id="modePanel" role="group" aria-label="抽奖模式选择">
+    <div class="mode-list" id="modeList"></div>
+    <button type="button" class="mode-btn reset-btn" id="resetBtn">🔄 重置</button>
+  </div>
+  <h1 id="gameTitle">🎡 幸运转盘</h1>
   <p class="sub" id="subTip">点击中间按钮开始抽奖</p>
-
   <div class="wheel-area">
-    <!-- 单转盘 -->
     <div class="wheel-wrap" id="singleWheelWrap">
       <canvas id="wheel" width="720" height="720" aria-hidden="true"></canvas>
       <div class="pointer" aria-hidden="true"></div>
       <button type="button" id="spinBtn" aria-label="开始抽奖">开始</button>
     </div>
-    <!-- 四转盘 -->
     <div class="quad-wheel-wrap" id="quadWheelWrap" style="display:none;">
       <div class="quad-grid" id="quadGrid"></div>
       <button type="button" id="quadSpinBtn" class="quad-spin-btn" aria-label="开始抽奖">开始抽奖</button>
     </div>
+  </div>
+  <div class="status-line">
+    <div class="status-text" id="statusText">已抽 0 / 0</div>
+    <div class="progress" aria-hidden="true"><span id="progressFill"></span></div>
   </div>
   <div class="result-card" id="resultCard" role="status" aria-live="polite">
     <div class="result-emoji" id="resultEmoji" aria-hidden="true">🎁</div>
@@ -376,7 +687,21 @@
       <div class="result-detail" id="resultDetail"></div>
     </div>
   </div>
+  <div class="history-panel is-empty" id="historyPanel">
+    <div class="history-head">
+      <span class="history-title">📜 本模式记录 <b id="historyCount">0</b></span>
+      <span class="history-actions">
+        <button type="button" id="copyBtn" disabled>📋 复制</button>
+        <button type="button" id="undoBtn" disabled>↩️ 撤销</button>
+      </span>
+    </div>
+    <div class="history-empty" id="historyEmpty">还没有抽奖记录，抽到的结果会自动存在这里</div>
+    <div class="history-chips" id="historyChips"></div>
+  </div>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="fxLayer" aria-hidden="true"></div>
+<div class="sr-only" id="quadLive" role="status" aria-live="polite"></div>
 <script>
 const PALETTE = [
   ['#ff9a6c','#ff3d6e'],
@@ -485,7 +810,8 @@ const HUMAN_LIST = [
   { name:'幻灯师',     emoji:'🏮' },
   { name:'斗牛士',     emoji:'🐂' },
   { name:'默剧艺人',   emoji:'🎭' },
-  { name:'神童',       emoji:'🌟' }
+  { name:'神童',       emoji:'🌟' },
+  { name:'出版编辑',       emoji:'📚' }
 ];
 const HUNTER_LIST = [
   { name:'厂长',             emoji:'🔧' },
@@ -496,13 +822,13 @@ const HUNTER_LIST = [
   { name:'红蝶',             emoji:'🦋' },
   { name:'黄衣之主',         emoji:'🐙' },
   { name:'宿伞之魂',         emoji:'☂️' },
-  { name:'约瑟夫（摄影师）', emoji:'📷' },
+  { name:'约瑟夫（摄影师）', short:'约瑟夫', emoji:'📷' },
   { name:'疯眼',             emoji:'🖥️' },
   { name:'梦之女巫',         emoji:'🌙' },
   { name:'爱哭鬼',           emoji:'🪓' },
   { name:'孽蜥',             emoji:'🦎' },
   { name:'红夫人',           emoji:'👑' },
-  { name:'邦邦（26号守卫）', emoji:'💣' },
+  { name:'邦邦（26号守卫）', short:'邦邦', emoji:'💣' },
   { name:'使徒',             emoji:'🐈' },
   { name:'小提琴家',         emoji:'🎻' },
   { name:'雕刻家',           emoji:'🗿' },
@@ -623,7 +949,7 @@ const DBD_SURVIVOR_PERKS = [
   { name:'暗黑感知',       emoji:'🌚' },
   { name:'暴走族',         emoji:'🏍️' },
   { name:'有胆来战',       emoji:'😤' },
-  { name:'末雨绸缪',       emoji:'☔' },
+  { name:'未雨绸缪',       emoji:'☔' },
   { name:'末世智谋',       emoji:'🧠' },
   { name:'末日残兵',       emoji:'🪖' },
   { name:'机遇之窗',       emoji:'🪟' },
@@ -703,6 +1029,9 @@ const DBD_SURVIVOR_PERKS = [
   { name:'马力全开',       emoji:'🏎️' },
   { name:'鬼音',           emoji:'👂' },
   { name:'鲜血契约',       emoji:'📜' },
+  { name:'女武神之怒',       emoji:'⚔️' },
+  { name:'共同创伤',           emoji:'🫂' },
+  { name:'共同创伤',       emoji:'🎁' },
   { name:'齐心协力',       emoji:'🧑‍🤝‍🧑' }
 ];
 const DBD_KILLER_PERKS = [
@@ -795,7 +1124,7 @@ const DBD_KILLER_PERKS = [
   { name:'机器学习',         emoji:'🤖' },
   { name:'杠杆效应',         emoji:'🪝' },
   { name:'欣喜若狂',         emoji:'😆' },
-  { name:'歇息底里',         emoji:'🤪' },
+  { name:'歇斯底里',         emoji:'🤪' },
   { name:'死亡恐惧',         emoji:'☠️' },
   { name:'死亡羁绊',         emoji:'⛓️' },
   { name:'残心',             emoji:'💔' },
@@ -837,7 +1166,7 @@ const DBD_KILLER_PERKS = [
   { name:'设备故障',         emoji:'🛠️' },
   { name:'贪食',             emoji:'🍽️' },
   { name:'超人类体能',       emoji:'🏋️' },
-  { name:'踌躅不前',         emoji:'🐌' },
+  { name:'踌躇不前',         emoji:'🐌' },
   { name:'辣手屠夫',         emoji:'🪚' },
   { name:'追星狂',           emoji:'🌟' },
   { name:'配合失谐',         emoji:'🎶' },
@@ -850,7 +1179,10 @@ const DBD_KILLER_PERKS = [
   { name:'鬼鸦谍影',         emoji:'🐦‍⬛' },
   { name:'献血回响',         emoji:'🫀' },
   { name:'黑暗启迪',         emoji:'🕯️' },
-  { name:'黑暗奉献',         emoji:'🌚' }
+  { name:'笑料',         emoji:'😂' },
+  { name:'大开杀戒',         emoji:'🔪' },
+  { name:'恶作剧',         emoji:'🕯️' },
+  { name:'黑暗奉献',         emoji:'😈' }
 ];
 const DBD_ITEMS = [
   { name:'自选手持物',       emoji:'🎁' },
@@ -903,16 +1235,16 @@ const DBD_KILLER_ADDONS = [
   { name:'白配四',   emoji:'◻️' }
 ];
 const DBD_KILLERS = [
-  { name:'夹哥（设陷者）',     emoji:'🪤' },
-  { name:'小叮当（幽灵）',     emoji:'🔔' },
-  { name:'瘸子（农场主）',     emoji:'🪚' },
+  { name:'夹哥（设陷者）',     short:'夹哥',     emoji:'🪤' },
+  { name:'小叮当（幽灵）',     short:'小叮当',   emoji:'🔔' },
+  { name:'瘸子（农场主）',     short:'瘸子',     emoji:'🪚' },
   { name:'护士',               emoji:'💉' },
-  { name:'牢奶（妖巫）',       emoji:'🧙‍♀️' },
-  { name:'老杨（医生）',       emoji:'🩺' },
-  { name:'兔妈（女猎手）',     emoji:'🪓' },
-  { name:'弗莱迪（梦魇）',     emoji:'😴' },
+  { name:'牢奶（妖巫）',       short:'牢奶',     emoji:'🧙‍♀️' },
+  { name:'老杨（医生）',       short:'老杨',     emoji:'🩺' },
+  { name:'兔妈（女猎手）',     short:'兔妈',     emoji:'🪓' },
+  { name:'弗莱迪（梦魇）',     short:'弗莱迪',   emoji:'😴' },
   { name:'小丑',               emoji:'🤡' },
-  { name:'凛妹（怨灵）',       emoji:'👻' },
+  { name:'凛妹（怨灵）',       short:'凛妹',     emoji:'👻' },
   { name:'军团',               emoji:'🔪' },
   { name:'瘟疫',               emoji:'🦠' },
   { name:'鬼面',               emoji:'🎭' },
@@ -921,30 +1253,31 @@ const DBD_KILLERS = [
   { name:'枯萎者',             emoji:'🥀' },
   { name:'连体婴',             emoji:'👶' },
   { name:'骗术师',             emoji:'🎯' },
-  { name:'暴君（NEMESIS）',    emoji:'💥' },
-  { name:'鸟姐（艺术家）',     emoji:'🐦' },
+  { name:'暴君（NEMESIS）',    short:'暴君',     emoji:'💥' },
+  { name:'鸟姐（艺术家）',     short:'鸟姐',     emoji:'🐦' },
   { name:'贞子',               emoji:'📺' },
   { name:'影魔',               emoji:'🌑' },
-  { name:'威斯克（操纵者）',   emoji:'🕶️' },
+  { name:'威斯克（操纵者）',   short:'威斯克',   emoji:'🕶️' },
   { name:'恶骑士',             emoji:'🛡️' },
   { name:'白骨商人',           emoji:'🦴' },
   { name:'异形',               emoji:'👽' },
-  { name:'鬼娃（好孩子）',     emoji:'🪆' },
+  { name:'鬼娃（好孩子）',     short:'鬼娃',     emoji:'🪆' },
   { name:'未知恶物',           emoji:'❓' },
   { name:'巫妖',               emoji:'🔮' },
-  { name:'德古拉（黑暗之主）', emoji:'🦇' },
+  { name:'德古拉（黑暗之主）', short:'德古拉',   emoji:'🦇' },
   { name:'训犬师',             emoji:'🐕' },
-  { name:'金木研（食尸鬼）',   emoji:'🩸' },
-  { name:'飞头（克拉苏）',     emoji:'🪰' },
-  { name:'杰森（杀人魔）',     emoji:'🔱' },
+  { name:'金木研（食尸鬼）',   short:'金木研',   emoji:'🩸' },
+  { name:'飞头（克拉苏）',     short:'飞头',     emoji:'🪰' },
+  { name:'杰森（杀人魔）',     short:'杰森',     emoji:'🔱' },
   { name:'审判者',             emoji:'⚖️' },
   { name:'一号',               emoji:'1️⃣' },
-  { name:'玩具熊（电子玩偶）', emoji:'🧸' },
+  { name:'玩具熊（电子玩偶）', short:'玩具熊',   emoji:'🧸' },
   { name:'奇点',               emoji:'🌌' },
-  { name:'三角头（处刑者）',   emoji:'🔺' },
+  { name:'三角头（处刑者）',   short:'三角头',   emoji:'🔺' },
   { name:'魔王',               emoji:'👹' },
   { name:'门徒',               emoji:'🐷' },
-  { name:'巴布（食人魔）',     emoji:'⛓️' }
+  { name:'断魂小丑',               emoji:'🤡' },
+  { name:'巴布（食人魔）',     short:'巴布',     emoji:'⛓️' }
 ];
 const SURVIVOR_ADDON_SETS = [
   {
@@ -991,8 +1324,7 @@ const SURVIVOR_ADDON_MODES = SURVIVOR_ADDON_SETS.map(s => ({
 }));
 const GAMES = {
   idv: {
-    toggleText : '🎮 黎明杀机',
-    otherName  : '黎明杀机',
+    title      : '🕵️ 第五人格',
     defaultMode: 'talent',
     modes: [
       { key:'human',  label:'🧑 随机人类', items: buildItems(HUMAN_LIST)   },
@@ -1001,8 +1333,7 @@ const GAMES = {
     ]
   },
   dbd: {
-    toggleText : '🎮 第五人格',
-    otherName  : '第五人格',
+    title      : '🔪 黎明杀机',
     defaultMode: 'survivorPerk',
     modes: [
       { key:'survivorPerk', label:'🏃 人类技能',   items: buildItems(DBD_SURVIVOR_PERKS) },
@@ -1027,49 +1358,325 @@ const TEXT_OUTER     = R - 46;
 const TEXT_INNER_MIN = 112;
 const TEXT_MAX_W     = TEXT_OUTER - TEXT_INNER_MIN;
 const MAX_LABELED_SLICES = 60;
-const prefersReducedMotion =
-  window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let items    = [];
-let N        = 0;
-let SEG      = 0;
-let TEXTS    = [];
-let rotation = -Math.PI / 2;
-let spinning = false;
-let spinToken = 0;
-let currentGame = 'idv';
-let currentMode = 'talent';
-let appliedKey  = '';
-const usedMap = new Map();
-let isQuadMode = false;
-let quadSpinning = false;
-const quadWheels = [];
-let quadInited = false;
-const QUAD_MODE_KEYS = ['survivorPerk', 'killerPerk'];
+const SINGLE_DISPLAY_LIMIT = 32;
+const SINGLE_DISPLAY_LIMIT_LONG = 26;
+const QUAD_DISPLAY_LIMIT = 10;
+const HISTORY_LIMIT = 60;
+const TAU = Math.PI * 2;
+const prefersReducedMotion = !!(window.matchMedia &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const singleWheelWrap = document.getElementById('singleWheelWrap');
 const quadWheelWrap   = document.getElementById('quadWheelWrap');
 const quadGrid        = document.getElementById('quadGrid');
 const quadSpinBtn     = document.getElementById('quadSpinBtn');
-function currentKey(){
-  return currentGame + ':' + currentMode;
-}
-function getUsed(){
-  const k = currentKey();
-  if (!usedMap.has(k)) usedMap.set(k, new Set());
-  return usedMap.get(k);
-}
-function getPool(){
-  const used = getUsed();
-  const pool = [];
-  for (let i = 0; i < N; i++){
-    if (!used.has(i)) pool.push(i);
+const spinBtn      = document.getElementById('spinBtn');
+const resultCard   = document.getElementById('resultCard');
+const resultEmoji  = document.getElementById('resultEmoji');
+const resultName   = document.getElementById('resultName');
+const resultDetail = document.getElementById('resultDetail');
+const modeList     = document.getElementById('modeList');
+const resetBtn     = document.getElementById('resetBtn');
+const subTip       = document.getElementById('subTip');
+const homeScreen = document.getElementById('homeScreen');
+const gameScreen = document.getElementById('gameScreen');
+const backBtn    = document.getElementById('backBtn');
+const gameTitle  = document.getElementById('gameTitle');
+const settingsBtn  = document.getElementById('settingsBtn');
+const settingsMenu = document.getElementById('settingsMenu');
+const soundOpt     = document.getElementById('soundOpt');
+const statusText   = document.getElementById('statusText');
+const progressFill = document.getElementById('progressFill');
+const historyPanel  = document.getElementById('historyPanel');
+const historyChips  = document.getElementById('historyChips');
+const historyCount  = document.getElementById('historyCount');
+const historyEmpty  = document.getElementById('historyEmpty');
+const copyBtn       = document.getElementById('copyBtn');
+const undoBtn       = document.getElementById('undoBtn');
+const toastEl = document.getElementById('toast');
+const fxLayer = document.getElementById('fxLayer');
+const quadLive = document.getElementById('quadLive');
+let items = [];
+let N = 0;              
+let DISP = [];          
+let DN = 0;           
+let DSEG = 0;          
+let TEXTS = [];
+let winnerSlot = -1;
+let rotation = -Math.PI / 2;
+let spinning = false;
+let spinToken = 0;
+let displayDirty = true;
+let currentGame = 'idv';
+let currentMode = 'talent';
+let appliedKey  = '';
+const usedMap = new Map();
+let drawHistory = [];
+let roundSeq = 0;
+let isQuadMode = false;
+let quadSpinning = false;
+let quadToken = 0;
+const quadWheels = [];
+let quadInited = false;
+let viewReady = false;
+const QUAD_MODE_KEYS = ['survivorPerk', 'killerPerk'];
+let motionLevel = 'full';
+let soundOn = true;
+let audioCtx = null;
+let lastTickAt = 0;
+let lastTickSlot = -1;
+let resetArmedAt = 0;
+let toastTimer = 0;
+let storageWarned = false;
+function hashString(str){
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
   }
-  return pool;
+  return (h >>> 0).toString(36);
+}
+function shuffleInPlace(list){
+  for (let i = list.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = list[i]; list[i] = list[j]; list[j] = t;
+  }
+  return list;
+}
+function storeGet(key){
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function storeSet(key, value){
+  try { localStorage.setItem(key, value); return true; }
+  catch (e) {
+    if (!storageWarned){
+      storageWarned = true;
+      showToast('浏览器禁止本地存储，本次进度无法保存');
+    }
+    return false;
+  }
+}
+function showToast(message){
+  if (!toastEl) return;
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1900);
+}
+function stripLeadingSymbol(str){
+  return String(str || '').replace(/^[^\p{L}\p{N}]+/u, '');
+}
+const MODE_LOOKUP = new Map();
+Object.keys(GAMES).forEach(gk => {
+  GAMES[gk].modes.forEach(m => MODE_LOOKUP.set(gk + ':' + m.key, { game: gk, mode: m, fp: '' }));
+});
+function modeEntry(key){ return MODE_LOOKUP.get(key) || null; }
+function fingerprintOf(key){
+  const entry = MODE_LOOKUP.get(key);
+  if (!entry) return '';
+  if (!entry.fp){
+    let s = entry.mode.key + ':' + entry.mode.items.length + ':';
+    entry.mode.items.forEach(it => { s += it.name + '\u0002' + (it.short || '') + '\u0003'; });
+    entry.fp = hashString(s);
+  }
+  return entry.fp;
+}
+function currentKey(){ return currentGame + ':' + currentMode; }
+function ensureUsed(key){
+  if (usedMap.has(key)) return usedMap.get(key);
+  const set = new Set();
+  const entry = modeEntry(key);
+  const raw = storeGet('wheelUsedV3:' + key);
+  if (raw && entry){
+    try {
+      const data = JSON.parse(raw);
+      if (data && data.fp === fingerprintOf(key) && Array.isArray(data.idx)){
+        const size = entry.mode.items.length;
+        data.idx.forEach(i => {
+          if (Number.isInteger(i) && i >= 0 && i < size) set.add(i);
+        });
+      }
+    } catch (e) { /* 损坏的旧数据直接忽略 */ }
+  }
+  usedMap.set(key, set);
+  return set;
+}
+function getUsedFor(key){ return ensureUsed(key); }
+function getUsed(){ return getUsedFor(currentKey()); }
+function saveUsed(key){
+  const set = usedMap.get(key);
+  if (!set) return;
+  storeSet('wheelUsedV3:' + key, JSON.stringify({
+    fp: fingerprintOf(key),
+    idx: [...set].sort((a, b) => a - b)
+  }));
+}
+function saveHistory(){
+  if (drawHistory.length > HISTORY_LIMIT) drawHistory = drawHistory.slice(-HISTORY_LIMIT);
+  storeSet('wheelHistoryV3', JSON.stringify(drawHistory));
+}
+function loadHistory(){
+  try {
+    const raw = storeGet('wheelHistoryV3');
+    if (!raw) return;
+    const arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return;
+    drawHistory = arr.filter(h => {
+      if (!h || typeof h.k !== 'string' || !Number.isInteger(h.i)) return false;
+      const entry = modeEntry(h.k);
+      if (!entry) return false;
+      if (h.i < 0 || h.i >= entry.mode.items.length) return false;
+      if (h.fp && h.fp !== fingerprintOf(h.k)) return false;
+      if (typeof h.n !== 'string') return false;
+      return true;
+    }).slice(-HISTORY_LIMIT);
+    roundSeq = drawHistory.reduce((max, h) => Math.max(max, h.r || 0), 0);
+  } catch (e) {
+    drawHistory = [];
+  }
+}
+function remainingOf(key){
+  const entry = modeEntry(key);
+  if (!entry) return [];
+  const used = getUsedFor(key);
+  const out = [];
+  for (let i = 0; i < entry.mode.items.length; i++){
+    if (!used.has(i)) out.push(i);
+  }
+  return out;
+}
+function sampleCandidates(remaining, limit){
+  if (remaining.length <= limit) return remaining.slice();
+  const pool = remaining.slice();
+  for (let i = 0; i < limit; i++){
+    const j = i + Math.floor(Math.random() * (pool.length - i));
+    const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+  }
+  return shuffleInPlace(pool.slice(0, limit));
+}
+function singleDisplayLimit(){
+  let longest = 0;
+  for (let i = 0; i < items.length; i++){
+    const t = items[i].short || items[i].name || '';
+    if (t.length > longest) longest = t.length;
+  }
+  return longest >= 8 ? SINGLE_DISPLAY_LIMIT_LONG : SINGLE_DISPLAY_LIMIT;
+}
+try {
+  const saved = localStorage.getItem('wheelMotionLevel');
+  if (saved === 'full' || saved === 'noWheel' || saved === 'none') motionLevel = saved;
+} catch (e) { /* 忽略 */ }
+try {
+  if (localStorage.getItem('wheelSoundOn') === '0') soundOn = false;
+} catch (e) { /* 忽略 */ }
+function applyMotionUI(){
+  document.querySelectorAll('.setting-opt[data-level]').forEach(btn => {
+    const on = btn.dataset.level === motionLevel;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+  });
+  document.documentElement.classList.toggle('motion-none', motionLevel === 'none');
+}
+function applySoundUI(){
+  if (!soundOpt) return;
+  soundOpt.classList.toggle('active', soundOn);
+  soundOpt.setAttribute('aria-checked', soundOn ? 'true' : 'false');
+  const label = soundOpt.querySelector('.opt-label');
+  const small = soundOpt.querySelector('small');
+  if (label) label.textContent = soundOn ? '🔊 音效' : '🔇 音效';
+  if (small) small.textContent = soundOn ? '滴答声与中奖提示音（已开启）' : '滴答声与中奖提示音（已关闭）';
+}
+
+function closeMenu(){
+  settingsMenu.hidden = true;
+  settingsBtn.setAttribute('aria-expanded', 'false');
+}
+function toggleMenu(open){
+  const show = (open === undefined) ? settingsMenu.hidden : !!open;
+  settingsMenu.hidden = !show;
+  settingsBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+}
+settingsBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  toggleMenu();
+});
+settingsMenu.querySelectorAll('.setting-opt[data-level]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    motionLevel = btn.dataset.level;
+    storeSet('wheelMotionLevel', motionLevel);
+    applyMotionUI();
+    closeMenu();
+  });
+});
+if (soundOpt){
+  soundOpt.addEventListener('click', e => {
+    e.stopPropagation();
+    soundOn = !soundOn;
+    storeSet('wheelSoundOn', soundOn ? '1' : '0');
+    applySoundUI();
+    if (soundOn){
+      ensureAudio();
+      playWin();
+      showToast('音效已开启');
+    }
+  });
+}
+document.addEventListener('click', e => {
+  if (!settingsMenu.hidden && !settingsMenu.contains(e.target)) closeMenu();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !settingsMenu.hidden) closeMenu();
+});
+function ensureAudio(){
+  if (!soundOn) return null;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!audioCtx){
+    try { audioCtx = new AC(); } catch (e) { soundOn = false; return null; }
+  }
+  if (audioCtx.state === 'suspended'){
+    try { audioCtx.resume(); } catch (e) { /* 忽略 */ }
+  }
+  return audioCtx;
+}
+function blip(freq, dur, type, vol, delay){
+  if (!soundOn) return;
+  const ac = ensureAudio();
+  if (!ac) return;
+  try {
+    const t0 = ac.currentTime + (delay || 0);
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(Math.max(vol, 0.0002), t0 + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.03);
+  } catch (e) { /* 音频失败不影响抽奖 */ }
+}
+function playTick(){
+  if (!soundOn) return;
+  const now = performance.now();
+  if (now - lastTickAt < 42) return;
+  lastTickAt = now;
+  blip(1350, 0.028, 'square', 0.016);
+}
+function playWin(){
+  if (!soundOn) return;
+  blip(659.25, 0.16, 'triangle', 0.045, 0);
+  blip(783.99, 0.18, 'triangle', 0.04, 0.10);
+  blip(1046.5, 0.30, 'triangle', 0.035, 0.21);
 }
 function computeTexts(){
-  const dense = N > MAX_LABELED_SLICES;
+  const dense = DN > MAX_LABELED_SLICES;
   const out = [];
-  for (const it of items){
+  if (!DN) return out;
+  for (let slot = 0; slot < DN; slot++){
     if (dense){ out.push(null); continue; }
+    const it = items[DISP[slot]];
     const raw = it.short || it.name;
     let chosen = null;
     for (let fs = 30; fs >= 11; fs--){
@@ -1077,7 +1684,7 @@ function computeTexts(){
       const w = ctx.measureText(raw).width;
       if (w > TEXT_MAX_W) continue;
       const rIn = TEXT_OUTER - w;
-      if (rIn * SEG >= fs * 1.15){
+      if (rIn * DSEG >= fs * 1.12){
         chosen = { fs, text: raw };
         break;
       }
@@ -1096,22 +1703,23 @@ function computeTexts(){
   return out;
 }
 function renderStaticWheel(){
-  const dense = N > MAX_LABELED_SLICES;
+  const dense = DN > MAX_LABELED_SLICES;
   offCtx.clearRect(0, 0, S, S);
+  if (!DN) return;
   offCtx.save();
   offCtx.translate(S / 2, S / 2);
   offCtx.beginPath();
-  offCtx.arc(0, 0, R + 8, 0, Math.PI * 2);
+  offCtx.arc(0, 0, R + 8, 0, TAU);
   offCtx.lineWidth = 12;
   offCtx.strokeStyle = 'rgba(255,255,255,0.9)';
   offCtx.stroke();
-  for (let i = 0; i < N; i++){
-    const a0 = i * SEG;
-    const a1 = a0 + SEG;
-    const it = items[i];
+  for (let i = 0; i < DN; i++){
+    const a0 = i * DSEG;
+    const a1 = a0 + DSEG;
+    const pal = PALETTE[i % PALETTE.length];
     const grad = offCtx.createRadialGradient(0, 0, 24, 0, 0, R);
-    grad.addColorStop(0, it.c1);
-    grad.addColorStop(1, it.c2);
+    grad.addColorStop(0, pal[0]);
+    grad.addColorStop(1, pal[1]);
     offCtx.beginPath();
     offCtx.moveTo(0, 0);
     offCtx.arc(0, 0, R, a0, a1);
@@ -1119,38 +1727,42 @@ function renderStaticWheel(){
     offCtx.fillStyle = grad;
     offCtx.fill();
     if (!dense){
-      offCtx.lineWidth = 3;
-      offCtx.strokeStyle = 'rgba(255,255,255,0.85)';
+      offCtx.lineWidth = 2.5;
+      offCtx.strokeStyle = 'rgba(255,255,255,0.8)';
       offCtx.stroke();
     }
   }
   if (!dense){
-    for (let i = 0; i < N; i++){
+    for (let i = 0; i < DN; i++){
       const info = TEXTS[i];
       if (!info) continue;
-      const mid  = i * SEG + SEG / 2;
+      const mid = i * DSEG + DSEG / 2;
       const { fs, text } = info;
       offCtx.save();
       offCtx.rotate(mid);
       offCtx.font = `800 ${fs}px ${FONT_FAMILY}`;
       offCtx.textBaseline = 'middle';
-      offCtx.fillStyle = '#ffffff';
-      offCtx.shadowColor = 'rgba(0,0,0,.45)';
-      offCtx.shadowBlur = 6;
-      const norm = ((mid % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      offCtx.lineJoin = 'round';
+      const norm = ((mid % TAU) + TAU) % TAU;
+      let x;
       if (norm > Math.PI / 2 && norm < Math.PI * 1.5){
         offCtx.rotate(Math.PI);
         offCtx.textAlign = 'left';
-        offCtx.fillText(text, -TEXT_OUTER, 0);
+        x = -TEXT_OUTER;
       } else {
         offCtx.textAlign = 'right';
-        offCtx.fillText(text, TEXT_OUTER, 0);
+        x = TEXT_OUTER;
       }
+      offCtx.lineWidth = Math.max(2, fs * 0.16);
+      offCtx.strokeStyle = 'rgba(25,10,45,.55)';
+      offCtx.strokeText(text, x, 0);
+      offCtx.fillStyle = '#fff';
+      offCtx.fillText(text, x, 0);
       offCtx.restore();
     }
   }
   offCtx.beginPath();
-  offCtx.arc(0, 0, 74, 0, Math.PI * 2);
+  offCtx.arc(0, 0, 74, 0, TAU);
   offCtx.fillStyle = '#170f2c';
   offCtx.fill();
   offCtx.lineWidth = 4;
@@ -1160,169 +1772,145 @@ function renderStaticWheel(){
 }
 function drawWheel(){
   ctx.clearRect(0, 0, S, S);
+  if (!DN){
+    ctx.save();
+    ctx.translate(S / 2, S / 2);
+    const emptyGrad = ctx.createRadialGradient(0, 0, 40, 0, 0, R);
+    emptyGrad.addColorStop(0, '#1c1336');
+    emptyGrad.addColorStop(1, '#120b24');
+    ctx.beginPath();
+    ctx.arc(0, 0, R, 0, TAU);
+    ctx.fillStyle = emptyGrad;
+    ctx.fill();
+    ctx.setLineDash([14, 16]);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(255,255,255,.22)';
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
   ctx.save();
   ctx.translate(S / 2, S / 2);
   ctx.rotate(rotation);
   ctx.drawImage(offCanvas, -S / 2, -S / 2);
   ctx.restore();
-}
-const spinBtn      = document.getElementById('spinBtn');
-const resultCard   = document.getElementById('resultCard');
-const resultEmoji  = document.getElementById('resultEmoji');
-const resultName   = document.getElementById('resultName');
-const resultDetail = document.getElementById('resultDetail');
-const modeList     = document.getElementById('modeList');
-const gameToggle   = document.getElementById('gameToggle');
-const resetBtn     = document.getElementById('resetBtn');
-const subTip       = document.getElementById('subTip');
-function updateSpinState(){
-  const used = getUsed();
-  const left = Math.max(0, N - used.size);
-  resetBtn.disabled = (isQuadMode ? quadSpinning : spinning) || used.size === 0;
-  resetBtn.textContent = left > 0
-    ? `🔄 重置 (剩 ${left})`
-    : '🔄 重置 (已抽完)';
-  resetBtn.setAttribute('aria-label',
-    left > 0 ? `重置记录，当前还剩 ${left} 个未抽` : '重置记录，全部已抽完');
-  if (isQuadMode){
-    spinBtn.disabled = true;
-    quadSpinBtn.disabled = quadSpinning || left <= 0;
-    if (left <= 0){
-      quadSpinBtn.textContent = '已抽完';
-      quadSpinBtn.setAttribute('aria-label', '已抽完，请按重置键');
-    } else {
-      quadSpinBtn.textContent = used.size > 0 ? '再来一次' : '开始抽奖';
-      quadSpinBtn.setAttribute('aria-label', used.size > 0 ? '再来一次' : '开始抽奖');
-    }
-  } else {
-    quadSpinBtn.disabled = true;
-    if (spinning) return;
-    if (left <= 0){
-      spinBtn.disabled = true;
-      spinBtn.textContent = '已抽完';
-      spinBtn.setAttribute('aria-label', '已抽完，请按重置键');
-    } else {
-      spinBtn.disabled = false;
-      spinBtn.textContent = used.size > 0 ? '再来' : '开始';
-      spinBtn.setAttribute('aria-label', used.size > 0 ? '再来一次' : '开始抽奖');
-    }
+  if (winnerSlot >= 0 && winnerSlot < DN){
+    const a0 = rotation + winnerSlot * DSEG;
+    const a1 = a0 + DSEG;
+    ctx.save();
+    ctx.translate(S / 2, S / 2);
+    ctx.beginPath();
+    ctx.arc(0, 0, R - 4, a0, a1);
+    ctx.lineWidth = 9;
+    ctx.strokeStyle = 'rgba(255,255,255,.9)';
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, R - 4, a0, a1);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#ffe79b';
+    ctx.stroke();
+    ctx.restore();
   }
 }
-function easeOutQuart(t){ return 1 - Math.pow(1 - t, 4); }
-function spin(){
-  if (isQuadMode || spinning || !N) return;
-  const pool = getPool();
-  if (!pool.length){
-    updateSpinState();
-    return;
-  }
-  spinning = true;
-  const my = ++spinToken;
-  spinBtn.disabled = true;
-  spinBtn.textContent = '抽奖中';
-  spinBtn.setAttribute('aria-label', '抽奖中');
-  resetBtn.disabled = true;
-  resultCard.classList.remove('show');
-  const idx = pool[Math.floor(Math.random() * pool.length)];
-  const targetMod = -Math.PI / 2 - (idx + 0.5) * SEG;
-  const startRot = rotation;
-  const turns = prefersReducedMotion ? 1 : (6 + Math.floor(Math.random() * 3));
-  const k = Math.ceil((startRot + turns * Math.PI * 2 - targetMod) / (Math.PI * 2));
-  const endRot = targetMod + k * Math.PI * 2;
-  const duration = prefersReducedMotion ? 320 : (3600 + Math.random() * 700);
-  const t0 = performance.now();
-  function frame(now){
-    if (my !== spinToken) return;
-    const p = Math.min(1, (now - t0) / duration);
-    rotation = startRot + (endRot - startRot) * easeOutQuart(p);
-    drawWheel();
-    if (p < 1){
-      requestAnimationFrame(frame);
-    } else {
-      rotation = endRot % (Math.PI * 2);
-      spinning = false;
-      getUsed().add(idx);
-      showResult(idx);
-      updateSpinState();
-    }
-  }
-  requestAnimationFrame(frame);
+function rebuildSingleDisplay(){
+  const remaining = remainingOf(currentKey());
+  DISP = sampleCandidates(remaining, singleDisplayLimit());
+  DN = DISP.length;
+  DSEG = DN ? TAU / DN : 0;
+  winnerSlot = -1;
+  TEXTS = computeTexts();
+  renderStaticWheel();
+  drawWheel();
+  displayDirty = false;
 }
-function showResult(idx){
-  const it = items[idx];
-  if (!it) return;
-  resultEmoji.textContent = it.emoji || '🎁';
-  resultName.textContent   = it.name;
-  resultDetail.textContent = it.detail || '';
-  resultCard.classList.add('show');
-  setTimeout(() => {
-    if (!resultCard.classList.contains('show')) return;
-    resultCard.scrollIntoView({ behavior:'smooth', block:'nearest' });
-  }, 120);
+function ensureSingleDisplay(){
+  if (!displayDirty){
+    const used = getUsed();
+    if (!DISP.some(i => used.has(i))) return;
+  }
+  rebuildSingleDisplay();
 }
 function initQuadDOM(){
   if (quadInited) return;
   quadInited = true;
   for (let i = 0; i < 4; i++){
-    const div = document.createElement('div');
-    div.className = 'mini-wheel';
-    div.innerHTML = `
-      <canvas width="360" height="360" aria-hidden="true"></canvas>
-      <div class="pointer" aria-hidden="true"></div>
-      <div class="mini-result" id="miniResult${i}">—</div>
-    `;
-    quadGrid.appendChild(div);
-    const canvasEl = div.querySelector('canvas');
-    const ctxEl = canvasEl.getContext('2d');
+    const col = document.createElement('div');
+    col.className = 'mini-col';
+    const wrap = document.createElement('div');
+    wrap.className = 'mini-wheel';
+    const cv = document.createElement('canvas');
+    cv.width = 360;
+    cv.height = 360;
+    cv.setAttribute('aria-hidden', 'true');
+    const pointer = document.createElement('div');
+    pointer.className = 'pointer';
+    pointer.setAttribute('aria-hidden', 'true');
+    wrap.appendChild(cv);
+    wrap.appendChild(pointer);
+    const res = document.createElement('div');
+    res.className = 'mini-result';
+    res.id = 'miniResult' + i;
+    const em = document.createElement('span');
+    em.className = 'mini-emoji';
+    em.textContent = '—';
+    const nm = document.createElement('span');
+    nm.className = 'mini-name';
+    nm.textContent = '未抽取';
+    res.appendChild(em);
+    res.appendChild(nm);
+    col.appendChild(wrap);
+    col.appendChild(res);
+    quadGrid.appendChild(col);
+    const ctxEl = cv.getContext('2d');
     const offEl = document.createElement('canvas');
     offEl.width = 360;
     offEl.height = 360;
-    const offCtxEl = offEl.getContext('2d');
     quadWheels.push({
-      canvas: canvasEl,
+      canvas: cv,
       ctx: ctxEl,
       offCanvas: offEl,
-      offCtx: offCtxEl,
+      offCtx: offEl.getContext('2d'),
       S: 360,
       R: 360 / 2 - 12,
-      items: [],  
+      items: [],
       N: 0,
       SEG: 0,
       TEXTS: [],
       rotation: -Math.PI / 2,
       spinning: false,
-      resultIndex: -1,
-      resultEl: div.querySelector('.mini-result')
+      winnerSlot: -1,
+      resultEl: res,
+      emEl: em,
+      nameEl: nm
     });
   }
 }
-function computeQuadTexts(wheel, globalItems){
-  const { items: idxList, N, SEG, ctx: wCtx, R: wR } = wheel;
-  const TEXT_OUTER_Q = wR - 30;
-  const TEXT_INNER_MIN_Q = 45;
+function computeQuadTexts(wheel){
+  const TEXT_OUTER_Q = wheel.R - 26;
+  const TEXT_INNER_MIN_Q = 38;
   const TEXT_MAX_W_Q = TEXT_OUTER_Q - TEXT_INNER_MIN_Q;
-  const dense = N > MAX_LABELED_SLICES;
+  const dense = wheel.N > MAX_LABELED_SLICES;
   const out = [];
-  for (const origIdx of idxList){
+  for (let slot = 0; slot < wheel.N; slot++){
     if (dense){ out.push(null); continue; }
-    const it = globalItems[origIdx];
+    const it = items[wheel.items[slot]];
     const raw = it.short || it.name;
     let chosen = null;
-    for (let fs = 18; fs >= 8; fs--){
-      wCtx.font = `800 ${fs}px ${FONT_FAMILY}`;
-      const w = wCtx.measureText(raw).width;
+    for (let fs = 24; fs >= 8; fs--){
+      wheel.ctx.font = `800 ${fs}px ${FONT_FAMILY}`;
+      const w = wheel.ctx.measureText(raw).width;
       if (w > TEXT_MAX_W_Q) continue;
       const rIn = TEXT_OUTER_Q - w;
-      if (rIn * SEG >= fs * 1.15){
+      if (rIn * wheel.SEG >= fs * 1.12){
         chosen = { fs, text: raw };
         break;
       }
     }
     if (!chosen){
       const fs = 8;
-      wCtx.font = `800 ${fs}px ${FONT_FAMILY}`;
+      wheel.ctx.font = `800 ${fs}px ${FONT_FAMILY}`;
       let t = raw;
-      while (t.length > 1 && wCtx.measureText(t + '…').width > TEXT_MAX_W_Q){
+      while (t.length > 1 && wheel.ctx.measureText(t + '…').width > TEXT_MAX_W_Q){
         t = t.slice(0, -1);
       }
       chosen = { fs, text: t.length < raw.length ? t + '…' : t };
@@ -1331,24 +1919,25 @@ function computeQuadTexts(wheel, globalItems){
   }
   return out;
 }
-function renderQuadStatic(wheel, globalItems){
+function renderQuadStatic(wheel){
   const { offCtx: oCtx, S: wS, R: wR, N: wN, SEG: wSeg, items: idxList, TEXTS: wTexts } = wheel;
   const dense = wN > MAX_LABELED_SLICES;
   oCtx.clearRect(0, 0, wS, wS);
+  if (!wN) return;
   oCtx.save();
   oCtx.translate(wS / 2, wS / 2);
   oCtx.beginPath();
-  oCtx.arc(0, 0, wR + 5, 0, Math.PI * 2);
+  oCtx.arc(0, 0, wR + 5, 0, TAU);
   oCtx.lineWidth = 8;
   oCtx.strokeStyle = 'rgba(255,255,255,0.9)';
   oCtx.stroke();
   for (let i = 0; i < wN; i++){
     const a0 = i * wSeg;
     const a1 = a0 + wSeg;
-    const it = globalItems[idxList[i]];
+    const pal = PALETTE[i % PALETTE.length];
     const grad = oCtx.createRadialGradient(0, 0, 15, 0, 0, wR);
-    grad.addColorStop(0, it.c1);
-    grad.addColorStop(1, it.c2);
+    grad.addColorStop(0, pal[0]);
+    grad.addColorStop(1, pal[1]);
     oCtx.beginPath();
     oCtx.moveTo(0, 0);
     oCtx.arc(0, 0, wR, a0, a1);
@@ -1356,13 +1945,13 @@ function renderQuadStatic(wheel, globalItems){
     oCtx.fillStyle = grad;
     oCtx.fill();
     if (!dense){
-      oCtx.lineWidth = 1.5;
+      oCtx.lineWidth = 1.4;
       oCtx.strokeStyle = 'rgba(255,255,255,0.8)';
       oCtx.stroke();
     }
   }
   if (!dense){
-    const TEXT_OUTER_Q = wR - 30;
+    const TEXT_OUTER_Q = wR - 26;
     for (let i = 0; i < wN; i++){
       const info = wTexts[i];
       if (!info) continue;
@@ -1372,23 +1961,27 @@ function renderQuadStatic(wheel, globalItems){
       oCtx.rotate(mid);
       oCtx.font = `800 ${fs}px ${FONT_FAMILY}`;
       oCtx.textBaseline = 'middle';
-      oCtx.fillStyle = '#fff';
-      oCtx.shadowColor = 'rgba(0,0,0,.45)';
-      oCtx.shadowBlur = 4;
-      const norm = ((mid % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      oCtx.lineJoin = 'round';
+      const norm = ((mid % TAU) + TAU) % TAU;
+      let x;
       if (norm > Math.PI / 2 && norm < Math.PI * 1.5){
         oCtx.rotate(Math.PI);
         oCtx.textAlign = 'left';
-        oCtx.fillText(text, -TEXT_OUTER_Q, 0);
+        x = -TEXT_OUTER_Q;
       } else {
         oCtx.textAlign = 'right';
-        oCtx.fillText(text, TEXT_OUTER_Q, 0);
+        x = TEXT_OUTER_Q;
       }
+      oCtx.lineWidth = Math.max(1.5, fs * 0.16);
+      oCtx.strokeStyle = 'rgba(25,10,45,.55)';
+      oCtx.strokeText(text, x, 0);
+      oCtx.fillStyle = '#fff';
+      oCtx.fillText(text, x, 0);
       oCtx.restore();
     }
   }
   oCtx.beginPath();
-  oCtx.arc(0, 0, 36, 0, Math.PI * 2);
+  oCtx.arc(0, 0, 36, 0, TAU);
   oCtx.fillStyle = '#170f2c';
   oCtx.fill();
   oCtx.lineWidth = 2;
@@ -1397,131 +1990,581 @@ function renderQuadStatic(wheel, globalItems){
   oCtx.restore();
 }
 function drawQuadWheel(wheel){
-  const { ctx: wCtx, S: wS, rotation: wRot, offCanvas: wOff } = wheel;
+  const { ctx: wCtx, S: wS, rotation: wRot, offCanvas: wOff, N: wN, SEG: wSeg } = wheel;
   wCtx.clearRect(0, 0, wS, wS);
+  if (!wN){
+    wCtx.save();
+    wCtx.translate(wS / 2, wS / 2);
+    wCtx.beginPath();
+    wCtx.arc(0, 0, wheel.R, 0, TAU);
+    wCtx.fillStyle = '#140d27';
+    wCtx.fill();
+    wCtx.setLineDash([10, 12]);
+    wCtx.lineWidth = 2;
+    wCtx.strokeStyle = 'rgba(255,255,255,.2)';
+    wCtx.stroke();
+    wCtx.restore();
+    return;
+  }
   wCtx.save();
   wCtx.translate(wS / 2, wS / 2);
   wCtx.rotate(wRot);
   wCtx.drawImage(wOff, -wS / 2, -wS / 2);
   wCtx.restore();
-}
-function assignQuadItems(globalItems, usedSet){
-  const allIndices = [...Array(globalItems.length).keys()];
-  const remaining = allIndices.filter(i => !usedSet.has(i));
-  for (let i = remaining.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [remaining[i], remaining[j]] = [remaining[j], remaining[i]];
+  if (wheel.winnerSlot >= 0 && wheel.winnerSlot < wN){
+    const a0 = wRot + wheel.winnerSlot * wSeg;
+    const a1 = a0 + wSeg;
+    wCtx.save();
+    wCtx.translate(wS / 2, wS / 2);
+    wCtx.beginPath();
+    wCtx.arc(0, 0, wheel.R - 3, a0, a1);
+    wCtx.lineWidth = 6;
+    wCtx.strokeStyle = 'rgba(255,255,255,.9)';
+    wCtx.stroke();
+    wCtx.beginPath();
+    wCtx.arc(0, 0, wheel.R - 3, a0, a1);
+    wCtx.lineWidth = 3;
+    wCtx.strokeStyle = '#ffe79b';
+    wCtx.stroke();
+    wCtx.restore();
   }
+}
+function setMiniResult(wheel, idx){
+  const it = items[idx];
+  if (!it) return;
+  wheel.resultEl.classList.remove('is-spinning', 'is-empty');
+  wheel.resultEl.classList.add('has-result');
+  wheel.emEl.textContent = it.emoji || '🎁';
+  wheel.nameEl.textContent = it.name;
+  wheel.resultEl.title = it.detail ? (it.name + ' · ' + it.detail) : it.name;
+}
+function setMiniSpinning(wheel){
+  wheel.resultEl.classList.remove('has-result', 'is-empty');
+  wheel.resultEl.classList.add('is-spinning');
+  wheel.emEl.textContent = '⏳';
+  wheel.nameEl.textContent = '抽取中…';
+  wheel.resultEl.title = '';
+}
+function setMiniEmpty(wheel, blank){
+  wheel.resultEl.classList.remove('has-result', 'is-spinning');
+  wheel.resultEl.classList.toggle('is-empty', !blank);
+  wheel.emEl.textContent = '—';
+  wheel.nameEl.textContent = blank || '未抽取';
+  wheel.resultEl.title = '';
+}
+function assignQuadItems(resetResults){
+  const remaining = remainingOf(currentKey());
+  const pool = shuffleInPlace(remaining.slice());
+  const per = Math.min(QUAD_DISPLAY_LIMIT, Math.ceil(pool.length / 4));
   const parts = [[], [], [], []];
-  remaining.forEach((idx, i) => parts[i % 4].push(idx));
+  for (let i = 0; i < per * 4 && i < pool.length; i++){
+    parts[i % 4].push(pool[i]);
+  }
   for (let w = 0; w < 4; w++){
     const wheel = quadWheels[w];
     wheel.items = parts[w];
     wheel.N = parts[w].length;
-    wheel.SEG = wheel.N ? Math.PI * 2 / wheel.N : 0;
-    wheel.rotation = -Math.PI / 2;
-    wheel.resultIndex = -1;
-    wheel.resultEl.textContent = '—';
-    if (wheel.N > 0){
-      wheel.TEXTS = computeQuadTexts(wheel, globalItems);
-      renderQuadStatic(wheel, globalItems);
-      drawQuadWheel(wheel);
+    wheel.SEG = wheel.N ? TAU / wheel.N : 0;
+    wheel.winnerSlot = -1;
+    if (wheel.N){
+      wheel.TEXTS = computeQuadTexts(wheel);
+      renderQuadStatic(wheel);
     } else {
       wheel.TEXTS = [];
-      wheel.ctx.clearRect(0, 0, wheel.S, wheel.S);
+    }
+    drawQuadWheel(wheel);
+    if (resetResults){
+      if (wheel.N) setMiniEmpty(wheel);
+      else setMiniEmpty(wheel, '本轮无候选');
     }
   }
 }
-function spinQuad(){
-  if (quadSpinning) return;
-  const used = getUsed();
-  const total = items.length;
-  const remainingCount = total - used.size;
-  if (remainingCount <= 0){
-    updateSpinState();
+function stopAllAnimations(){
+  [singleWheelWrap, quadWheelWrap].forEach(el => {
+    if (el.getAnimations){
+      el.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    }
+  });
+}
+function transitionView(targetQuad, done){
+  const from = targetQuad ? singleWheelWrap : quadWheelWrap;
+  const to   = targetQuad ? quadWheelWrap   : singleWheelWrap;
+  stopAllAnimations();
+  if (motionLevel === 'none'){
+    from.style.display = 'none';
+    to.style.display = 'block';
+    if (done) done();
     return;
   }
-  if (used.size > 0){
-    const ok = confirm('第二次抽奖会随机打乱转盘然后从剩下的技能中随机四个。是否继续？');
-    if (!ok) return;
+  to.style.display = 'block';
+  const outAnim = from.animate(
+    [
+      { transform: 'scale(1) rotate(0deg)',     opacity: 1 },
+      { transform: 'scale(.08) rotate(150deg)', opacity: 0 }
+    ],
+    { duration: 320, easing: 'cubic-bezier(.45,.05,.7,.2)' }
+  );
+  outAnim.onfinish = () => {
+    from.style.display = 'none';
+    stopAllAnimations();
+    const els = targetQuad
+      ? [...quadGrid.querySelectorAll('.mini-col'), quadSpinBtn]
+      : [to];
+    els.forEach((el, i) => {
+      el.animate(
+        [
+          { transform: 'scale(.1)',  opacity: 0 },
+          { transform: 'scale(1.07)', opacity: 1, offset: .72 },
+          { transform: 'scale(1)',   opacity: 1 }
+        ],
+        {
+          duration: 380,
+          delay: i * 50,
+          easing: 'cubic-bezier(.2,.9,.3,1.25)',
+          fill: 'backwards'
+        }
+      );
+    });
+    if (done) done();
+  };
+}
+function showResult(idx){
+  const it = items[idx];
+  if (!it) return;
+  resultEmoji.textContent = it.emoji || '🎁';
+  resultName.textContent = it.name;
+  resultDetail.textContent = it.detail || '';
+  resultCard.classList.add('show');
+  setTimeout(() => {
+    if (!resultCard.classList.contains('show')) return;
+    const rect = resultCard.getBoundingClientRect();
+    if (rect.bottom > (window.innerHeight || 0) + 4){
+      resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, 140);
+}
+function celebrate(){
+  if (motionLevel === 'none' || prefersReducedMotion || !fxLayer) return;
+  const host = isQuadMode ? quadWheelWrap : singleWheelWrap;
+  const rect = host.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height * 0.42;
+  const colors = ['#ffe79b', '#ffb347', '#ff7ba9', '#8f7bff', '#5ce1e6', '#6ee7c8'];
+  for (let i = 0; i < 18; i++){
+    const p = document.createElement('i');
+    const angle = Math.random() * TAU;
+    const dist = 90 + Math.random() * 190;
+    p.className = 'confetti';
+    p.style.left = cx + 'px';
+    p.style.top = cy + 'px';
+    p.style.background = colors[i % colors.length];
+    p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    p.style.setProperty('--dy', Math.sin(angle) * dist + 70 + 'px');
+    p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+    p.style.animationDelay = (Math.random() * 90) + 'ms';
+    fxLayer.appendChild(p);
+    setTimeout(() => p.remove(), 1500);
   }
-  if (used.size > 0){
-    assignQuadItems(items, used);
-  }
-  quadSpinning = true;
+}
+function recordResults(entries, key){
+  if (!entries.length) return;
+  const round = ++roundSeq;
+  const used = getUsedFor(key);
+  const fp = fingerprintOf(key);
+  const ts = Date.now();
+  entries.forEach(e => {
+    if (!Number.isInteger(e.idx)) return;
+    used.add(e.idx);
+    drawHistory.push({
+      k: key,
+      fp,
+      i: e.idx,
+      n: e.name,
+      e: e.emoji || '🎁',
+      r: round,
+      t: ts,
+      w: e.wheel
+    });
+  });
+  saveUsed(key);
+  saveHistory();
+  renderHistory();
   updateSpinState();
-  quadSpinBtn.disabled = true;
-  quadSpinBtn.textContent = '抽奖中';
-  const targets = [];
-  for (let w = 0; w < 4; w++){
-    const wheel = quadWheels[w];
-    if (wheel.N === 0){
-      targets.push(null);
+}
+function renderHistory(){
+  if (!historyPanel) return;
+  const key = currentKey();
+  const mine = drawHistory.filter(h => h.k === key);
+  if (historyCount) historyCount.textContent = String(mine.length);
+  historyPanel.classList.toggle('is-empty', mine.length === 0);
+  if (historyChips){
+    while (historyChips.firstChild) historyChips.removeChild(historyChips.firstChild);
+    const recent = mine.slice(-12);
+    let prevRound = null;
+    recent.forEach(h => {
+      if (prevRound !== null && h.r !== prevRound){
+        const sep = document.createElement('span');
+        sep.className = 'history-sep';
+        sep.textContent = '·';
+        historyChips.appendChild(sep);
+      }
+      prevRound = h.r;
+      const chip = document.createElement('span');
+      chip.className = 'history-chip';
+      chip.textContent = (h.e ? h.e + ' ' : '') + h.n;
+      chip.title = h.n;
+      historyChips.appendChild(chip);
+    });
+    historyChips.scrollLeft = historyChips.scrollWidth;
+  }
+  if (copyBtn) copyBtn.disabled = mine.length === 0;
+  if (undoBtn) undoBtn.disabled = mine.length === 0 || spinning || quadSpinning;
+}
+function updateSpinState(){
+  const key = currentKey();
+  const used = getUsedFor(key);
+  const total = N;
+  const left = Math.max(0, total - used.size);
+  const busy = isQuadMode ? quadSpinning : spinning;
+  resetBtn.disabled = busy || used.size === 0;
+  if (resetArmedAt && Date.now() < resetArmedAt && used.size > 0){
+    resetBtn.textContent = '⚠️ 再点一次确认';
+    resetBtn.setAttribute('aria-label', '再次点击将清空本模式的抽奖记录');
+  } else {
+    resetBtn.textContent = left > 0 ? `🔄 重置 (剩 ${left})` : '🔄 重置 (已抽完)';
+    resetBtn.setAttribute('aria-label',
+      left > 0 ? `重置记录，当前还剩 ${left} 个未抽` : '重置记录，全部已抽完');
+  }
+
+  if (isQuadMode){
+    spinBtn.disabled = true;
+    quadSpinBtn.disabled = quadSpinning || left <= 0;
+    quadSpinBtn.textContent = left <= 0
+      ? '已抽完'
+      : (quadSpinning ? '抽奖中' : (used.size > 0 ? '再来一次' : '开始抽奖'));
+    quadSpinBtn.setAttribute('aria-label',
+      left <= 0 ? '已抽完，请按重置键' : (quadSpinning ? '抽奖中' : '开始抽奖'));
+  } else {
+    quadSpinBtn.disabled = true;
+    spinBtn.disabled = spinning || left <= 0;
+    spinBtn.textContent = left <= 0
+      ? '已抽完'
+      : (spinning ? '抽奖中' : (used.size > 0 ? '再来' : '开始'));
+    spinBtn.setAttribute('aria-label',
+      left <= 0 ? '已抽完，请按重置键' : (spinning ? '抽奖中' : '开始抽奖'));
+  }
+  if (statusText){
+    const candidates = isQuadMode
+      ? quadWheels.reduce((sum, w) => sum + w.N, 0)
+      : DN;
+    statusText.textContent = `已抽 ${used.size} / ${total} · ${isQuadMode ? '四盘共' : '本轮'} ${candidates} 个候选`;
+  }
+  if (subTip){
+    if (left <= 0){
+      subTip.textContent = '本模式已抽完 · 点「重置」重新开始';
+    } else if (isQuadMode){
+      subTip.textContent = '四个转盘同时抽取 · 结果在每个转盘下方';
+    } else if (N > singleDisplayLimit()){
+      subTip.textContent = `点击中间按钮开始抽奖 · 每次从剩余 ${N} 项中抽取 1 项`;
     } else {
-      targets.push(Math.floor(Math.random() * wheel.N));
+      subTip.textContent = '点击中间按钮开始抽奖';
     }
   }
-  let completed = 0;
-  const totalSpinning = targets.filter(t => t !== null).length;
-  if (totalSpinning === 0){
+  if (progressFill){
+    progressFill.style.width = total ? (used.size / total * 100).toFixed(1) + '%' : '0%';
+  }
+  if (undoBtn) undoBtn.disabled = busy || !drawHistory.some(h => h.k === key);
+  if (copyBtn) copyBtn.disabled = !drawHistory.some(h => h.k === key);
+}
+function pointerSlotFor(rot, seg, n){
+  if (!n || !seg) return 0;
+  const raw = (-Math.PI / 2 - rot) / seg;
+  return ((Math.floor(raw) % n) + n) % n;
+}
+function easeOutQuart(t){ return 1 - Math.pow(1 - t, 4); }
+function spin(){
+  if (isQuadMode || spinning || !N) return;
+  const key = currentKey();
+  const used = getUsedFor(key);
+  if (used.size >= N){ updateSpinState(); return; }
+  ensureAudio();
+  displayDirty = true;
+  ensureSingleDisplay();
+  if (!DN){ updateSpinState(); return; }
+  const slot = Math.floor(Math.random() * DN);
+  const idx = DISP[slot];
+  if (used.has(idx)){ displayDirty = true; ensureSingleDisplay(); return; }
+  const targetMod = -Math.PI / 2 - (slot + 0.5) * DSEG;
+  if (motionLevel !== 'full'){
+    rotation = ((targetMod % TAU) + TAU) % TAU;
+    winnerSlot = slot;
+    drawWheel();
+    displayDirty = true;
+    recordResults([{ idx, name: items[idx].name, emoji: items[idx].emoji, wheel: 0 }], key);
+    showResult(idx);
+    playWin();
+    celebrate();
+    return;
+  }
+  spinning = true;
+  const my = ++spinToken;
+  resultCard.classList.remove('show');
+  updateSpinState();
+  resetArmedAt = 0;
+  const startRot = rotation;
+  const turns = prefersReducedMotion ? 1 : (5 + Math.floor(Math.random() * 3));
+  const k = Math.ceil((startRot + turns * TAU - targetMod) / TAU);
+  const endRot = targetMod + k * TAU;
+  const duration = prefersReducedMotion ? 340 : (3200 + Math.random() * 600);
+  const t0 = performance.now();
+  lastTickSlot = -1;
+  lastTickAt = 0;
+  function frame(now){
+    if (my !== spinToken) return;
+    const p = Math.min(1, Math.max(0, (now - t0) / duration));
+    rotation = startRot + (endRot - startRot) * easeOutQuart(p);
+    drawWheel();
+    const slotNow = pointerSlotFor(rotation, DSEG, DN);
+    if (slotNow !== lastTickSlot){
+      lastTickSlot = slotNow;
+      playTick();
+    }
+    if (p < 1){
+      requestAnimationFrame(frame);
+      return;
+    }
+    rotation = ((endRot % TAU) + TAU) % TAU;
+    winnerSlot = slot;
+    drawWheel();
+    spinning = false;
+    displayDirty = true;
+    recordResults([{ idx, name: items[idx].name, emoji: items[idx].emoji, wheel: 0 }], key);
+    showResult(idx);
+    playWin();
+    celebrate();
+    updateSpinState();
+  }
+  requestAnimationFrame(frame);
+}
+function spinQuad(){
+  if (quadSpinning || !N) return;
+  const key = currentKey();
+  const remaining = remainingOf(key);
+  if (!remaining.length){ updateSpinState(); return; }
+  ensureAudio();
+  quadToken++;
+  const my = quadToken;
+  resetArmedAt = 0;
+  quadSpinning = true;
+  assignQuadItems(false);
+  quadWheels.forEach(w => {
+    if (w.N) setMiniSpinning(w);
+    else setMiniEmpty(w, '本轮无候选');
+  });
+  const targets = quadWheels.map(w => (w.N ? Math.floor(Math.random() * w.N) : null));
+  const total = targets.filter(t => t !== null).length;
+  updateSpinState();
+  if (!total){
     quadSpinning = false;
     updateSpinState();
     return;
   }
-  for (let w = 0; w < 4; w++){
-    const wheel = quadWheels[w];
-    const localIdx = targets[w];
-    if (localIdx === null) continue;
+  if (motionLevel !== 'full'){
+    const results = [];
+    quadWheels.forEach((w, wi) => {
+      const slot = targets[wi];
+      if (slot === null) return;
+      const idx = w.items[slot];
+      w.rotation = ((-Math.PI / 2 - (slot + 0.5) * w.SEG) % TAU + TAU) % TAU;
+      w.winnerSlot = slot;
+      drawQuadWheel(w);
+      setMiniResult(w, idx);
+      results.push({ idx, name: items[idx].name, emoji: items[idx].emoji, wheel: wi });
+    });
+    quadSpinning = false;
+    recordResults(results, key);
+    announceQuad(results);
+    playWin();
+    celebrate();
+    return;
+  }
+  const results = [];
+  let completed = 0;
+  const tickWheel = targets.findIndex(t => t !== null);
+  lastTickSlot = -1;
+  lastTickAt = 0;
+  quadWheels.forEach((wheel, wi) => {
+    const slot = targets[wi];
+    if (slot === null) return;
     const wSeg = wheel.SEG;
-    const targetMod = -Math.PI / 2 - (localIdx + 0.5) * wSeg;
+    const targetMod = -Math.PI / 2 - (slot + 0.5) * wSeg;
     const startRot = wheel.rotation;
-    const turns = prefersReducedMotion ? 1 : (5 + Math.floor(Math.random() * 3));
-    const k = Math.ceil((startRot + turns * Math.PI * 2 - targetMod) / (Math.PI * 2));
-    const endRot = targetMod + k * Math.PI * 2;
-    const duration = prefersReducedMotion ? 320 : (3000 + Math.random() * 800);
-    const t0 = performance.now();
+    const turns = prefersReducedMotion ? 1 : (4 + Math.floor(Math.random() * 3));
+    const k = Math.ceil((startRot + turns * TAU - targetMod) / TAU);
+    const endRot = targetMod + k * TAU;
+    const duration = prefersReducedMotion ? 340 : (2700 + Math.random() * 900);
+    const delay = wi * 110;
+    const startAt = performance.now() + delay;
     wheel.spinning = true;
-    function frame(now){
-      const p = Math.min(1, (now - t0) / duration);
-      wheel.rotation = startRot + (endRot - startRot) * easeOutQuart(p);
-      drawQuadWheel(wheel);
-      if (p < 1){
-        requestAnimationFrame(frame);
-      } else {
-        wheel.rotation = endRot % (Math.PI * 2);
-        wheel.spinning = false;
-        wheel.resultIndex = localIdx;
-        const origIdx = wheel.items[localIdx];
-        const it = items[origIdx];
-        wheel.resultEl.textContent = it.emoji + ' ' + it.name;
-        getUsed().add(origIdx);
+    (function animate(wheelRef, sRot, eRot, dur, begin, localSlot, wheelIndex){
+      function frame(now){
+        if (my !== quadToken) return;
+        const p = Math.min(1, Math.max(0, (now - begin) / dur));
+        wheelRef.rotation = sRot + (eRot - sRot) * easeOutQuart(p);
+        drawQuadWheel(wheelRef);
+
+        if (wheelIndex === tickWheel){
+          const slotNow = pointerSlotFor(wheelRef.rotation, wSeg, wheelRef.N);
+          if (slotNow !== lastTickSlot){
+            lastTickSlot = slotNow;
+            playTick();
+          }
+        }
+
+        if (p < 1){
+          requestAnimationFrame(frame);
+          return;
+        }
+        wheelRef.rotation = ((eRot % TAU) + TAU) % TAU;
+        wheelRef.winnerSlot = localSlot;
+        wheelRef.spinning = false;
+        drawQuadWheel(wheelRef);
+
+        const idx = wheelRef.items[localSlot];
+        setMiniResult(wheelRef, idx);
+        results.push({
+          idx,
+          name: items[idx].name,
+          emoji: items[idx].emoji,
+          wheel: wheelIndex
+        });
         completed++;
-        if (completed === totalSpinning){
+        if (completed === total && my === quadToken){
           quadSpinning = false;
+          results.sort((a, b) => a.wheel - b.wheel);
+          recordResults(results, key);
+          announceQuad(results);
+          playWin();
+          celebrate();
           updateSpinState();
-          quadSpinBtn.disabled = false;
         }
       }
-    }
-    requestAnimationFrame(frame);
+      requestAnimationFrame(frame);
+    })(wheel, startRot, endRot, duration, startAt, slot, wi);
+  });
+}
+function announceQuad(results){
+  if (!quadLive) return;
+  quadLive.textContent = results.length
+    ? '抽奖结果：' + results.map(r => r.name).join('、')
+    : '';
+}
+function doReset(){
+  const key = currentKey();
+  spinToken++;
+  quadToken++;
+  spinning = false;
+  quadSpinning = false;
+  resetArmedAt = 0;
+  getUsedFor(key).clear();
+  saveUsed(key);
+  drawHistory = drawHistory.filter(h => h.k !== key);
+  saveHistory();
+  resultCard.classList.remove('show');
+  winnerSlot = -1;
+  if (isQuadMode){
+    quadWheels.forEach(w => { w.rotation = -Math.PI / 2; });
+    assignQuadItems(true);
+  } else {
+    displayDirty = true;
+    ensureSingleDisplay();
   }
+  renderHistory();
+  updateSpinState();
+  showToast('已重置本模式的抽奖记录');
 }
 function resetCurrent(){
-  if (isQuadMode){
-    if (quadSpinning) return;
-    getUsed().clear();
-    assignQuadItems(items, getUsed());
-    updateSpinState();
-  } else {
-    if (spinning) return;
-    getUsed().clear();
-    resultCard.classList.remove('show');
-    updateSpinState();
+  if (spinning || quadSpinning) return;
+  if (getUsed().size === 0) return;
+  const now = Date.now();
+  if (resetArmedAt && now < resetArmedAt){
+    doReset();
+    return;
   }
+  resetArmedAt = now + 2600;
+  updateSpinState();
+  showToast('再点一次「重置」即可清空本模式进度');
+  setTimeout(() => {
+    if (resetArmedAt && Date.now() >= resetArmedAt){
+      resetArmedAt = 0;
+      updateSpinState();
+    }
+  }, 2700);
+}
+
+function undoLast(){
+  if (spinning || quadSpinning) return;
+  const key = currentKey();
+  const mine = drawHistory.filter(h => h.k === key);
+  if (!mine.length){ showToast('没有可撤销的记录'); return; }
+  const lastRound = mine[mine.length - 1].r;
+  const removed = mine.filter(h => h.r === lastRound);
+  drawHistory = drawHistory.filter(h => !(h.k === key && h.r === lastRound));
+  const used = getUsedFor(key);
+  removed.forEach(h => used.delete(h.i));
+  saveUsed(key);
+  saveHistory();
+
+  if (isQuadMode){
+    quadWheels.forEach(w => { w.rotation = -Math.PI / 2; });
+    assignQuadItems(true);
+    announceQuad([]);
+  } else {
+    resultCard.classList.remove('show');
+    displayDirty = true;
+    ensureSingleDisplay();
+  }
+  renderHistory();
+  updateSpinState();
+  showToast(`已撤销 ${removed.length} 个结果`);
+}
+
+function buildCopyText(){
+  const key = currentKey();
+  const mine = drawHistory.filter(h => h.k === key);
+  if (!mine.length) return '';
+  const lastRound = mine[mine.length - 1].r;
+  const group = mine.filter(h => h.r === lastRound).sort((a, b) => (a.w || 0) - (b.w || 0));
+  const entry = modeEntry(key);
+  const gameName = stripLeadingSymbol(GAMES[currentGame] ? GAMES[currentGame].title : '');
+  const modeName = entry ? stripLeadingSymbol(entry.mode.label) : '';
+  return `${gameName} · ${modeName}：${group.map(h => h.n).join(' / ')}`;
+}
+async function copyResult(){
+  const text = buildCopyText();
+  if (!text){ showToast('还没有可复制的结果'); return; }
+  let ok = false;
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { ok = false; }
+  }
+  if (!ok){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+      ta.remove();
+    } catch (e) { ok = false; }
+  }
+  showToast(ok ? '结果已复制到剪贴板' : '复制失败，请手动选择文字');
 }
 function renderModeButtons(){
   const game = GAMES[currentGame];
-  modeList.innerHTML = '';
+  modeList.textContent = '';
   game.modes.forEach(m => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -1535,62 +2578,138 @@ function renderModeButtons(){
 }
 function applyMode(modeKey, force){
   const game = GAMES[currentGame];
-  const mode = game.modes.find(m => m.key === modeKey);
+  const mode = game && game.modes.find(m => m.key === modeKey);
   if (!mode) return;
   const key = currentGame + ':' + modeKey;
   if (!force && key === appliedKey) return;
   appliedKey  = key;
   currentMode = modeKey;
   spinToken++;
+  quadToken++;
   spinning = false;
   quadSpinning = false;
+  resetArmedAt = 0;
   items = mode.items;
-  N     = items.length;
-  SEG   = Math.PI * 2 / N;
-  isQuadMode = currentGame === 'dbd' && QUAD_MODE_KEYS.includes(modeKey);
-  if (isQuadMode){
-    singleWheelWrap.style.display = 'none';
-    quadWheelWrap.style.display = 'block';
-    resultCard.classList.remove('show');
+  N = items.length;
+  ensureUsed(key);
+  const targetQuad = currentGame === 'dbd' && QUAD_MODE_KEYS.includes(modeKey);
+  const viewChanged = targetQuad !== isQuadMode;
+  isQuadMode = targetQuad;
+  resultCard.classList.remove('show');
+  winnerSlot = -1;
+  closeMenu();
+  if (targetQuad){
     initQuadDOM();
-    assignQuadItems(items, getUsed());
-    subTip.textContent = '四个转盘将同时抽取，结果在下方显示';
-    quadSpinBtn.disabled = false;
+    quadWheels.forEach(w => { w.rotation = -Math.PI / 2; });
+    assignQuadItems(true);
+    subTip.textContent = '四个转盘同时抽取 · 结果在每个转盘下方';
   } else {
-    singleWheelWrap.style.display = 'block';
-    quadWheelWrap.style.display = 'none';
-    resultCard.classList.remove('show');
-    TEXTS = computeTexts();
-    rotation = -Math.PI / 2;
-    subTip.textContent = N > MAX_LABELED_SLICES
-      ? `点击中间按钮开始抽奖（共 ${N} 项，结果请看下方卡片）`
+    displayDirty = true;
+    rebuildSingleDisplay();
+    subTip.textContent = N > singleDisplayLimit()
+      ? `点击中间按钮开始抽奖 · 每次从剩余 ${N} 项中抽取 1 项`
       : '点击中间按钮开始抽奖';
-    renderStaticWheel();
-    drawWheel();
   }
+
+  if (!viewReady){
+    singleWheelWrap.style.display = targetQuad ? 'none' : 'block';
+    quadWheelWrap.style.display   = targetQuad ? 'block' : 'none';
+    viewReady = true;
+  } else if (viewChanged){
+    transitionView(targetQuad);
+  } else {
+    singleWheelWrap.style.display = targetQuad ? 'none' : 'block';
+    quadWheelWrap.style.display   = targetQuad ? 'block' : 'none';
+  }
+
   modeList.querySelectorAll('.mode-btn').forEach(btn => {
     const on = btn.dataset.mode === modeKey;
     btn.classList.toggle('active', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
+
+  if (window.matchMedia && window.matchMedia('(max-width: 900px)').matches){
+    const active = modeList.querySelector('.mode-btn.active');
+    if (active && active.scrollIntoView){
+      active.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
+  }
+
+  renderHistory();
   updateSpinState();
 }
+
 function setGame(gameKey){
   const game = GAMES[gameKey];
   if (!game) return;
   currentGame = gameKey;
-  gameToggle.textContent = game.toggleText;
-  gameToggle.setAttribute('aria-label', '切换至' + game.otherName);
   renderModeButtons();
   applyMode(game.defaultMode, true);
 }
-gameToggle.addEventListener('click', () => {
-  setGame(currentGame === 'idv' ? 'dbd' : 'idv');
+function enterGame(gameKey){
+  const game = GAMES[gameKey];
+  if (!game) return;
+  closeMenu();
+  homeScreen.hidden = true;
+  gameScreen.hidden = false;
+  backBtn.hidden = false;
+  gameTitle.textContent = game.title;
+  viewReady = false;
+  setGame(gameKey);
+  if (motionLevel !== 'none' && gameScreen.animate){
+    gameScreen.animate(
+      [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 340, easing: 'cubic-bezier(.2,.9,.3,1.2)' }
+    );
+  }
+}
+function goHome(){
+  spinToken++;
+  quadToken++;
+  spinning = false;
+  quadSpinning = false;
+  resetArmedAt = 0;
+  stopAllAnimations();
+  closeMenu();
+  gameScreen.hidden = true;
+  homeScreen.hidden = false;
+  backBtn.hidden = true;
+  if (motionLevel !== 'none' && homeScreen.animate){
+    homeScreen.animate(
+      [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 340, easing: 'cubic-bezier(.2,.9,.3,1.2)' }
+    );
+  }
+}
+document.addEventListener('keydown', e => {
+  if (gameScreen.hidden) return;
+  const target = e.target;
+  const tag = (target && target.tagName ? target.tagName : '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'z'){
+    e.preventDefault();
+    undoLast();
+    return;
+  }
+  if (e.key === ' ' || e.key === 'Enter'){
+    if (target && target.closest && target.closest('button')) return;
+    e.preventDefault();
+    if (isQuadMode) spinQuad(); else spin();
+  }
 });
+document.querySelectorAll('.game-card').forEach(btn => {
+  btn.addEventListener('click', () => enterGame(btn.dataset.game));
+});
+backBtn.addEventListener('click', goHome);
 resetBtn.addEventListener('click', resetCurrent);
 spinBtn.addEventListener('click', spin);
 quadSpinBtn.addEventListener('click', spinQuad);
-setGame('idv');
+if (copyBtn) copyBtn.addEventListener('click', copyResult);
+if (undoBtn) undoBtn.addEventListener('click', undoLast);
+loadHistory();
+applyMotionUI();
+applySoundUI();
 </script>
 </body>
 </html>

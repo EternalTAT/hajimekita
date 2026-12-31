@@ -871,6 +871,14 @@
         随机天赋点随机 · 无大成功/大失败
         <small>点数随机 5 ~ 130</small>
       </button>
+      <button type="button" class="tg-mode-btn" id="tgBtn5">
+        保底双最终天赋 · 含大成功/大失败
+        <small>必点 2 个随机最终天赋 · 其余小天赋随机 · 抽中特殊事件即终止</small>
+      </button>
+      <button type="button" class="tg-mode-btn" id="tgBtn6">
+        保底双最终天赋 · 无大成功/大失败
+        <small>必点 2 个随机最终天赋 · 其余小天赋随机</small>
+      </button>
     </div>
     <div class="tg-display-switch">
       <span>显示：</span>
@@ -2879,7 +2887,6 @@ if (undoBtn) undoBtn.addEventListener('click', undoLast);
 loadHistory();
 applyMotionUI();
 applySoundUI();
-
 const NODES = {
   /* ---------- 根层 ---------- */
   '火中取栗': { human: '火中取栗', hunter: '狩鹿',     pre: [], max: 1, final: false },
@@ -2992,7 +2999,12 @@ function getCandidates(state, finals, remainingPoints) {
   }
   return out;
 }
-function generate(full, allowSpecial) {
+function pickRandomFinals(count) {
+  const finalKeys = Object.keys(NODES).filter(function (n) { return NODES[n].final; });
+  shuffleInPlace(finalKeys);
+  return finalKeys.slice(0, count);
+}
+function generate(full, allowSpecial, forcedFinals) {
   const totalLayers = full ? 26 : 1 + Math.floor(Math.random() * 26);
   const totalPoints = totalLayers * 5;
   let remaining = totalPoints;
@@ -3001,6 +3013,20 @@ function generate(full, allowSpecial) {
   let explicit = {};
   const events = [];
   let terminated = null;
+
+  /* 保底模式：先点满指定数量的随机最终天赋（含前置） */
+  if (forcedFinals) {
+    for (const f of forcedFinals) {
+      const plan = planAdd(f, state, finals, remaining, 1);
+      if (!plan) continue;
+      state = plan.state;
+      finals = plan.finals;
+      explicit[f] = plan.layers;
+      remaining -= plan.costLayers * 5;
+      events.push({ type: 'normal', name: f, layers: plan.layers });
+    }
+  }
+
   let guard = 0;
   while (remaining > 0 && guard++ < 20000) {
     const cands = getCandidates(state, finals, remaining);
@@ -3038,7 +3064,8 @@ function generate(full, allowSpecial) {
     finals: terminated ? new Set() : finals,
     explicit: terminated ? {} : explicit,
     events: events,
-    terminated: terminated
+    terminated: terminated,
+    guaranteeFinals: !!forcedFinals
   };
 }
 const depthCache = {};
@@ -3067,7 +3094,12 @@ function formatName(name) {
          '<span class="k-name">' + info.hunter + '</span>';
 }
 function modeLabel(res) {
-  const base = res.full ? '满天赋随机' : '随机天赋点随机';
+  let base;
+  if (res.guaranteeFinals) {
+    base = '保底双最终天赋';
+  } else {
+    base = res.full ? '满天赋随机' : '随机天赋点随机';
+  }
   const spec = res.allowSpecial ? '含大成功/大失败' : '无大成功/大失败';
   return base + ' · ' + spec;
 }
@@ -3191,6 +3223,14 @@ document.getElementById('tgBtn3').addEventListener('click', function () {
 });
 document.getElementById('tgBtn4').addEventListener('click', function () {
   lastResult = generate(false, false);
+  refresh();
+});
+document.getElementById('tgBtn5').addEventListener('click', function () {
+  lastResult = generate(true, true, pickRandomFinals(2));
+  refresh();
+});
+document.getElementById('tgBtn6').addEventListener('click', function () {
+  lastResult = generate(true, false, pickRandomFinals(2));
   refresh();
 });
 document.querySelectorAll('.tg-disp-btn').forEach(function (btn) {
